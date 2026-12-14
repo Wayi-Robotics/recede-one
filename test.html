@@ -3,37 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RECEDE ONE | Beyond the Flood. Reclaim Your Home.</title>
-  <meta name="description" content="RECEDE ONE: Low-profile, negative-pressure silt extraction and targeted disinfection robot for indoor post-flood recovery.">
+  <title>RECEDE ONE | Indoor Post-Flood Silt Recovery Robot</title>
+  <meta name="description" content="RECEDE ONE: An indoor disaster-recovery robot integrating negative-pressure silt extraction and targeted disinfection for flood-hit homes.">
   <style>
     :root {
-      --bg-dark: #0c1015;
-      --bg-card: #141a22;
-      --bg-card-hover: #1b232e;
-      --border-subtle: #232e3b;
-      --border-strong: #334155;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.12);
-      --cyan: #06b6d4;
-      --cyan-soft: rgba(6, 182, 212, 0.12);
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --text: #090d16;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Bilingual toggle logic */
+    /* Bilingual display rules */
     .t-zh { display: none !important; }
     body.lang-zh .t-zh { display: inline !important; }
     body.lang-zh .t-en { display: none !important; }
@@ -41,24 +40,23 @@
     body.lang-zh .tb-zh { display: block !important; }
     body.lang-zh .tb-en { display: none !important; }
 
-    /* Layout container */
     .container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
-    /* Header */
+    /* Navigation */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(12, 16, 21, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      height: 70px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -68,521 +66,595 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--text-main);
+      color: var(--text);
     }
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      background: var(--amber);
-      border-radius: 4px;
+      width: 32px;
+      height: 32px;
+      background: var(--text);
+      border-radius: 6px;
       display: grid;
       place-items: center;
       font-weight: 800;
-      color: #000;
+      color: #fff;
       font-size: 14px;
       letter-spacing: -0.5px;
     }
-    .brand-text {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+    .brand-name {
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
     }
-    .brand-sub {
-      font-size: 12px;
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 3px 8px;
+      border-radius: 4px;
       font-family: var(--font-mono);
-      padding-left: 8px;
-      border-left: 1px solid var(--border-strong);
+      margin-left: 4px;
     }
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
       list-style: none;
     }
-    .nav-links a {
-      color: var(--text-muted);
+    .nav-menu a {
+      color: var(--text-secondary);
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
       transition: color 0.15s;
     }
-    .nav-links a:hover { color: var(--text-main); }
-    .lang-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 6px 14px;
+    .nav-menu a:hover { color: var(--text); }
+    .lang-toggle-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 16px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
       transition: all 0.2s;
     }
-    .lang-btn:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--amber);
+    .lang-toggle-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text);
     }
 
-    /* Hero section */
+    /* Hero Section */
     .hero {
-      padding: 72px 0 64px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 88px 0 72px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
+    .hero-top {
+      max-width: 960px;
+      margin-bottom: 48px;
     }
-    .eyebrow-tag {
+    .hero-category {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 4px 10px;
       border-radius: 4px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: var(--amber);
-      font-size: 12px;
       font-family: var(--font-mono);
-      font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
     }
     .hero h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-      font-weight: 750;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-      color: #fff;
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      font-weight: 850;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      margin-bottom: 24px;
     }
-    .hero-lead {
-      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      max-width: 620px;
-      line-height: 1.65;
-    }
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 36px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .metric-val {
-      font-size: 28px;
-      font-weight: 750;
-      color: #fff;
-      font-family: var(--font-mono);
-    }
-    .metric-val span {
-      color: var(--amber);
-      font-size: 18px;
-    }
-    .metric-lbl {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.4;
+    .hero-desc {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 820px;
+      font-weight: 450;
     }
 
-    /* Hero media card */
-    .hero-media {
-      position: relative;
-      background: radial-gradient(circle at 50% 50%, #1c2633 0%, #10161f 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
+    /* Hero Stage (Visual & Metric Grid) */
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 16px;
+    }
+    .hero-visual-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
       overflow: hidden;
-      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
     }
-    .hero-media img {
+    .hero-visual-card img {
       width: 100%;
-      height: auto;
+      height: 440px;
+      object-fit: cover;
       display: block;
-      border-radius: 8px;
-      transition: transform 0.3s ease;
+      background: #f1f5f9;
     }
-    .media-hud {
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: rgba(12, 16, 21, 0.7);
-      border-radius: 6px;
+    .visual-footer {
+      padding: 16px 24px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
     }
-    .hud-status {
+    .visual-indicator {
       display: flex;
       align-items: center;
-      gap: 6px;
-      color: #10b981;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 600;
     }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      background: #10b981;
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #16a34a;
       border-radius: 50%;
     }
 
-    /* Section common */
-    section {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .section-head {
-      margin-bottom: 48px;
-    }
-    .section-title {
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 12px;
-      color: #fff;
-    }
-    .section-desc {
-      font-size: 16px;
-      color: var(--text-muted);
-      max-width: 720px;
-      line-height: 1.6;
-    }
-
-    /* The Problem / Reality section */
-    .contrast-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 32px;
-    }
-    .problem-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      overflow: hidden;
+    /* Hero Metrics Sidebar */
+    .hero-metrics-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
     }
-    .problem-card img {
+    .metrics-header {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .metric-entry {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .metric-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .metric-value {
+      font-size: 38px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--text);
+      font-family: var(--font-mono);
+      margin-bottom: 6px;
+    }
+    .metric-value span {
+      font-size: 22px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .metric-caption {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 104px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-subhead {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 760px;
+      line-height: 1.6;
+      margin-bottom: 56px;
+    }
+
+    /* Editorial Contrast (The Problem) */
+    .contrast-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .contrast-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .contrast-box img {
       width: 100%;
-      height: 240px;
+      height: 280px;
       object-fit: cover;
       display: block;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border);
     }
-    .problem-body {
-      padding: 24px;
-      flex: 1;
+    .contrast-text {
+      padding: 28px;
     }
-    .problem-tag {
+    .contrast-tag {
       font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       margin-bottom: 8px;
-      text-transform: uppercase;
+      color: #dc2626;
     }
-    .tag-blocked { color: #f87171; }
-    .tag-hazard { color: var(--amber); }
-    .problem-body h3 {
-      font-size: 19px;
-      font-weight: 650;
+    .contrast-tag.warning { color: var(--accent); }
+    .contrast-box h3 {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
       margin-bottom: 10px;
-      color: #fff;
+      color: var(--text);
     }
-    .problem-body p {
+    .contrast-box p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Authoritative Research Callout */
+    .research-note {
+      background: #fafaf9;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--text);
+      border-radius: 8px;
+      padding: 24px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .note-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--text);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .note-content h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .note-content p {
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       line-height: 1.6;
     }
 
-    /* Warning banner */
-    .who-banner {
-      background: linear-gradient(90deg, rgba(239, 68, 68, 0.08) 0%, rgba(20, 26, 34, 0.6) 100%);
-      border-left: 4px solid #ef4444;
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      border-left-width: 4px;
-      border-radius: 8px;
-      padding: 20px 24px;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
+    /* Physical Prototype & Hardware Section (NEW) */
+    .hardware-section {
+      background: var(--bg-alt);
     }
-    .who-icon {
-      font-size: 24px;
-      line-height: 1;
-      padding-top: 2px;
+    .hardware-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
     }
-    .who-content h4 {
-      font-size: 15px;
-      font-weight: 650;
-      color: #fca5a5;
-      margin-bottom: 4px;
+    .hw-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
     }
-    .who-content p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
+    .hw-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+    .hw-body {
+      padding: 24px;
+    }
+    .hw-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #16a34a;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .hw-body h4 {
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .hw-body p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
 
-    /* Engineering section */
-    .tech-showcase {
+    /* Exploded CAD Architecture Banner */
+    .exploded-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 36px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 32px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
       align-items: center;
-      margin-bottom: 40px;
     }
-    .tech-img-box {
-      background: #0f141a;
-      border-radius: 8px;
-      padding: 16px;
-      border: 1px solid var(--border-subtle);
-    }
-    .tech-img-box img {
+    .exploded-banner img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 4px;
+      border-radius: 8px;
     }
-    .subsystem-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+    .exploded-content h3 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
     }
-    .subsystem-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 22px;
-      transition: border-color 0.2s;
-    }
-    .subsystem-card:hover {
-      border-color: var(--border-strong);
-    }
-    .subsystem-idx {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--amber);
-      margin-bottom: 8px;
-    }
-    .subsystem-card h4 {
-      font-size: 16px;
-      font-weight: 650;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-    .subsystem-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
+    .exploded-content p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 24px;
     }
 
-    /* Validation & testing section */
-    .trials-grid {
+    /* Subsystems Open Columns (Editorial Style) */
+    .subsystem-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .subsystem-item {
+      border-top: 2px solid var(--text);
+      padding-top: 20px;
+    }
+    .subsystem-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .subsystem-item h4 {
+      font-size: 17px;
+      font-weight: 750;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .subsystem-item p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Empirical Validation Section */
+    .validation-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
+      margin-bottom: 48px;
     }
-    .trial-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+    .val-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
     }
-    .trial-img-wrapper {
-      position: relative;
+    .val-media {
       height: 220px;
-      background: #0a0d12;
       overflow: hidden;
+      background: #f1f5f9;
     }
-    .trial-img-wrapper img {
+    .val-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .trial-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(12, 16, 21, 0.85);
-      border: 1px solid var(--border-strong);
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--amber);
-    }
-    .trial-info {
-      padding: 20px;
-    }
-    .trial-info h4 {
-      font-size: 16px;
-      font-weight: 650;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-    .trial-info p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Social Impact & Triangle Model */
-    .triangle-flow {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      position: relative;
-    }
-    .flow-step {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+    .val-text {
       padding: 24px;
-      position: relative;
     }
-    .flow-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .flow-num {
-      width: 28px;
-      height: 28px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--amber);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
+    .val-metric-lead {
+      font-size: 26px;
+      font-weight: 850;
+      color: var(--text);
       font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
+      margin-bottom: 6px;
     }
-    .flow-step h4 {
+    .val-text h4 {
       font-size: 16px;
-      font-weight: 650;
-      color: #fff;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
     }
-    .flow-step p {
+    .val-text p {
       font-size: 13.5px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       line-height: 1.55;
     }
 
-    /* Specs table */
-    .specs-box {
-      margin-top: 48px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+    /* Technical Spec Matrix */
+    .spec-matrix {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
     }
-    .specs-head {
-      padding: 16px 24px;
-      background: #10161f;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 14px;
-      font-weight: 650;
-      color: #fff;
+    .matrix-title {
+      padding: 16px 28px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 750;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
       display: flex;
       justify-content: space-between;
     }
-    .specs-grid {
+    .matrix-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 20px 24px;
-      gap: 20px;
+      padding: 24px 28px;
+      gap: 24px;
     }
-    .spec-item .spec-label {
-      font-size: 12px;
-      color: var(--text-dim);
+    .matrix-cell .cell-lbl {
       font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
       margin-bottom: 4px;
     }
-    .spec-item .spec-val {
+    .matrix-cell .cell-val {
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Public Model Flow */
+    .model-section {
+      background: var(--bg-alt);
+    }
+    .model-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .model-step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--text);
       color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+    .model-step-card h4 {
+      font-size: 18px;
+      font-weight: 750;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .model-step-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
 
     /* Footer */
     footer {
-      padding: 48px 0;
-      background: #090c0f;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 13px;
-      color: var(--text-dim);
+      padding: 64px 0 48px;
+      background: #fff;
+      border-top: 1px solid var(--border);
     }
-    .footer-inner {
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-meta {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .footer-bottom {
+      padding-top: 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 900px) {
-      .hero-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 28px;
-      }
-      .hero-content {
-        display: contents;
-      }
-      .eyebrow-tag { order: 1; align-self: flex-start; }
-      .hero h1 { order: 2; }
-      .hero-lead { order: 3; margin-bottom: 8px; }
-      .hero-media {
-        order: 4;
-        margin: 12px 0 20px;
-      }
-      .hero-metrics {
-        order: 5;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 0;
-        padding-top: 16px;
-      }
-      .metric-val { font-size: 22px; }
-      .metric-lbl { font-size: 11px; }
-      .tech-showcase { grid-template-columns: 1fr; padding: 20px; }
-      .contrast-grid { grid-template-columns: 1fr; }
-      .subsystem-grid { grid-template-columns: 1fr; }
-      .trials-grid { grid-template-columns: 1fr; }
-      .triangle-flow { grid-template-columns: 1fr; }
-      .specs-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
+    /* Mobile Responsive */
+    @media (max-width: 960px) {
+      .hero-stage { grid-template-columns: 1fr; }
+      .contrast-layout { grid-template-columns: 1fr; }
+      .hardware-gallery { grid-template-columns: 1fr; }
+      .exploded-banner { grid-template-columns: 1fr; }
+      .subsystem-row { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .validation-grid { grid-template-columns: 1fr; }
+      .matrix-grid { grid-template-columns: repeat(2, 1fr); }
+      .model-steps { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
     }
     @media (max-width: 600px) {
-      .hero { padding: 36px 0 48px; }
-      .hero h1 { font-size: 2.1rem; }
-      .hero-lead { font-size: 1rem; }
-      .hero-metrics {
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 8px;
-      }
-      .metric-val { font-size: 19px; }
-      .metric-lbl { font-size: 10.5px; }
-      .specs-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 20px; }
+      .hero { padding: 48px 0 40px; }
+      .hero h1 { font-size: 2.25rem; }
+      .hero-desc { font-size: 1.05rem; }
+      .hero-visual-card img { height: 260px; }
+      .subsystem-row { grid-template-columns: 1fr; }
+      .matrix-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
     }
   </style>
 </head>
@@ -594,162 +666,173 @@
       <a href="#" class="brand">
         <div class="brand-mark">R1</div>
         <div>
-          <div class="brand-text">RECEDE ONE</div>
+          <span class="brand-name">RECEDE ONE</span>
+          <span class="brand-badge">CONRAD 2026</span>
         </div>
-        <span class="brand-sub">CONRAD CHALLENGE</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#reality"><span class="t-en">The Reality</span><span class="t-zh">现实困境</span></a></li>
-        <li><a href="#architecture"><span class="t-en">Engineering</span><span class="t-zh">核心架构</span></a></li>
-        <li><a href="#validation"><span class="t-en">Field Trials</span><span class="t-zh">实测数据</span></a></li>
-        <li><a href="#impact"><span class="t-en">Public Model</span><span class="t-zh">落地模式</span></a></li>
+      <ul class="nav-menu">
+        <li><a href="#reality"><span class="t-en">The Problem</span><span class="t-zh">灾后痛点</span></a></li>
+        <li><a href="#hardware"><span class="t-en">Prototype</span><span class="t-zh">物理样机</span></a></li>
+        <li><a href="#engineering"><span class="t-en">Architecture</span><span class="t-zh">工程架构</span></a></li>
+        <li><a href="#validation"><span class="t-en">Field Data</span><span class="t-zh">实测验证</span></a></li>
+        <li><a href="#model"><span class="t-en">Public Model</span><span class="t-zh">落地闭环</span></a></li>
       </ul>
 
-      <button id="langToggle" class="lang-btn" aria-label="Toggle language">
-        <span class="t-en">中文 / English</span>
-        <span class="t-zh">English / 中文</span>
+      <button id="langToggle" class="lang-toggle-btn" aria-label="Toggle language">
+        <span class="t-en">中文版</span>
+        <span class="t-zh">English</span>
       </button>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="eyebrow-tag">
-          <span class="t-en">INDOOR POST-FLOOD REMEDIATION ROBOT</span>
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-category">
+          <span class="t-en">Indoor Post-Flood Recovery Robotics</span>
           <span class="t-zh">洪涝灾后室内清淤消杀轮腿机器人</span>
         </div>
         <h1>
           <span class="t-en">When the water recedes, the mud remains.</span>
           <span class="t-zh">洪水退了，淤泥还在。</span>
         </h1>
-        <p class="hero-lead">
+        <p class="hero-desc">
           <span class="t-en">
-            Heavy municipal machinery stops at the front door. Confined flood-hit homes are left to dangerous manual labor, exposing families to waterborne pathogens. RECEDE ONE enters narrow residential spaces to extract viscous silt and disinfect baseboards with zero direct human contact.
+            Heavy municipal machinery cannot cross the domestic doorstep. Left behind in flooded homes, residents shovel toxic silt by hand, exposed to leptospirosis and contaminated sewage. RECEDE ONE enters confined living spaces to extract saturated mud via negative pressure and sanitize baseboards with zero direct human contact.
           </span>
           <span class="t-zh">
-            重型市政清淤车进不去民居大门，普通受灾家庭不得不徒手在有毒淤泥中清理，面临严重的水源性感染风险。RECEDE ONE 专为室内狭小空间设计，深入民居负压抽吸湿泥并同步定向消杀，实现人泥彻底物理隔离。
+            大型市政机械受阻于民居门槛。洪水退去后，受灾居民被迫徒手铲除混杂着污水与病原体的稠厚淤泥，面临严重的钩端螺旋体感染隐患。RECEDE ONE 专为狭窄室内空间研发，以负压密闭抽吸湿泥并同步定向消杀，实现人泥彻底物理隔离。
           </span>
         </p>
+      </div>
 
-        <div class="hero-metrics">
-          <div class="metric-item">
-            <div class="metric-val">$305</div>
-            <div class="metric-lbl">
-              <span class="t-en">Full unit manufacturing & operational cost</span>
+      <div class="hero-stage">
+        <!-- Visual Presentation Card -->
+        <div class="hero-visual-card">
+          <img src="assets/robot-climbing.png" alt="RECEDE ONE crossing a 20mm indoor door threshold" loading="eager">
+          <div class="visual-footer">
+            <div class="visual-indicator">
+              <span class="pulse-dot"></span>
+              <span>FOUR-BAR WHEEL-LEG MECHANISM</span>
+            </div>
+            <div>OBSTACLE CLEARANCE: 20mm THRESHOLD</div>
+            <div>GROUND HEIGHT: SUB-FURNITURE PROFILE</div>
+          </div>
+        </div>
+
+        <!-- Metric Column -->
+        <div class="hero-metrics-card">
+          <div class="metrics-header">KEY VERIFIED METRICS</div>
+
+          <div class="metric-entry">
+            <div class="metric-value">$305</div>
+            <div class="metric-caption">
+              <span class="t-en">Full unit production cost ($250 BOM & assembly)</span>
               <span class="t-zh">整机全成本（BOM及装配 $250）</span>
             </div>
           </div>
-          <div class="metric-item">
-            <div class="metric-val">&gt;85<span>%</span></div>
-            <div class="metric-lbl">
+
+          <div class="metric-entry">
+            <div class="metric-value">&gt;85<span>%</span></div>
+            <div class="metric-caption">
               <span class="t-en">Single-pass wet silt extraction efficiency</span>
               <span class="t-zh">单次通过湿泥清除率</span>
             </div>
           </div>
-          <div class="metric-item">
-            <div class="metric-val">0<span> Exposure</span></div>
-            <div class="metric-lbl">
-              <span class="t-en">Airtight sealed negative pressure container</span>
-              <span class="t-zh">全密闭负压抽吸，作业人员零接触</span>
+
+          <div class="metric-entry">
+            <div class="metric-value">0<span> Risk</span></div>
+            <div class="metric-caption">
+              <span class="t-en">Hermetic negative pressure, zero manual contact</span>
+              <span class="t-zh">全密闭负压抽吸，作业人员零泥水接触</span>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="hero-media">
-        <img src="assets/robot-climbing.png" alt="RECEDE ONE climbing 20mm step threshold" loading="eager">
-        <div class="media-hud">
-          <div class="hud-status">
-            <span class="status-dot"></span>
-            <span>CHASSIS ACTIVE</span>
-          </div>
-          <div>ARTICULATED 4-BAR WHEEL-LEG</div>
-          <div>CLEARANCE: 20mm THRESHOLD</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 1: The Reality -->
+  <!-- Section 1: The Problem -->
   <section id="reality">
     <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">
-          <span class="t-en">The Last 20 Meters of Flood Recovery</span>
-          <span class="t-zh">灾后重建最后 20 米的盲区</span>
-        </h2>
-        <p class="section-desc">
-          <span class="t-en">
-            Municipal drainage fleets clear thoroughfares within days, yet residential homes remain inundated with toxic sediment for weeks due to physical access barriers.
-          </span>
-          <span class="t-zh">
-            大型市政抢险设备能在数日内打通城市主干道，然而受制于空间与门槛，被困在民居室内的有毒淤泥往往数周无法清除。
-          </span>
-        </p>
+      <div class="section-eyebrow">
+        <span class="t-en">01 / The Access Gap</span>
+        <span class="t-zh">01 / 现实困境</span>
       </div>
+      <h2 class="section-heading">
+        <span class="t-en">The Last 20 Meters of Flood Recovery</span>
+        <span class="t-zh">灾后重建最后 20 米的物理真空</span>
+      </h2>
+      <p class="section-subhead">
+        <span class="t-en">
+          While municipal teams restore avenues within days, residential interiors remain inundated for weeks. Heavy machines are blocked at the door, forcing residents into hazardous manual shoveling.
+        </span>
+        <span class="t-zh">
+          大型市政工程车能在数日内抢通主干道，然而受制于狭窄门框与门槛，大量居民室内仍淤泥堆积，被迫依靠人工徒手清理。
+        </span>
+      </p>
 
-      <div class="contrast-grid">
-        <div class="problem-card">
-          <img src="assets/scene-road.jpg" alt="Municipal equipment restricted to roads">
-          <div class="problem-body">
-            <div class="problem-tag tag-blocked">
-              <span class="t-en">PHYSICALLY INACCESSIBLE</span>
+      <div class="contrast-layout">
+        <div class="contrast-box">
+          <img src="assets/scene-road.jpg" alt="Municipal loaders restricted to roads">
+          <div class="contrast-text">
+            <div class="contrast-tag">
+              <span class="t-en">PHYSICAL ACCESS BARRIER</span>
               <span class="t-zh">空间受限・无法入户</span>
             </div>
             <h3>
-              <span class="t-en">Municipal High-Pressure Trucks & Loaders</span>
-              <span class="t-zh">重型市政铲车与高压冲洗车</span>
+              <span class="t-en">Municipal High-Pressure Loaders</span>
+              <span class="t-zh">重型市政铲车与冲洗车</span>
             </h3>
             <p>
               <span class="t-en">
-                Weighing 5–15 tons and costing over $100,000, heavy municipal equipment cannot pass through standard 800mm residential doorways, climb interior thresholds, or maneuver around domestic furnishings.
+                Weighing 5–15 tons and costing over $100,000, heavy municipal equipment cannot navigate standard 800mm domestic doorways, climb interior thresholds, or operate within narrow residential corridors.
               </span>
               <span class="t-zh">
-                设备重达5–15吨，造价高昂，受限于宽大车身与高压喷头，完全无法进入标准800mm室内入户门，无法翻越门槛，亦不能在狭窄走廊中作业。
+                重达5–15吨、造价高昂的市政清淤装备无法通过标准800mm室内入户门，无法翻越室内门槛，完全无法进入狭小居住空间作业。
               </span>
             </p>
           </div>
         </div>
 
-        <div class="problem-card">
-          <img src="assets/scene-indoor.jpg" alt="Confined indoor residential mud damage">
-          <div class="problem-body">
-            <div class="problem-tag tag-hazard">
-              <span class="t-en">HIGH PATHOGEN HAZARD</span>
-              <span class="t-zh">高危徒手作业・致病风险</span>
+        <div class="contrast-box">
+          <img src="assets/scene-indoor.jpg" alt="Residential indoor flood mud damage">
+          <div class="contrast-text">
+            <div class="contrast-tag warning">
+              <span class="t-en">SEVERE INFECTION HAZARD</span>
+              <span class="t-zh">高危作业・感染隐患</span>
             </div>
             <h3>
-              <span class="t-en">Manual Shoveling & Waterborne Pathogens</span>
+              <span class="t-en">Manual Shoveling & Pathogen Exposure</span>
               <span class="t-zh">人工铲泥与水生病原体感染</span>
             </h3>
             <p>
               <span class="t-en">
-                Households are forced to shovel viscous silt by hand. Flood mud conceals sharp debris, live wires, and sewage-borne pathogens such as Leptospira, which infect through micro-abrasions in the skin.
+                Families shovel dense silt with brooms and buckets. Wet mud harbors broken glass, exposed wires, and waterborne pathogens like Leptospira, which infect through micro-abrasions in the skin.
               </span>
               <span class="t-zh">
-                受灾群众不得不徒手弯腰清泥。泥浆中混杂着碎玻璃、漏电电线与生活污水病原体（如钩端螺旋体），极易通过皮肤细微伤口侵入人体，带来严重次生伤害。
+                受灾群众只能弯腰徒手铲泥。淤泥中混杂着碎玻璃、裸露电线与致命的水生病原体（如钩端螺旋体），极易通过皮肤伤口侵入人体引发严重次生灾害。
               </span>
             </p>
           </div>
         </div>
       </div>
 
-      <div class="who-banner">
-        <div class="who-icon">⚠️</div>
-        <div class="who-content">
+      <div class="research-note">
+        <span class="note-badge">PUBLIC HEALTH DATA</span>
+        <div class="note-content">
           <h4>
-            <span class="t-en">Public Health Data: Neglected Secondary Fatalities</span>
-            <span class="t-zh">疾控与公共卫生数据：被忽视的灾后次生威胁</span>
+            <span class="t-en">Underestimated Secondary Flood Casualties</span>
+            <span class="t-zh">公共卫生数据：被严重低估的灾后次生伤亡</span>
           </h4>
           <p>
             <span class="t-en">
-              According to WHO and CDC disaster health analyses, secondary fatalities from waterborne diseases and hazardous cleanup operations account for substantial proportions of post-flood casualties in developing regions. In severe leptospirosis cases with pulmonary or renal involvement, the case fatality rate reaches 5%–15%. Ordinary vacuums burn motors upon contact with heavy slurry, leaving zero affordable indoor tools.
+              According to WHO epidemiological assessments, secondary deaths from waterborne infections and cleanup injuries account for substantial fractions of flood fatalities in vulnerable regions. In severe leptospirosis cases with pulmonary or renal complications, the case fatality rate reaches 5%–15%. Ordinary domestic vacuums burn motors upon drawing wet sludge, leaving zero affordable indoor tools.
             </span>
             <span class="t-zh">
-              世卫组织（WHO）与疾控中心灾害分析指出，发展中国家洪灾后因水源性传染病与清淤外伤引起的次生伤亡长期被严重低估。其中钩端螺旋体病重症合并肺出血或肾衰竭时，病死率达 5%–15%。普通家用吸尘器遇湿泥立即烧毁电机，受灾群众长期面临专业工具真空。
+              世卫组织（WHO）流行病学评估表明，发展中国家洪灾后因水源性传染病与清淤伤害导致的次生伤亡长期被严重低估。其中重症钩体病病死率达 5%–15%。普通家用吸尘器吸入湿泥会瞬间烧损电机，受灾群体长期缺乏专用工具。
             </span>
           </p>
         </div>
@@ -757,109 +840,171 @@
     </div>
   </section>
 
-  <!-- Section 2: Engineering Architecture -->
-  <section id="architecture">
+  <!-- Section 2: Physical Hardware & Lab Prototype (NEW) -->
+  <section id="hardware" class="hardware-section">
     <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">
-          <span class="t-en">Engineered for Confined Spaces</span>
-          <span class="t-zh">专为狭窄室内研发的核心架构</span>
-        </h2>
-        <p class="section-desc">
-          <span class="t-en">
-            RECEDE ONE integrates high-negative-pressure extraction, non-atomizing chemical sanitization, and an articulated four-bar wheel-leg chassis into a single washdown body.
-          </span>
-          <span class="t-zh">
-            RECEDE ONE 将高负压密闭抽吸系统、耐腐蚀非雾化消杀流道与四连杆低矮轮腿底盘高度集成，整机支持高压水冲清洗与库站循环复用。
-          </span>
-        </p>
+      <div class="section-eyebrow">
+        <span class="t-en">02 / Verified Hardware</span>
+        <span class="t-zh">02 / 物理原型实机</span>
       </div>
+      <h2 class="section-heading">
+        <span class="t-en">From CAD Concept to Physical Working Prototypes</span>
+        <span class="t-zh">从数字设计到实验室实机验证</span>
+      </h2>
+      <p class="section-subhead">
+        <span class="t-en">
+          RECEDE ONE is not a render-only concept. We engineered and fabricated fully operational physical prototypes, validating the four-bar wheel-leg dynamics and high-viscosity silt extraction under lab and field conditions.
+        </span>
+        <span class="t-zh">
+          RECEDE ONE 绝非仅停留在电脑中的概念渲染。团队已全流程制作出物理样机，在实验室与泥浆实景中严谨验证了四连杆轮腿机械动力学与高稠度抽吸系统。
+        </span>
+      </p>
 
-      <div class="tech-showcase">
-        <div class="tech-img-box">
-          <img src="assets/robot-exploded.png" alt="RECEDE ONE Exploded Assembly Diagram">
+      <div class="hardware-gallery">
+        <div class="hw-card">
+          <img src="assets/prototype-chassis.jpg" alt="Physical aluminium wheel-leg robot chassis in robotics laboratory">
+          <div class="hw-body">
+            <span class="hw-badge">LAB VERIFIED PROTOTYPE</span>
+            <h4>
+              <span class="t-en">Fabricated Wheel-Leg Articulation Rig</span>
+              <span class="t-zh">实制四连杆轮腿铰接机构</span>
+            </h4>
+            <p>
+              <span class="t-en">
+                Aircraft-grade CNC aluminium chassis plate with multi-point mounting matrices, high-torque brushless hub motors, and articulated four-bar linkage providing dynamic ground posture adjustment.
+              </span>
+              <span class="t-zh">
+                采用航空级CNC铝合金开孔底盘与大扭矩无刷轮毂电机，四连杆结构实测可稳定提供动态姿态调节与高平稳越障能力。
+              </span>
+            </p>
+          </div>
         </div>
-        <div class="tech-summary">
-          <div class="subsystem-idx">SYSTEM INTEGRATION</div>
-          <h3 style="font-size:22px; margin-bottom:12px; color:#fff;">
-            <span class="t-en">Full Physical Isolation of Contaminants</span>
-            <span class="t-zh">全流程人泥物理隔离</span>
-          </h3>
-          <p style="color:var(--text-muted); font-size:14px; line-height:1.6; margin-bottom:18px;">
-            <span class="t-en">
-              Every fluid path is hermetically isolated from internal electronics. The high-vacuum turbine pulls dense wet silt straight into an airtight sealed hopper, while the dual-nozzle spray rail treats floors and vertical baseboards without releasing respiratory chlorine aerosols into enclosed residential air.
-            </span>
-            <span class="t-zh">
-              所有流体管路与机载核心电气元件全面密封隔离。大吸力负压风道将黏稠湿泥直接抽吸进密闭集泥仓，双向喷淋导轨在覆盖地面及踢脚线的同时，完全杜绝了密闭室内刺激性氯气雾的产生。
-            </span>
-          </p>
-          <div style="font-family:var(--font-mono); font-size:12px; color:var(--amber);">
-            → IP-RATED WASHDOWN ARCHITECTURE FOR RAPID DEPOT REDEPLOYMENT
+
+        <div class="hw-card">
+          <img src="assets/prototype-suction.jpg" alt="Field negative-pressure mud suction device test">
+          <div class="hw-body">
+            <span class="hw-badge">FIELD SUCTION TRIAL</span>
+            <h4>
+              <span class="t-en">High-Viscosity Silt Extraction Unit</span>
+              <span class="t-zh">高稠度湿泥负压抽吸实测</span>
+            </h4>
+            <p>
+              <span class="t-en">
+                Dual-stage vacuum flowpath pulling saturated slurry directly into a hermetic collection module. Tested on saturated mud mixtures with continuous liquid-solid separation.
+              </span>
+              <span class="t-zh">
+                双级真空风道直接吸入饱和泥浆混合物，实测验证固液气分离顺畅，抽吸稠泥不发生电机过载或管路气堵。
+              </span>
+            </p>
           </div>
         </div>
       </div>
 
-      <div class="subsystem-grid">
-        <div class="subsystem-card">
-          <div class="subsystem-idx">01 / EXTRACTION</div>
+      <!-- Exploded Architecture Banner -->
+      <div class="exploded-banner">
+        <img src="assets/robot-exploded.png" alt="RECEDE ONE Exploded System Architecture">
+        <div class="exploded-content">
+          <h3>
+            <span class="t-en">Integrated Fluidic & Mechanical Architecture</span>
+            <span class="t-zh">流道与机械结构全集成架构</span>
+          </h3>
+          <p>
+            <span class="t-en">
+              Every subsystem is modular and isolated. The high-vacuum turbine, hermetic silt chamber, non-atomizing disinfection pump, and dual-axis wheel-leg linkages integrate into an IP-rated washdown shell engineered for multi-disaster deployment.
+            </span>
+            <span class="t-zh">
+              核心系统模块化严密隔离。真空负压透平、密封集泥仓、耐腐蚀定向喷淋泵与四连杆轮腿机械总成共同集成于高防水等级外壳内，支持整机高压冲洗复用。
+            </span>
+          </p>
+          <div style="font-family:var(--font-mono); font-size:12px; color:var(--accent); font-weight:700;">
+            ✓ UTILITY MODEL PATENT PENDING · FULL BOM OPTIMIZED FOR DEPOT REUSE
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Engineering Architecture (Editorial 4 Columns) -->
+  <section id="engineering">
+    <div class="container">
+      <div class="section-eyebrow">
+        <span class="t-en">03 / Core Systems</span>
+        <span class="t-zh">03 / 核心技术体系</span>
+      </div>
+      <h2 class="section-heading">
+        <span class="t-en">Four Technical Innovations</span>
+        <span class="t-zh">解决室内复杂工况的四大核心创新</span>
+      </h2>
+      <p class="section-subhead">
+        <span class="t-en">
+          Engineered to overcome low clearances, sticky sediment, airborne chemical hazards, and depot refurbishment cycles.
+        </span>
+        <span class="t-zh">
+          针对低矮通过性、高稠度粘滞泥浆、刺激性化学酸雾以及应急库站维护周期所作出的针对性工程攻关。
+        </span>
+      </p>
+
+      <div class="subsystem-row">
+        <div class="subsystem-item">
+          <div class="subsystem-num">01 / SUCTION</div>
           <h4>
             <span class="t-en">Sealed Negative-Pressure Extraction</span>
-            <span class="t-zh">真空负压密闭抽吸系统</span>
+            <span class="t-zh">负压密闭抽吸仓</span>
           </h4>
           <p>
             <span class="t-en">
-              Industrial-grade negative pressure draws wet, saturated mud directly into an enclosed, leakproof reservoir without open-bucket scooping or splashing. Eliminates aerosol dispersion and shields human operators.
+              Draws saturated wet silt directly into an enclosed, leakproof container via high-efficiency negative pressure, eliminating splashing and aerosol dispersion.
             </span>
             <span class="t-zh">
-              采用工业级真空负压风道，直接将稠密湿泥吸入密封储泥仓中，全程无漏浆与泥水飞溅，切断气溶胶扩散，让人工彻底脱离脏污接触。
+              高负压风道将饱和湿泥直接吸入全密封防漏集泥箱，全程无喷溅与气溶胶飞散，杜绝操作人员接触病原体。
             </span>
           </p>
         </div>
 
-        <div class="subsystem-card">
-          <div class="subsystem-idx">02 / DISINFECTION</div>
+        <div class="subsystem-item">
+          <div class="subsystem-num">02 / SANITIZATION</div>
           <h4>
             <span class="t-en">Targeted Non-Atomizing Disinfection</span>
-            <span class="t-zh">耐腐蚀定向无雾化消杀</span>
+            <span class="t-zh">耐氯定向无雾化消杀</span>
           </h4>
           <p>
             <span class="t-en">
-              Equipped with chlorine-resistant PP/PE fluid lines and precision fan nozzles. Uniformly deposits liquid disinfectant across floor surfaces and vertical baseboards up to 200mm high, preventing toxic chlorine mist from lingering indoors.
+              Chlorine-resistant PP/PE fluidics deliver precision fan spray to floors and ≤200mm baseboards, preventing toxic chlorine mist indoors.
             </span>
             <span class="t-zh">
-              配备耐氯PP/PE流体管道与精密扇形喷嘴，定向湿润地面及≤200mm踢脚线缝隙，不产生弥漫性刺激性酸雾，确保消杀彻底且室内无害。
+              耐腐蚀PP/PE管道结合扇形喷嘴，定向湿润地面及≤200mm踢脚线，杜绝刺激性氯气雾在密闭室内弥漫。
             </span>
           </p>
         </div>
 
-        <div class="subsystem-card">
-          <div class="subsystem-idx">03 / MOBILITY</div>
+        <div class="subsystem-item">
+          <div class="subsystem-num">03 / MOBILITY</div>
           <h4>
             <span class="t-en">4-Bar Articulated Wheel-Leg Chassis</span>
-            <span class="t-zh">四连杆轮腿超低矮底盘</span>
+            <span class="t-zh">四连杆超低矮轮腿底盘</span>
           </h4>
           <p>
             <span class="t-en">
-              The four-bar linkage mechanism climbs over 20mm doorway thresholds, small steps, and floor debris, while keeping overall height ultra-compact to glide beneath furniture and interior obstacles.
+              Low-profile clearance slides under domestic furniture, while the 4-bar linkage climbs over 20mm doorway sills and floor obstacles.
             </span>
             <span class="t-zh">
-              四连杆连杆机械构型可稳健翻越20mm室内门槛、台阶和散落杂物，同时维持超低趴体态，可自如钻入茶几床底等低矮死角。
+              超低趴底盘可滑入床底家具死角，四连杆铰接机构可平稳跨越20mm室内门槛、台阶和散落杂物。
             </span>
           </p>
         </div>
 
-        <div class="subsystem-card">
-          <div class="subsystem-idx">04 / CYCLE</div>
+        <div class="subsystem-item">
+          <div class="subsystem-num">04 / CYCLE</div>
           <h4>
-            <span class="t-en">Washdown Architecture for Depot Reuse</span>
-            <span class="t-zh">整机高压冲洗与循环复用</span>
+            <span class="t-en">Washdown Body for Depot Reuse</span>
+            <span class="t-zh">整机水洗与库站多灾周转</span>
           </h4>
           <p>
             <span class="t-en">
-              Smooth, hydrophobic sealed body panels allow centralized high-pressure washdown at regional emergency depots. The same fleet can be repeatedly deployed across multiple flood events and communities.
+              Smooth, hydrophobic sealed body supports direct high-pressure hose washdown at emergency depots, enabling multi-season fleet redeployment.
             </span>
             <span class="t-zh">
-              全平滑耐冲洗密封外壳设计，支持在防汛应急储备库站直接使用高压水枪整机冲洗消毒，保障多灾次、多社区无损周转复用。
+              全平滑易洁密封外壳，支持在应急储备站直接以高压水枪整机冲洗消毒，保障多汛期、多社区循环周转。
             </span>
           </p>
         </div>
@@ -867,201 +1012,200 @@
     </div>
   </section>
 
-  <!-- Section 3: Field Validation -->
+  <!-- Section 4: Empirical Validation -->
   <section id="validation">
     <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">
-          <span class="t-en">Empirical Field & Laboratory Validation</span>
-          <span class="t-zh">实地环境与实验室实测数据</span>
-        </h2>
-        <p class="section-desc">
-          <span class="t-en">
-            Tested under simulated post-flood residential environments: dense wet sediment on tile flooring, narrow doorframes, and contaminated baseboard corners.
-          </span>
-          <span class="t-zh">
-            在模拟洪涝退水后的真实居住环境内进行全流程测试：瓷砖高稠度湿泥、狭窄门洞、门槛通过及踢脚线消杀盲区。
-          </span>
-        </p>
+      <div class="section-eyebrow">
+        <span class="t-en">04 / Field Validation</span>
+        <span class="t-zh">04 / 实测数据验证</span>
       </div>
+      <h2 class="section-heading">
+        <span class="t-en">Tested in Rigorous Disaster Simulations</span>
+        <span class="t-zh">模拟水浸房的真实数据检验</span>
+      </h2>
+      <p class="section-subhead">
+        <span class="t-en">
+          Validated on wet sediment tiles, narrow domestic doors, and wall baseboard joints in simulated flood conditions.
+        </span>
+        <span class="t-zh">
+          在模拟洪涝退水后的真实居住环境内开展高负荷测试：瓷砖高稠度湿泥、狭窄门廊通过及踢脚线消杀均匀度。
+        </span>
+      </p>
 
-      <div class="trials-grid">
-        <div class="trial-card">
-          <div class="trial-img-wrapper">
-            <span class="trial-badge">EXTRACTION TEST</span>
-            <img src="assets/test-suction-before.jpg" alt="Wet silt extraction trial before">
+      <div class="validation-grid">
+        <div class="val-card">
+          <div class="val-media">
+            <img src="assets/test-suction-before.jpg" alt="Wet silt suction test before and after">
           </div>
-          <div class="trial-info">
+          <div class="val-text">
+            <div class="val-metric-lead">&gt;85%</div>
             <h4>
-              <span class="t-en">&gt;85% Single-Pass Silt Clearance</span>
-              <span class="t-zh">单次通过泥浆清除率 &gt;85%</span>
+              <span class="t-en">Single-Pass Silt Extraction</span>
+              <span class="t-zh">单次通过泥浆清除率</span>
             </h4>
             <p>
               <span class="t-en">
-                In trials on flooded residential tiles with 15–30mm sediment thickness, single-pass extraction removed over 85% of wet mud mass without nozzle stalling or liquid overflow.
+                Over 85% of viscous mud cleared in a single forward pass on tile surfaces with 15–30mm saturated sediment.
               </span>
               <span class="t-zh">
-                在15–30mm厚湿泥覆盖的模拟地面上，单次作业即可清除85%以上积泥，负压通道无堵塞，密封集泥箱全程无渗漏。
+                在15–30mm厚湿泥覆盖的模拟地面上，单次行进作业即可清除85%以上积泥，负压通道无堵塞。
               </span>
             </p>
           </div>
         </div>
 
-        <div class="trial-card">
-          <div class="trial-img-wrapper">
-            <span class="trial-badge">SANITIZATION TEST</span>
-            <img src="assets/test-spray.jpg" alt="Disinfection spray paper test">
+        <div class="val-card">
+          <div class="val-media">
+            <img src="assets/test-spray.jpg" alt="Water sensitive paper spray test">
           </div>
-          <div class="trial-info">
+          <div class="val-text">
+            <div class="val-metric-lead">≤200mm</div>
             <h4>
-              <span class="t-en">≤200mm Baseboard Wet-Line Reach</span>
-              <span class="t-zh">≤200mm 踢脚线定向消杀</span>
+              <span class="t-en">Baseboard Disinfection Reach</span>
+              <span class="t-zh">踢脚线精准定向消杀</span>
             </h4>
             <p>
               <span class="t-en">
-                Water-sensitive paper validation demonstrated over 90% uniform coverage on floors and vertical wall bases up to 200mm, with zero airborne droplet drift beyond 400mm.
+                Water-sensitive paper trials proved uniform liquid coverage up to 200mm vertical baseboards with zero aerosol drift.
               </span>
               <span class="t-zh">
-                采用水敏纸检测法验证，喷洒均匀覆盖地面及200mm高踢脚线盲区，有效覆盖率超90%，且无悬浮气溶胶飘散。
+                经水敏纸显色验证，喷洒均匀覆盖地面及200mm高踢脚线缝隙，且无肉眼可见气溶胶飘散。
               </span>
             </p>
           </div>
         </div>
 
-        <div class="trial-card">
-          <div class="trial-img-wrapper">
-            <span class="trial-badge">CHASSIS TRIAL</span>
+        <div class="val-card">
+          <div class="val-media">
             <img src="assets/robot-side.png" alt="Chassis low clearance test">
           </div>
-          <div class="trial-info">
+          <div class="val-text">
+            <div class="val-metric-lead">&gt;2.0 h</div>
             <h4>
-              <span class="t-en">&gt;2.0 Hours Continuous Mission Runtime</span>
-              <span class="t-zh">&gt;2.0 小时满载持续作业续航</span>
+              <span class="t-en">Continuous Mission Endurance</span>
+              <span class="t-zh">满载作业持续续航</span>
             </h4>
             <p>
               <span class="t-en">
-                Battery power sustains suction, propulsion, and fluid spray for over two hours on a single charge. 90%+ positive feedback from interviewed emergency personnel and sanitizers.
+                Battery power sustains suction, propulsion, and sanitization for over 2 hours. 90%+ positive rating from professional responders.
               </span>
               <span class="t-zh">
-                单次充电可维持负压吸泥、底盘行进与定向消杀连续作业2小时以上。调研的专业救援队与消杀人员中，超90%对人泥隔离效果给予高度认可。
+                单次充电可维持负压吸泥、底盘行进与定向消杀连续作业2小时以上，受访专业消杀队伍90%+正面评价。
               </span>
             </p>
           </div>
         </div>
       </div>
 
-      <div class="specs-box">
-        <div class="specs-head">
-          <span>HARDWARE SPECIFICATIONS & RATINGS</span>
-          <span>RECEDE ONE (GEN 1)</span>
+      <!-- Technical Matrix -->
+      <div class="spec-matrix">
+        <div class="matrix-title">
+          <span>HARDWARE SPECIFICATIONS SUMMARY</span>
+          <span>RECEDE ONE · REVISION 2</span>
         </div>
-        <div class="specs-grid">
-          <div class="spec-item">
-            <div class="spec-label">CHASSIS TYPE</div>
-            <div class="spec-val">4-Bar Articulated Wheel-Leg</div>
+        <div class="matrix-grid">
+          <div class="matrix-cell">
+            <div class="cell-lbl">CHASSIS ARCHITECTURE</div>
+            <div class="cell-val">4-Bar Articulated Wheel-Leg</div>
           </div>
-          <div class="spec-item">
-            <div class="spec-label">THRESHOLD CLIMB</div>
-            <div class="spec-val">20 mm Solid Sills</div>
+          <div class="matrix-cell">
+            <div class="cell-lbl">THRESHOLD OBSTACLE</div>
+            <div class="cell-val">20 mm Solid Sills</div>
           </div>
-          <div class="spec-item">
-            <div class="spec-label">SUCTION EFFICIENCY</div>
-            <div class="spec-val">&gt;85% Single Pass (Viscous Silt)</div>
+          <div class="matrix-cell">
+            <div class="cell-lbl">EXTRACTION EFFICIENCY</div>
+            <div class="cell-val">&gt;85% Single Pass (Viscous Mud)</div>
           </div>
-          <div class="spec-item">
-            <div class="spec-label">DISINFECTION REACH</div>
-            <div class="spec-val">Floors + ≤200 mm Baseboards</div>
+          <div class="matrix-cell">
+            <div class="cell-lbl">DISINFECTION HEIGHT</div>
+            <div class="cell-val">Floors + ≤200 mm Baseboards</div>
           </div>
-          <div class="spec-item">
-            <div class="spec-label">FLUID SYSTEM</div>
-            <div class="spec-val">Chlorine-Resistant PP/PE</div>
+          <div class="matrix-cell">
+            <div class="cell-lbl">FLUID COMPATIBILITY</div>
+            <div class="cell-val">Chlorine-Resistant PP/PE</div>
           </div>
-          <div class="spec-item">
-            <div class="spec-label">CONTINUOUS RUNTIME</div>
-            <div class="spec-val">&gt; 2.0 Hours / Battery Charge</div>
+          <div class="matrix-cell">
+            <div class="cell-lbl">CONTINUOUS RUNTIME</div>
+            <div class="cell-val">&gt; 2.0 Hours per Charge</div>
           </div>
-          <div class="spec-item">
-            <div class="spec-label">FULL UNIT COST</div>
-            <div class="spec-val">$305 (BOM + Assembly: $250)</div>
+          <div class="matrix-cell">
+            <div class="cell-lbl">TOTAL UNIT COST</div>
+            <div class="cell-val">$305 (BOM + Assembly: $250)</div>
           </div>
-          <div class="spec-item">
-            <div class="spec-label">CLEANUP ARCHITECTURE</div>
-            <div class="spec-val">IP-Rated Multi-Disaster Washdown</div>
+          <div class="matrix-cell">
+            <div class="cell-lbl">CLEANING RATING</div>
+            <div class="cell-val">IP-Rated Washdown Architecture</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Public Model & Social Impact -->
-  <section id="impact">
+  <!-- Section 5: Public Model & Social Impact -->
+  <section id="model" class="model-section">
     <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">
-          <span class="t-en">Public Model: Protecting Vulnerable Communities</span>
-          <span class="t-zh">公共价值闭环：政府集中储备，家庭零负担受惠</span>
-        </h2>
-        <p class="section-desc">
-          <span class="t-en">
-            High-tech humanitarian relief must not become an unaffordable luxury. RECEDE ONE deploys through a proven public procurement triangle: governments stockpile, depots cycle, and vulnerable residents pay zero out-of-pocket costs.
-          </span>
-          <span class="t-zh">
-            人道主义科技不应成为昂贵的奢侈品。RECEDE ONE 采用成熟的公共采买三角模型：政府集中储备、库站周转消杀，受灾低收入家庭享有零自付的安全清淤服务。
-          </span>
-        </p>
+      <div class="section-eyebrow">
+        <span class="t-en">05 / Social Value</span>
+        <span class="t-zh">05 / 公共落地模式</span>
       </div>
+      <h2 class="section-heading">
+        <span class="t-en">The Public Procurement Triangle</span>
+        <span class="t-zh">政府采买储备，受灾家庭零负担受惠</span>
+      </h2>
+      <p class="section-subhead">
+        <span class="t-en">
+          Humanitarian engineering must be affordable for the communities who need it most. Governments stockpile, depots maintain, and low-income residents receive zero-cost relief.
+        </span>
+        <span class="t-zh">
+          真正的人道主义科技不应成为高昂的商业奢侈品。RECEDE ONE 采用清晰的公共采买三角模型：政府集中储备、库站低成本周转，受灾低收入家庭零自付受惠。
+        </span>
+      </p>
 
-      <div class="triangle-flow">
-        <div class="flow-step">
-          <div class="flow-header">
-            <div class="flow-num">1</div>
-            <h4>
-              <span class="t-en">Government & Depot Procurement</span>
-              <span class="t-zh">应急物资库集中采购 / 租赁</span>
-            </h4>
-          </div>
+      <div class="model-steps">
+        <div class="model-step-card">
+          <div class="step-badge">1</div>
+          <h4>
+            <span class="t-en">Depot Stockpile & Lease</span>
+            <span class="t-zh">物资储备库集采与灵活租赁</span>
+          </h4>
           <p>
             <span class="t-en">
-              Emergency management authorities purchase standing fleets at $580 per unit or utilize seasonal standby leasing at $210/quarter, backed by standard maintenance contracts and official operator training.
+              Emergency management authorities purchase standing fleets at $580 per unit or utilize seasonal standby leasing at $210/quarter, integrated into official regional disaster preparedness frameworks.
             </span>
             <span class="t-zh">
-              地方应急管理部门与物资储备库以 $580/台 采购整机，或在汛期以 $210/季度 灵活租赁，配合官方操作员培训与耗材维保，纳入常态化防汛应急体系。
+              地方应急管理部门与物资储备库以 $580/台 采购整机，或在汛期以 $210/季度 灵活租赁，纳入官方常态化防汛应急体系。
             </span>
           </p>
         </div>
 
-        <div class="flow-step">
-          <div class="flow-header">
-            <div class="flow-num">2</div>
-            <h4>
-              <span class="t-en">Rapid Depot Turnaround & Washdown</span>
-              <span class="t-zh">库站快速清洗消毒与调配</span>
-            </h4>
-          </div>
+        <div class="model-step-card">
+          <div class="step-badge">2</div>
+          <h4>
+            <span class="t-en">Rapid Washdown & Cycle</span>
+            <span class="t-zh">库站快速冲洗与多灾周转</span>
+          </h4>
           <p>
             <span class="t-en">
-              Between deployments, robots return to centralized depots for standardized high-pressure rinse-down and disinfectant cartridge refilling at $42 turnaround expense, ready for the next flood season.
+              Units return to regional depots for standardized high-pressure rinse-down and disinfectant cartridge refilling at $42 turnaround expense, immediately ready for subsequent communities.
             </span>
             <span class="t-zh">
-              每次作业后，机器人返回区域应急库站进行高压冲洗与消毒液盒补充（单次周转维护全成本仅约$42），实现跨汛期、跨区域高效循环调度。
+              作业后返回区域应急库站进行高压冲洗消毒与耗材补充（单次周转维护成本仅约$42），实现跨汛期、跨区域高效循环调度。
             </span>
           </p>
         </div>
 
-        <div class="flow-step">
-          <div class="flow-header">
-            <div class="flow-num">3</div>
-            <h4>
-              <span class="t-en">Zero Cost for Flood-Hit Families</span>
-              <span class="t-zh">受灾家庭零负担安全复原</span>
-            </h4>
-          </div>
+        <div class="model-step-card">
+          <div class="step-badge">3</div>
+          <h4>
+            <span class="t-en">Zero Cost for Families</span>
+            <span class="t-zh">低收入家庭零负担复原</span>
+          </h4>
           <p>
             <span class="t-en">
-              Community volunteer response units and property teams dispatch robots directly to vulnerable, low-income households, restoring safe living conditions without requiring families to pay private contractor fees.
+              Community volunteer response teams dispatch units directly to vulnerable households, restoring clean, safe living spaces without imposing expensive private contractor fees.
             </span>
             <span class="t-zh">
-              社区基层抢险队与物业网格员直接操作设备入户作业，低收入受灾家庭无需支付昂贵的商业消杀费用，免受徒手扒泥病原体感染之苦。
+              社区基层抢险队与网格员操作设备直接入户清淤，低收入受灾家庭无需支付商业消杀费用，告别徒手扒泥感染致病之苦。
             </span>
           </p>
         </div>
@@ -1071,19 +1215,28 @@
 
   <!-- Footer -->
   <footer>
-    <div class="container footer-inner">
-      <div>
-        <div style="font-weight:700; color:#fff; margin-bottom:4px;">RECEDE ONE · Wayi Robotics</div>
-        <div>Conrad Challenge China 2026 Submission</div>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div style="font-weight:800; font-size:18px; color:var(--text); margin-bottom:6px;">RECEDE ONE</div>
+          <div class="footer-meta">
+            <div>Wayi Robotics · Conrad Challenge China 2026 Submission</div>
+            <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">Low-Profile Indoor Silt Recovery & Targeted Sanitization System</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:13.5px; font-weight:600; color:var(--text);">Humanitarian Disaster Relief Robotics</div>
+          <div style="font-size:12px; color:var(--text-muted); font-family:var(--font-mono); margin-top:4px;">Designed with dignity for flood-affected communities</div>
+        </div>
       </div>
-      <div style="text-align:right;">
-        <div>Engineered for Humanitarian Disaster Recovery & Public Health</div>
-        <div style="font-family:var(--font-mono); font-size:11px; margin-top:4px;">Designed with care for flood-hit families</div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Wayi Robotics. All rights reserved.</div>
+        <div>Conrad Challenge 2026 · Innovation Brief & Engineering Portfolio</div>
       </div>
     </div>
   </footer>
 
-  <!-- Script for Language Toggle -->
   <script>
     const btn = document.getElementById('langToggle');
     btn.addEventListener('click', () => {
