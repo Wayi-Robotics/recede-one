@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recede One — Indoor flood cleanup robot</title>
+  <meta name="description" content="Meet the student team designing a remote-controlled robot to pick up wet mud inside homes after floods. Try the wheel-leg demo and see our prototype tests.">
+  <meta name="theme-color" content="#f3f8fc">
+  <meta property="og:title" content="Recede One — After the flood, the mud stays.">
+  <meta property="og:description" content="A student project for indoor flood cleanup. Explore the wheel-leg concept and see what we’ve tested.">
+  <meta property="og:image" content="https://recede-one.top/assets/conrad/doorway.webp">
+  <meta property="og:url" content="https://recede-one.top/conrad.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23065dd4'/%3E%3Cpath d='M5 17Q10 9 20 15T35 13M5 26Q10 18 20 24T35 22' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/conrad/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+    @font-face{font-family:Current;src:url(assets/conrad/serif-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+    :root{--ink:#0b243d;--text:#364f64;--blue:#075ed0;--deep:#044aa6;--ice:#edf6fc;--rule:#d1e0eb;--paper:#fff;--muted:#506a7d;--bar:80px;--edge:6.4vw}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,p,figure,ol{margin:0}p{color:var(--text);text-wrap:pretty;letter-spacing:-.012em}
+    a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+    button{font:inherit;border:0;padding:0;background:none;cursor:pointer}
+    :focus-visible{outline:3px solid #ec830d;outline-offset:4px}
+    img{display:block;width:100%;height:auto}svg{display:block;flex:none}
+    .icon{height:20px;width:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .symbols{width:0;height:0;position:absolute;overflow:hidden}
+    .frame{width:min(100% - 2 * var(--edge),1392px);margin:auto}
+    .flex,.identity,.primary,.quiet,.overline,.language,.links,.mode,.mode button,.photo-caption{display:flex;align-items:center}
+    .flex{justify-content:space-between;gap:24px}
+    header{height:var(--bar);background:#ffffffef;backdrop-filter:blur(16px);position:sticky;top:0;z-index:9;box-shadow:0 1px 0 #183e5a0d}
+    header .frame{height:100%}.identity{gap:11px;font-size:23px;font-weight:780;line-height:1;white-space:nowrap;letter-spacing:-.06em}
+    .identity svg{width:44px;height:36px;color:var(--blue)}
+    .links{gap:clamp(22px,3vw,48px);font-size:14px;letter-spacing:-.02em;font-weight:520}
+    .links a{padding:12px 0;position:relative}.links a:hover,.quiet:hover,.language button:hover,footer a:hover{color:var(--blue)}
+    .links a[aria-current]{color:var(--blue)}.links a[aria-current]:after{content:'';position:absolute;bottom:5px;height:2px;background:var(--blue);inset-inline:0}
+    .language{gap:6px;font-size:14px;font-weight:530}.language .icon{width:18px;margin-right:4px}.language button{min-height:44px;min-width:32px;color:var(--muted)}.language [aria-pressed=true]{font-weight:720;color:var(--blue)}.language i{height:14px;width:1px;background:#c3ced9}
+    .menu{display:none}.hero{position:relative;isolation:isolate;overflow:hidden;background:#ebf4fa}
+    .hero-art{position:absolute;inset:0;z-index:-1;object-fit:cover;object-position:50% 49%;height:100%}
+    .hero .frame{position:relative;display:flex;align-items:center;min-height:clamp(560px,48.8vw,800px);padding-block:60px 76px}
+    .overline,.meta{font-size:11px;font-weight:680;line-height:1.45;letter-spacing:.135em;text-transform:uppercase;color:var(--blue)}
+    .overline{gap:12px}.overline svg{width:31px;height:15px}.overline i{width:6px;height:6px;border-radius:50%;background:currentColor}
+    h1,h2,h3{font-weight:580;text-wrap:balance;line-height:1.09;letter-spacing:-.052em}
+    h1{font-size:clamp(63px,6.38vw,105px);margin:24px 0 25px;line-height:.99;letter-spacing:-.071em;font-weight:590}
+    h1 span,h1 em{display:block;white-space:nowrap}em{font-family:Current,Georgia,serif;color:var(--blue);font-style:italic;font-weight:400;letter-spacing:-.052em}
+    h1 em{font-size:1.05em;line-height:1.09}
+    .lead{font-size:clamp(17px,1.4vw,22px);line-height:1.57;max-width:27em;letter-spacing:-.017em}
+    .actions{display:flex;align-items:center;gap:30px;margin-top:34px}
+    .primary,.quiet{font-size:15px;font-weight:590;letter-spacing:-.02em;gap:10px;min-height:48px;justify-content:center}
+    .primary{border-radius:99px;background:var(--blue);color:#fff;height:54px;padding:0 25px;gap:12px;transition:transform .2s,background .2s}
+    .primary:hover{background:var(--deep);transform:translateY(-2px)}.quiet .icon{width:18px;height:18px}
+    .render-tag{position:absolute;right:0;bottom:5%;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:530;color:#25455e;background:#f7fcffde;border-radius:30px;padding:7px 14px;backdrop-filter:blur(9px)}.render-tag .icon{height:16px;width:16px}
+    .section{padding-block:clamp(80px,8.1vw,132px)}
+    h2{font-size:clamp(40px,4.1vw,68px)}h2 em{font-size:1.05em}h3{font-size:clamp(23px,2.1vw,34px);margin:13px 0;letter-spacing:-.04em}
+    .story,.section-head,.lab,.field{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+    .story{padding-block:clamp(72px,7.1vw,112px);align-items:start}.story h2,.section-head h2,.field h2{margin-top:18px}
+    .story p,.section-head p,.field p{font-size:clamp(17px,1.39vw,21px);line-height:1.67}
+    .story p+p{margin-top:15px}.story strong{color:var(--ink);font-weight:630}
+    .story a{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-size:14px;font-weight:570;margin-top:14px}.story a:hover span{text-decoration:underline}.story .icon{width:16px}
+    .lab{grid-template-columns:1.42fr 1fr;gap:5%;background:var(--ice);padding:clamp(25px,3.7vw,60px);border-radius:26px;position:relative;overflow:hidden}
+    .lab h2{font-size:clamp(34px,3.25vw,55px);margin:16px 0 20px}.lab .meta{color:var(--muted);font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.09em}
+    .mode{background:#dbeaf7;gap:3px;padding:5px;border-radius:99px;width:100%;margin:22px 0 18px}
+    .mode button{border-radius:99px;min-height:46px;flex:1;gap:8px;justify-content:center;font-size:14px;font-weight:590;letter-spacing:-.022em;transition:background .15s,color .15s}
+    .mode button[aria-pressed=true]{color:white;background:var(--blue)}.mode button:not([aria-pressed=true]):hover{background:#ffffff80}
+    .mode .icon{width:17px}.mode-text{min-height:6.4em;line-height:1.6}.mode-text strong{font-weight:650;color:var(--ink)}
+    .lab .quiet{justify-content:flex-start;color:var(--blue);margin-top:6px;font-size:14px}.lab .quiet:hover{text-decoration:underline}
+    .drawing{width:100%;height:auto;overflow:visible}.drawing text{font:570 19px Inter,sans-serif;fill:#124361}.drawing .accent{fill:var(--blue);font-weight:670}
+    .lift-only,.raised .low-only{opacity:0}.raised .lift-only,.low-only{opacity:1}.lift-only,.low-only{transition:opacity .2s}
+    .section-head{align-items:end;margin-bottom:40px}.photos{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+    .evidence{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1.48;background:var(--ice)}
+    .evidence img{width:100%;height:100%;object-fit:cover;object-position:52% 52%}.evidence button{display:block;width:100%;height:100%;position:relative;overflow:hidden;cursor:zoom-in}
+    .evidence img{transition:transform .3s}.evidence button:hover img{transform:scale(1.03)}
+    .zoom{position:absolute;bottom:14px;right:14px;background:white;display:grid;place-items:center;height:38px;width:38px;border-radius:50%}.zoom svg{width:17px}
+    .frames{display:grid;grid-template-columns:1fr 1fr;gap:4px}.frames img{object-position:50% 52%}.frames button{min-height:0}
+    .photo-caption{gap:10px;color:var(--muted);font-weight:530;font-size:13px;margin-top:17px}.photo-caption .icon{width:17px;height:17px}
+    .photos p{max-width:54ch;line-height:1.65}.next{margin-top:48px;border-block:1px solid var(--rule);padding:27px 0;display:flex;gap:5%;align-items:baseline}.next .meta{flex:none}.next p{font-size:18px;color:var(--ink)}
+    .community{background:linear-gradient(130deg,#e4f3ff,#f5fafd);overflow:hidden}.field{align-items:start}.field p{margin:24px 0}.field .quiet{color:var(--blue);display:inline-flex}
+    .process{list-style:none;padding:0;position:relative}.process li{display:grid;grid-template-columns:60px 1fr;gap:22px;padding-bottom:32px;position:relative}.process li:last-child{padding-bottom:0}
+    .process li:not(:last-child):before{content:'';position:absolute;left:29px;top:52px;bottom:-4px;width:1px;background:#aecdec}
+    .process .icon{border-radius:50%;width:60px;height:60px;background:white;stroke-width:1.5;color:var(--blue);padding:15px;z-index:1}
+    .process h3{margin-top:3px;font-size:22px;margin-bottom:7px}.process p{margin:0;font-size:16px}
+    .share-status{font-size:14px;overflow-wrap:anywhere}.share-status a{text-decoration:underline}
+    footer{padding:42px 0}footer small{color:var(--muted);font-size:13px}footer .identity{font-size:20px}footer .quiet{font-size:14px}
+    dialog{padding:0;max-width:94vw;max-height:94dvh;border:none;border-radius:16px;color:var(--ink);background:white}dialog::backdrop{background:#061e34cc}
+    dialog img{max-height:76dvh;object-fit:contain;width:auto;max-width:100%;margin:auto}dialog .flex{padding:12px 20px;font-size:14px;max-width:780px}dialog button{width:44px;height:44px;display:grid;place-items:center;flex:none}body:has(dialog[open]){overflow:hidden}
+    html:lang(zh) h1{font-size:clamp(56px,5.6vw,98px);line-height:1.16;letter-spacing:-.045em}html:lang(zh) em{font-family:'Noto Serif CJK SC',Songti SC,serif;font-weight:670;font-style:normal;line-height:1.21}
+    html:lang(zh) h2,html:lang(zh) h3{line-height:1.22;letter-spacing:-.035em}html:lang(zh) .field em{display:block}html:lang(zh) .field h2 span{white-space:nowrap}html:lang(zh) p{line-height:1.78}html:lang(zh) .overline,html:lang(zh) .meta{font-size:13px}
+    @media(min-width:1650px){.hero-art{object-fit:fill}.hero .frame{min-height:min(47vw,930px)}}
+    @media(max-width:1080px){:root{--edge:5vw;--bar:72px}.hero-art{object-position:57% center}.lead{max-width:24em}.links{gap:22px}.identity{font-size:21px}.lab{grid-template-columns:1.25fr 1fr;gap:4%}.mode button{font-size:13px}.mode-text{min-height:8em}.lab{padding:30px}.hero .frame{min-height:55vw}.actions{gap:20px}.story,.section-head,.field{gap:5%}}
+    @media(max-width:920px){
+      :root{--bar:68px}.language{margin-left:auto}.menu{display:grid;place-items:center;width:44px;height:44px;margin:0 0 0 -12px}
+      .menu .icon{width:24px;height:24px}.links{display:none;position:absolute;inset:100% 0 auto;background:#fff;padding:8px var(--edge) 24px;box-shadow:0 15px 30px #09264118;gap:2px}.links.open{display:flex;flex-direction:column;align-items:flex-start;font-size:16px}
+      h1{font-size:6.7vw}.hero .frame{padding-block:48px 65px}.hero-art{object-position:54% center}.lead{font-size:16px;max-width:43vw}.primary{height:50px;padding-inline:20px}.actions .quiet,.primary{font-size:14px}.hero .overline{font-size:10px}
+      .lab{display:flex;flex-direction:column-reverse;gap:4px;padding:40px}.lab .controls{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.lab .overline,.lab h2{grid-column:1}.mode{grid-column:2;grid-row:1/3;align-self:center}.mode-text{grid-column:span 2;min-height:4.8em}.lab .quiet{display:none}.sketch{width:min(95%,560px)}
+      .story,.section-head,.field{gap:4%}.process li{gap:14px}.photos{gap:3%}.section-head{align-items:center}.next p{font-size:16px}.process p{font-size:15px}
+    }
+    @media(min-width:721px) and (max-width:920px){
+      .hero-art{height:min(100%,55vw);top:auto;object-position:78% center;mask-image:linear-gradient(transparent,#000 10%)}
+      .hero .frame{padding-block:44px 58px}.hero .lead{max-width:42vw}
+    }
+    @media(max-width:720px){
+      :root{--bar:63px;--edge:5.35vw}header .frame{gap:18px}.identity{font-size:19px;gap:8px}.identity svg{width:35px;height:30px}.language .icon{display:none}.language{font-size:13px;gap:4px}
+      .hero{background:#edf6fb}.hero .frame{display:block;padding:37px 0 0;min-height:0}.hero .frame:after{content:'';display:block;height:min(96vw,515px)}
+      .hero-art{inset:auto auto 0 50%;width:100%;height:min(100vw,535px);object-position:94% 50%;transform:translateX(-50%);mask-image:linear-gradient(transparent,#000 13%)}
+      .hero .overline{font-size:10px;gap:10px}.overline svg{width:27px}.overline{font-size:10px;gap:9px}h1{font-size:clamp(40px,11.65vw,70px);margin:19px 0 16px;line-height:1.03}
+      .lead{font-size:16px;line-height:1.54;max-width:31em}.actions{gap:22px;margin-top:22px}.primary{padding:0 18px;gap:9px}.primary,.actions .quiet{font-size:14px;white-space:nowrap}.render-tag{font-size:10px;bottom:14px;right:0;padding:6px 10px;gap:6px}.render-tag .icon{width:14px;height:14px}
+      .section,.story{padding-block:56px}.story,.section-head,.field,.photos{display:grid;grid-template-columns:1fr;gap:20px}h2{font-size:clamp(34px,8.8vw,48px)}.story h2,.section-head h2,.field h2{margin-top:14px}
+      .story p,.section-head p,.field p,.photos p{font-size:16px}.story p+p{margin-top:13px}.lab{width:100%;border-radius:0;padding:42px var(--edge) 36px;gap:0}.lab .controls{display:block}.lab h2{font-size:clamp(30px,8vw,43px);margin:14px 0 20px}.mode{margin:18px 0 14px}.mode button{font-size:14px}.mode-text{font-size:15px;min-height:6.4em}.sketch{width:100%}.drawing text{font-size:22px}.lab .meta{font-size:10px;margin-top:5px}
+      .section-head{margin-bottom:28px}.photos{gap:34px}.evidence{aspect-ratio:1.36;border-radius:12px}.photo-caption{margin-top:14px;font-size:12px}.photos h3{margin:10px 0}.next{display:block;margin-top:32px;padding-block:22px}.next p{margin-top:9px}
+      .process li{grid-template-columns:50px 1fr;gap:16px;padding-bottom:24px}.process .icon{height:50px;width:50px;padding:12px}.process li:not(:last-child):before{left:25px;top:48px}.process h3{font-size:20px}.process p{font-size:15px}.field>div>p{margin:16px 0 7px}.field{gap:30px}footer{padding:25px 0}footer .frame{display:grid;grid-template-columns:1fr auto;gap:12px}footer small{grid-row:2;grid-column:span 2;font-size:12px}footer .quiet{font-size:13px;gap:6px}footer .identity{font-size:18px}
+      html:lang(zh) h1{font-size:clamp(38px,10.6vw,64px)}html:lang(zh) .overline,html:lang(zh) .meta{font-size:11px}html:lang(zh) .mode-text{min-height:5.4em}
+    }
+    @media(max-width:365px){.actions{gap:14px}.primary{padding:0 14px}.primary,.actions .quiet,.mode button{font-size:13px}.mode button{gap:5px}.lead{font-size:15px}.identity{font-size:17px}.language{gap:2px}.hero .overline{font-size:9px}.mode-text{min-height:8em}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="tide" viewBox="0 0 48 38"><path fill="currentColor" d="M0 17C9 15 12 1 21 1c8 0 11 12 24 7C36 23 27 9 21 10S12 24 0 17Z"/><path fill="currentColor" d="M0 27c13 2 15-14 23-14s12 11 25 2C38 35 28 21 22 22S13 36 0 27Z"/><path fill="currentColor" d="M12 36c6-1 8-11 15-10s9 6 17 1c-7 13-13 6-18 6s-7 7-14 3Z"/></symbol>
+    <symbol id="wave" viewBox="0 0 34 14"><path d="M1 5Q5 0 10 4T18 4T26 4T33 3M1 11Q5 6 10 10T18 10T26 10T33 9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="hamburger" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h5l2-3h4l2 3h5q1 0 1 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M4 20l6-6m4-4 6-6"/></symbol>
+  </svg>
+  <header><div class="frame flex">
+    <a class="identity" href="#top"><svg aria-hidden="true"><use href="#tide"/></svg>Recede One</a>
+    <nav class="links" id="navigation" aria-label="Main navigation" data-label="主导航">
+      <a href="#story" data-cn="我们的故事">Our story</a>
+      <a href="#demo" data-cn="原理演示">How it works</a>
+      <a href="#tests" data-cn="样机试验">Prototype tests</a>
+      <a href="#community" data-cn="社区方案">Community</a>
+    </nav>
+    <div class="language">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+      <button lang="en" aria-pressed="true">EN</button><i></i><button lang="zh-CN" aria-pressed="false">中文</button>
+    </div>
+    <button class="menu" aria-expanded="false" aria-label="Menu" data-label="菜单" aria-controls="navigation"><svg class="icon"><use href="#hamburger"/></svg></button>
+  </div></header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <img class="hero-art" src="assets/conrad/doorway.webp" width="2880" height="1440" fetchpriority="high" alt="Design render of the Recede One wheel-leg robot with a wide intake close to a wet floor" data-alt="退潮一号轮腿版设计渲染图，宽吸头贴近湿润地面">
+      <div class="frame">
+        <div>
+          <div class="overline"><svg aria-hidden="true"><use href="#wave"/></svg><span data-cn="退潮一号 · 灾后室内清淤机器人">Indoor flood cleanup robot</span></div>
+          <h1 id="headline"><span data-cn="洪水退了，">After the flood,</span> <em data-cn="泥还在屋里。">the mud stays.</em></h1>
+          <p class="lead" data-cn="退水后，许多家庭只能靠人力铲泥。我们是一支学生团队，正在设计一台遥控机器人，帮居民吸走屋里的湿泥。">Families often shovel mud out of flooded homes by hand. Our student team is building a robot to vacuum up wet mud by remote control.</p>
+          <div class="actions">
+            <a class="primary" href="#demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor" stroke-width="1.2"/></svg><span data-cn="体验原理演示">Try the demo</span></a>
+            <a class="quiet" href="#tests"><span data-cn="看样机试验">See our tests</span><svg aria-hidden="true" class="icon" style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="render-tag"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-cn="06R 轮腿版 · 设计渲染">06R wheel-leg design · Render</span></div>
+      </div>
+    </section>
+    <section class="frame story" id="story">
+      <div><div class="overline"><svg aria-hidden="true"><use href="#wave"/></svg><span data-cn="我们的故事">Our story</span></div>
+        <h2><span data-cn="清淤车开到门口，">The loader stops</span> <em data-cn="屋里怎么办？">at the door.</em></h2>
+      </div>
+      <div>
+        <p data-cn="清淤车能清街道，却开不进走廊。居民弯腰铲泥时，受污染的泥水可能接触皮肤伤口，带来钩端螺旋体病等感染风险。我们想让人少碰这些泥。">A loader can clear a street, but it won’t fit down a hallway. When people shovel indoors, contaminated mud can get into cuts and expose them to infections such as leptospirosis. We wanted to reduce that contact.</p>
+        <p><strong data-cn="我们把设计重点从街道转向了室内。">We shifted our focus from streets to homes.</strong> <span data-cn="这带来一个新问题：吸头需要贴近泥面，却容易被门槛挡住。我们因此选择能抬升车身的轮腿设计。">That brought a new problem: the intake needs to sit close to the mud, right where a door sill can catch it. So we designed wheel legs that let the body rise.</span></p>
+        <a href="https://www.cdc.gov/leptospirosis/about/index.html" rel="noopener noreferrer" target="_blank"><span data-cn="美国疾控中心：洪水与钩端螺旋体病">CDC: Floods and leptospirosis</span><svg class="icon" aria-hidden="true" style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section class="frame lab" id="demo" aria-labelledby="demo-title">
+      <figure class="sketch">
+        <svg class="drawing" viewBox="0 0 660 410" role="img" aria-labelledby="drawing-title drawing-desc">
+          <title id="drawing-title" data-cn="轮腿底盘侧视原理示意">Side view of the wheel-leg concept</title>
+          <desc id="drawing-desc" data-cn="低位吸头靠近湿泥。切换到抬升模式，轮子仍然着地，连杆支起车身，吸头离开地面。">The low intake is near the mud. In the raised position the wheel stays on the ground as the linkage lifts the intake above the sill.</desc>
+          <defs>
+            <linearGradient id="lid" x2="0" y2="1"><stop stop-color="#637e95"/><stop offset="1" stop-color="#304861"/></linearGradient>
+            <linearGradient id="case" x2=".15" y2="1"><stop stop-color="#253f57"/><stop offset="1" stop-color="#101f33"/></linearGradient>
+            <linearGradient id="arm"><stop stop-color="#e0eff8"/><stop offset="1" stop-color="#8eacc5"/></linearGradient>
+            <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#95b4d4" opacity=".48"/></pattern>
+            <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0v9" stroke="#8eb2cd" stroke-width="2"/></pattern>
+          </defs>
+          <path fill="url(#dots)" d="M8 26h643v316H8z"/>
+          <path d="M8 344h644" stroke="#547996" stroke-width="3"/><path d="M8 346h644v14H8z" fill="url(#hatch)" opacity=".44"/>
+          <path d="M18 343v-31h94v31" fill="#adc7da" stroke="#4b708d" stroke-width="2"/><path d="M19 316h92v26H19z" fill="url(#hatch)"/>
+          <path d="M113 312H260" stroke="#527998" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M68 304v-31" stroke="#527998" stroke-width="1.5"/><text x="14" y="263" data-cn="门槛">Door sill</text>
+          <path d="M114 344q10-12 30-8t30-3q10 0 23 11Z" fill="#b08256"/>
+          <g class="low-only">
+            <path d="M129 331q23-9 45-6l13-9m-12-2 13 1-2 12" stroke="#075ed0" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M174 286 143 237h-40" fill="none" stroke="#075ed0" stroke-width="2"/><circle cx="174" cy="286" r="5" fill="#075ed0"/>
+            <text x="13" y="222" class="accent" data-cn="吸头">Intake</text>
+          </g>
+          <g class="lift-only" fill="none" stroke="#075ed0" stroke-width="2">
+            <path d="M113 289h115m-95 2v20m-6-14 6-7 6 7m-12 7 6 7 6-7"/>
+            <path d="M126 287v-62H87"/><text x="13" y="209" stroke="none" class="accent" data-cn="余量">Clearance</text>
+          </g>
+          <g id="bodywork">
+            <path d="M203 217h133l-28 54-56 28-38 37h-54l9-70z" fill="#455e75"/><path d="M178 259h125l-74 50-19 27h-50z" fill="#344c61"/>
+            <path d="M161 326h52v10h-54z" fill="#10243a"/><rect x="182" y="118" width="380" height="155" rx="28" fill="url(#case)"/>
+            <path d="M184 148h376v10H184z" fill="#091c2c"/><path d="M180 135q2-32 38-32h300q42 0 47 32v13H180z" fill="url(#lid)"/>
+            <path d="M188 124h368" stroke="#8ca4b3" stroke-width="3"/><path d="M182 127h17v19h-17z" fill="#ffcd28"/>
+            <path d="M186 245h370l-10 18H198z" fill="#536e86"/><text x="205" y="200" style="fill:#eff9ff;font-size:16px;font-weight:760;letter-spacing:1px">RECEDE ONE</text>
+            <path d="M478 274h48l-10 21h-26z" fill="#38536b"/><circle cx="502" cy="318" r="26" fill="#243c50"/><circle cx="502" cy="318" r="12" fill="#7c9bb2"/>
+          </g>
+          <g id="running-gear">
+            <g stroke-linecap="round" fill="none">
+              <path d="M320 292 476 222" stroke="#607e98" stroke-width="30"/>
+              <path d="M320 292 476 222" stroke="url(#arm)" stroke-width="25"/>
+              <g id="rockers" stroke="#9cc3ea" stroke-width="19"><path d="M392 260l-77-38M476 222l-77-38"/></g>
+              <g id="arms" stroke="#075ed0" stroke-width="12"><path d="M392 260l-77-38M476 222l-77-38"/></g>
+            </g>
+            <g stroke="#173a5d" stroke-width="4" fill="#d8edf9"><circle cx="392" cy="260" r="10"/><circle cx="476" cy="222" r="10"/>
+              <g id="pivots"><circle cx="315" cy="222" r="12"/><circle cx="399" cy="184" r="12"/></g>
+            </g>
+            <circle cx="320" cy="292" r="52" fill="#112235"/><circle cx="320" cy="292" r="40" fill="#314b64"/><circle cx="320" cy="292" r="29" fill="url(#arm)"/><circle cx="320" cy="292" r="12" fill="#5f7a93"/>
+          </g>
+          <g class="lift-only" fill="none" stroke="#075ed0" stroke-width="3.5" stroke-linejoin="round"><path d="M599 230V128l-11 11m11-11 11 11"/><path d="M574 235h47M574 122h47" stroke-width="1.5"/></g>
+          <text x="330" y="396" text-anchor="middle" data-cn="地面">Floor</text>
+        </svg>
+        <figcaption class="meta"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-cn="原理示意 · 非等比例，非实测">Concept sketch · Not to scale · Not a test</span></figcaption>
+      </figure>
+      <div class="controls">
+        <div class="overline"><svg aria-hidden="true"><use href="#wave"/></svg><span data-cn="交互演示">Interactive demo</span></div>
+        <h2 id="demo-title" data-cn="底盘多高才合适？">How low should it go?</h2>
+        <div class="mode" role="group" aria-label="Chassis position" data-label="底盘姿态">
+          <button aria-pressed="true" aria-controls="explanation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M3 21h18"/></svg><span data-cn="贴地吸泥">Pick up mud</span></button>
+          <button aria-pressed="false" aria-controls="explanation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V4m-6 6 6-6 6 6M3 21h18"/></svg><span data-cn="抬身越障">Lift for a sill</span></button>
+        </div>
+        <div class="mode-text" id="explanation" aria-live="polite">
+          <p><strong data-cn="低位。">Body down.</strong> <span data-cn="吸头靠近湿泥，但前面的门槛挡住了它。切换到抬升姿态，看看吸头与门槛之间的距离怎么变。">The intake sits just above the mud. A door sill now blocks its path. Switch to the raised position and watch the gap under the intake.</span></p>
+          <p hidden><strong data-cn="抬升。">Body up.</strong> <span data-cn="连杆支起车身，吸头也离开湿泥。跨过 20 毫米门槛是设计目标，尚未通过整机带载验证。">The linkage raises the body, taking the intake away from the mud. Clearing a 20 mm sill is a design goal, not a verified result with a loaded robot.</span></p>
+        </div>
+        <a class="quiet" href="#tests"><span data-cn="查看实物试验">See the real hardware</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section class="frame section" id="tests">
+      <div class="section-head">
+        <div><div class="overline"><svg aria-hidden="true"><use href="#wave"/></svg><span data-cn="样机试验">Prototype tests</span></div>
+          <h2><span data-cn="从设计走到">From sketch to</span> <em data-cn="工作台。">workbench.</em></h2>
+        </div>
+        <p data-cn="我们制作了铝合金轮腿机构，也单独试过用吸头抽取湿泥。以下是部件实拍，不是整机在受灾家庭作业的记录。">We built an aluminium wheel-leg prototype and tried picking up wet mud in a separate suction test. These are real parts and demonstrations, not a full robot working in a flooded home.</p>
+      </div>
+      <div class="photos">
+        <article>
+          <div class="evidence"><button><img src="assets/prototype-chassis.jpg" width="1280" height="720" loading="lazy" alt="Prototype with aluminium links connecting the wheel to the chassis plate" data-alt="铝合金连杆连接车轮与底盘侧板的机构样机"></button></div>
+          <div class="photo-caption"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span data-cn="工作台实拍 · 轮腿机构">Workshop photo · Wheel-leg prototype</span></div>
+          <h3 data-cn="从五连杆改到四连杆">From five bars to four</h3>
+          <p data-cn="早期装配图用了五连杆。现在的四连杆围绕一个问题展开：车轮着地时，车身能否抬得足够高，让吸头避开门槛？">Our early assembly drawing used five bars. The four-bar design focuses on one question: can the wheel stay on the floor while the body lifts the intake high enough to clear a sill?</p>
+        </article>
+        <article>
+          <div class="evidence frames">
+            <button><img src="assets/test-suction-before.jpg" width="720" height="1280" loading="lazy" alt="Start of the handheld test, with the intake beside wet mud" data-alt="手持抽吸演示开始时，吸头靠近湿泥"></button>
+            <button><img src="assets/test-suction-after.jpg" width="720" height="1280" loading="lazy" alt="Later in the demonstration, damp floor is visible behind the intake" data-alt="同一次演示稍后，吸头后方露出潮湿地面"></button>
+          </div>
+          <div class="photo-caption"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span data-cn="演示视频截帧 · 开始与稍后">Video stills · Start and later in the same test</span></div>
+          <h3 data-cn="手持吸头试吸湿泥">A handheld suction test</h3>
+          <p data-cn="我们用手移动吸头。吸头经过后可以看到湿润的地面。这次演示观察的是拾泥过程，并未测量整机的清除率。">We guided the intake by hand. A patch of damp floor became visible as it passed over the mud. This shows pickup, not a measured removal rate for the robot.</p>
+        </article>
+      </div>
+      <div class="next"><span class="meta" data-cn="下一项验证">Our next test</span><p data-cn="我们计划在模拟室内地面上分别用空舱和带载整机尝试跨越 20 毫米门槛，记录吸头是否碰撞，以及落回低位后能否继续吸泥。">We plan to try the same 20 mm sill with an empty tank and a loaded one, checking whether the intake catches and whether it can pick up mud again after lowering.</p></div>
+    </section>
+    <section id="community" class="community section">
+      <div class="frame field">
+        <div><div class="overline"><svg aria-hidden="true"><use href="#wave"/></svg><span data-cn="社区共用设想">Proposed community service</span></div>
+          <h2><span data-cn="社区共用，">Shared by a town.</span> <em data-cn="按户调度。">One home at a time.</em></h2>
+          <p data-cn="我们希望居民无需为偶发的洪灾单独购买设备。以下是面向应急部门和社区的协作设想，尚未投入运营。">A family shouldn’t have to buy a robot for the occasional flood. This is how we’d like to work with local agencies and communities. It’s a proposal, not a service in operation.</p>
+          <button type="button" class="quiet" id="share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6m-6 1-2 2a4 4 0 0 0 6 6l3-3m-2-1 3-3a4 4 0 0 0-6-6L8 8"/></svg><span data-cn="复制项目链接">Copy project link</span></button>
+          <div class="share-status" role="status"></div>
+        </div>
+        <ol class="process">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg><div><h3 data-cn="应急部门采购">Local agencies buy the units</h3><p data-cn="应急部门统一采购，交给本地站点保管和维护。">Emergency agencies would purchase the robots and keep them at a local depot for maintenance.</p></div></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/></svg><div><h3 data-cn="社区协调入户">Communities coordinate visits</h3><p data-cn="社区工作人员收集居民的清淤需求，协调站点将设备和操作员派到受灾家庭。">Community coordinators would take requests from residents and arrange a robot and operator for each household.</p></div></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14q3 0 3 4v5q0 4-4 2l-3-3H9l-3 3q-4 2-4-2v-5q0-4 3-4ZM6 13h4m-2-2v4m8-2h.2m2.6 2h.2M8 5q4-4 8 0"/></svg><div><h3 data-cn="操作员遥控清淤">Trained operators steer remotely</h3><p data-cn="操作员从干处遥控吸泥，减少居民接触污泥的机会。每户作业后，设备送回站点清洗检修。">Operators would steer from a dry spot so residents handle less mud. The depot would clean and check each unit between homes.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer><div class="frame flex">
+    <a class="identity" href="#top"><svg aria-hidden="true"><use href="#tide"/></svg>Recede One</a>
+    <small data-cn="学生创新项目 · 康莱德挑战赛 2026–27">Student project · Conrad Challenge 2026–27</small>
+    <a class="quiet" href="#top"><span data-cn="回到顶部">Back to top</span><svg class="icon" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div></footer>
+  <dialog aria-labelledby="photo-caption"><img alt=""><div class="flex"><span id="photo-caption"></span><button aria-label="Close image" data-label="关闭图片"><svg class="icon"><use href="#close"/></svg></button></div></dialog>
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => Array.from(document.querySelectorAll(selector));
+    const menu = $('.menu'), nav = $('#navigation'), links = $$('.links a');
+    const sections = [$('.hero'), ...links.map(link => $(link.hash))];
+    function setMenu(open) {
+      nav.classList.toggle('open',open);
+      menu.setAttribute('aria-expanded',open);
+      menu.querySelector('use').setAttribute('href',open ? '#close' : '#hamburger');
+    }
+    menu.onclick = () => setMenu(!nav.classList.contains('open'));
+    document.addEventListener('click',e => {if(!menu.contains(e.target)) setMenu(false)});
+    document.addEventListener('keydown',e => {
+      if(e.key==='Escape' && nav.classList.contains('open')) {setMenu(false); menu.focus()}
+    });
+    function activeSection() {
+      const visible = sections.filter(el => el.getBoundingClientRect().top <= $('header').offsetHeight + 40);
+      return window.scrollY+innerHeight>=document.body.scrollHeight-2 ? sections.at(-1) : visible.at(-1);
+    }
+    function markSection() {
+      const current = activeSection();
+      for (const link of links) {
+        if(link.hash === '#'+current.id) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll',markSection,{passive:true});
+    window.addEventListener('resize',markSection);
+    markSection();
+    const dictionary = ['cn','alt','label'].flatMap(key => $$(`[data-${key}]`).map(el => {
+      const attr = {alt:'alt',label:'aria-label'}[key];
+      const original = attr ? el.getAttribute(attr) : el.textContent;
+      return cn => {
+        const text = cn ? el.dataset[key] : original;
+        if(attr) el.setAttribute(attr,text); else el.textContent=text;
+      };
+    }));
+    const languages = $$('.language button');
+    const englishTitle = document.title;
+    for (const button of languages) button.onclick = () => {
+      const anchor=activeSection(), position=anchor.getBoundingClientRect().top;
+      const cn=button.lang==='zh-CN';
+      document.documentElement.lang=button.lang;
+      document.title=cn?'退潮一号 — 灾后室内清淤机器人':englishTitle;
+      dictionary.forEach(change=>change(cn));
+      languages.forEach(b=>b.setAttribute('aria-pressed',b===button));
+      $('.share-status').replaceChildren();
+      window.scrollBy({top:anchor.getBoundingClientRect().top-position,behavior:'instant'});
+      markSection();
+    };
+    // Rotate two equal arms about the lower joints. Keep both upper pivots on
+    // the body, and translate the wheel horizontally so its ground contact holds.
+    const modes=$$('.mode button'), notes=$$('#explanation p');
+    let progress=0, frame;
+    function pose(t) {
+      const angle=t*56*Math.PI/180;
+      const dx=77-77*Math.cos(angle)+38*Math.sin(angle);
+      const dy=38-77*Math.sin(angle)-38*Math.cos(angle);
+      $('#bodywork').setAttribute('transform',`translate(0 ${dy})`);
+      $('#running-gear').setAttribute('transform',`translate(${-dx} 0)`);
+      $('#pivots').setAttribute('transform',`translate(${dx} ${dy})`);
+      const arms=`M392 260l${dx-77} ${dy-38}M476 222l${dx-77} ${dy-38}`;
+      $('#rockers path').setAttribute('d',arms);
+      $('#arms path').setAttribute('d',arms);
+    }
+    modes.forEach((button,goal)=>button.onclick=()=>{
+      modes.forEach((b,i)=>{b.setAttribute('aria-pressed',goal===i); notes[i].hidden=goal!==i});
+      $('#demo').classList.toggle('raised',goal===1);
+      cancelAnimationFrame(frame);
+      const start=performance.now(), from=progress;
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function move(now){
+        const t=reduced?1:Math.min(1,Math.max(0,(now-start)/560));
+        progress=from+(goal-from)*t*t*(3-2*t);
+        pose(progress);
+        if(t<1) frame=requestAnimationFrame(move);
+      }
+      move(start);
+    });
+    const dialog=$('dialog');
+    for (const button of $$('.evidence button')) {
+      button.insertAdjacentHTML('beforeend','<span class="zoom"><svg aria-hidden="true" class="icon"><use href="#expand"/></svg></span>');
+      button.onclick=()=>{
+        const img=button.querySelector('img');
+        $('dialog img').src=img.src;
+        $('#photo-caption').textContent=$('dialog img').alt=img.alt;
+        dialog.showModal();
+      };
+    }
+    $('dialog button').onclick=()=>dialog.close();
+    dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+    $('#share').onclick=async()=>{
+      const status=$('.share-status'), url=new URL(location.pathname,location.origin).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent=document.documentElement.lang==='en'?'Link copied.':'链接已复制。';
+      } catch {
+        const link=document.createElement('a');
+        link.textContent=link.href=url;
+        status.replaceChildren(link);
+      }
+    };
+  </script>
+</body>
+</html>
