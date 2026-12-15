@@ -168,7 +168,7 @@
         <figure class="stage" aria-label="Wheel-leg concept views" data-aria="轮腿版外观渲染图">
           <div class="model-wrap">
           <img class="model" width="2000" height="1550" fetchpriority="high" src="assets/06r-front.webp" alt="RECEDE ONE wheel-leg concept, front three-quarter view">
-          <button class="spot" aria-expanded="false" aria-controls="tip" style="top:41%;left:54%" aria-label="Collection tank" data-aria="集污舱" data-text="The tank holds wet silt separately from the spray circuit." data-cn="密封舱收集湿泥，与定向喷洒液路分开。"><svg><use href="#plus"/></svg></button>
+          <button class="spot" aria-expanded="false" aria-controls="tip" style="top:41%;left:54%" aria-label="Collection tank" data-aria="集污舱" data-text="The tank collects wet silt from the intake." data-cn="集污舱收集吸头吸入的湿泥。"><svg><use href="#plus"/></svg></button>
           <button class="spot" aria-expanded="false" aria-controls="tip" style="top:57%;left:74%" aria-label="Four-bar wheel leg" data-aria="四连杆轮腿" data-text="The linkage raises the chassis to negotiate door sills." data-cn="连杆带动车身抬升，帮助底盘跨过门槛。"><svg><use href="#plus"/></svg></button>
           <button class="spot" aria-expanded="false" aria-controls="tip" style="top:67%;left:30%" aria-label="Suction head" data-aria="贴地吸头" data-text="A low intake draws wet silt off the floor by negative pressure." data-cn="低位吸头贴近地面，通过负压吸取湿泥。"><svg><use href="#plus"/></svg></button>
           <div class="tip" hidden id="tip" role="status"><strong></strong><span></span></div>
@@ -194,7 +194,7 @@
       </a>
       <a class="fact" href="#spray">
         <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 5h14v8l-4 4h-6l-4-4zM16 11h12M18 22l-7 9m15-9 7 9M22 23v8"/><path d="M5 37h34" stroke="#eab300" stroke-width="3"/></svg>
-        <div><b data-zh="无雾化">Mist-free</b><span data-zh="定向表面消杀设计">Targeted spray design</span></div>
+        <div><b data-zh="泵驱动">Pump-driven</b><span data-zh="喷洒模块">Spray system</span></div>
       </a>
       <a class="fact" href="#model">
         <svg viewBox="0 0 44 44" aria-hidden="true"><path d="m22 3 16 9v19l-16 9-16-9V12zm0 37V21L6 12m16 9 16-9"/><path d="m15 8 15 8v7" stroke="#eab300" stroke-width="3"/></svg>
@@ -227,8 +227,8 @@
         </div>
         <div class="split assembly" id="engineering">
           <div class="copy"><div class="label" data-zh="结构档案 / 早期 CAD">Design archive / Early CAD</div>
-            <h3 data-zh="泥水与消杀液分开走。">Separate paths for mud and disinfectant.</h3>
-            <p data-zh="湿泥从前端吸头进入密封集污舱。清淤后，独立液路向地面和墙脚定向喷洒。早期爆炸图展示舱体与挂载位置，图中的五连杆方案后来改为四连杆。">Wet silt travels from the front intake into a sealed tank. A separate circuit directs liquid at the floor and wall edges after cleanup. This early assembly drawing shows the tank and mounts, before the five-bar legs were replaced by four-bar linkages.</p>
+            <h3 data-zh="集污舱与模块挂载位置">Collection tank and module mounts</h3>
+            <p data-zh="湿泥从前端吸头进入密封集污舱。早期爆炸图展示舱体与挂载位置，图中的五连杆方案后来改为四连杆。">Wet silt travels from the front intake into a sealed tank. This early assembly drawing shows the tank and mounts, before the five-bar legs were replaced by four-bar linkages.</p>
             <a class="text-link" href="assets/robot-exploded.png" target="_blank" rel="noopener"><span data-zh="打开高清爆炸图（英文标注）">Open full-resolution drawing</span><svg><use href="#zoom"/></svg></a>
           </div>
           <figure><a class="photo" href="assets/assembly-preview.webp"><img loading="lazy" width="1400" height="962" src="assets/assembly-preview.webp" alt="Early exploded CAD drawing of the tank, side plates, wheels and intake mount" data-alt="早期 CAD 爆炸图：集污舱、侧板、驱动轮与吸头支架（英文标注）"></a></figure>
@@ -250,9 +250,9 @@
         </div>
       </div>
       <div class="wetting" id="spray">
-        <figure><a class="photo" href="assets/test-spray.jpg"><img loading="lazy" src="assets/test-spray.jpg" alt="Paper showing the wetting pattern from the spray bench test" data-alt="液路台架试验后的纸面湿润痕迹"></a><figcaption><span class="index">03 C</span><span data-zh="喷洒台架试验 · 纸面湿润痕迹">Spray bench test · Wetting pattern on paper</span></figcaption></figure>
-        <div class="copy"><h3 data-zh="定向湿润表面，不向室内喷雾。">Wet the surface, not the air.</h3>
-          <p data-zh="无雾化定向消杀设计将液体送至地面及不高于 200 mm 的踢脚线。纸面试验展示液体落点，不能据此判定杀菌效果或空气中的雾滴浓度。">The non-atomizing spray design targets floors and baseboards up to 200 mm high. The paper test shows where liquid lands. It does not measure airborne droplets or prove disinfection efficacy.</p>
+        <figure><a class="photo" href="assets/test-spray.jpg"><img loading="lazy" src="assets/test-spray.jpg" alt="Paper showing the wetting pattern from the spray bench test" data-alt="喷洒台架试验后纸面上的液体落点"></a><figcaption><span class="index">03 C</span><span data-zh="喷洒台架试验 · 纸面湿润痕迹">Spray bench test · Wetting pattern on paper</span></figcaption></figure>
+        <div class="copy"><h3 data-zh="泵驱动喷洒模块">Pump-driven spray system</h3>
+          <p data-zh="现场可见模块喷出液体。具体气液路径和空气中的雾滴浓度尚未确认。纸面痕迹只能显示液体落点，不能排除雾滴的产生，也不能证明消毒有效。">The team observed the module spraying liquid on site. The air and liquid paths and the concentration of airborne droplets remain unverified. Marks on paper show only where liquid landed. They cannot rule out mist or confirm disinfection.</p>
         </div>
       </div>
     </section>
