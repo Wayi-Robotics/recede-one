@@ -29,7 +29,7 @@ header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid #
 header .row{height:calc(var(--header) - 1px)}
 .brand{gap:11px;line-height:1;font-size:24px;letter-spacing:-.05em;font-weight:740}
 .mark{width:39px;height:34px;color:var(--blue)}
-nav{gap:clamp(22px,3vw,56px);font-size:14px;font-weight:540;letter-spacing:-.018em}
+nav{gap:clamp(18px,2.35vw,42px);font-size:14px;white-space:nowrap;font-weight:540;letter-spacing:-.018em}
 nav a{padding-block:15px;position:relative}
 nav a:after{content:'';position:absolute;left:0;bottom:7px;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:.22s}
 nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
@@ -104,9 +104,15 @@ h2+.copy{margin-top:26px}
 .copy+.copy{margin-top:14px}
 html:lang(zh-CN) :is(h2,h3){letter-spacing:-.04em;line-height:1.23}
 html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
-.story{display:grid;grid-template-columns:5fr 6.4fr;column-gap:6%;align-items:start}
-.story .link{margin-top:24px;color:var(--blue);font-size:14px}
-.story .link:hover{text-decoration:underline}
+.problem-intro{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.problem-intro em{font-family:Story,Georgia,serif;font-weight:400;letter-spacing:-.045em}
+html:lang(zh-CN) .problem-intro em{font:inherit}
+.hazard{display:grid;grid-template-columns:36px 1fr;gap:18px}
+.hazard+.hazard{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.hazard .symbol{width:34px;height:34px;color:var(--blue);stroke-width:1.5}
+.hazard .copy{margin-top:10px}
+.hazard .link{margin-top:16px;color:var(--blue);font-size:14px}
+.hazard .link:hover{text-decoration:underline}
 .still button,.film button{width:100%;display:block;position:relative;overflow:hidden;border-radius:14px;background:var(--wash)}
 .still button{cursor:zoom-in}
 .stage>img,.still img,.film img{transition:filter .22s ease}
@@ -114,12 +120,6 @@ html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
  .stage>img:hover,.still button:hover img,.film button:hover img{filter:brightness(1.035)}
 }
 figcaption{font-size:13px;color:var(--muted);margin-top:12px;letter-spacing:-.012em}
-.discussion{width:81%;margin:32px 0 0 auto}
-.story-text{position:sticky;top:calc(var(--header) + 36px)}
-.story em{font-family:Story,Georgia,serif;font-weight:400;letter-spacing:-.045em}
-html:lang(zh-CN) .story em{font:inherit}
-@media(min-width:921px){.story h2{font-size:clamp(40px,4.2vw,72px)}}
-/* Keep the sticky story copy within the team photos, above the CDC feature. */
 .mud-risk{margin-top:clamp(44px,5vw,80px);padding:clamp(32px,4vw,68px);border-radius:18px;background:#f0f6fc;display:grid;grid-template-columns:43% 1fr;gap:24px 7%;align-items:center}
 .mud-risk h3{font-size:clamp(34px,3.55vw,60px);line-height:1.06;letter-spacing:-.055em;align-self:end;text-wrap:balance}
 .mud-risk h3 span{display:block}
@@ -146,6 +146,25 @@ html:lang(zh-CN) .mud-risk dd{line-height:1.75}
  .mud-risk dl{grid-area:auto}
  .mud-risk dd{margin-top:6px;font-size:15px}
  .mud-risk figcaption{margin-top:9px}
+}
+.field-research{display:grid;grid-template-columns:1fr 1.55fr;gap:6%;align-items:center;border-top:1px solid var(--line);padding-top:clamp(48px,5.5vw,96px)}
+.field-place{display:flex;align-items:center;gap:6px;margin-top:22px;color:var(--blue);font-size:14px;font-weight:550}
+.field-place .icon{width:18px;height:18px}
+@media(max-width:920px){
+ .field-research{grid-template-columns:1fr;gap:28px}
+ .field-place{margin-top:14px}
+}
+@media(min-width:741px) and (max-width:920px){
+ .field-research img{aspect-ratio:2;object-fit:cover;object-position:center bottom}
+}
+.team-photos{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(20px,3vw,56px);align-items:end}
+@media(max-width:740px){
+ .hazard{grid-template-columns:26px 1fr;gap:14px}
+ .hazard .symbol{width:26px;height:26px}
+ .hazard+.hazard{margin-top:20px;padding-top:20px}
+ .hazard .link{font-size:13px}
+ .team-photos{grid-template-columns:1fr;gap:28px}
+ .team-photos .discussion{width:92%;margin-left:auto}
 }
 .demo{background:var(--wash)}
 .demo .mechanism{grid-template-columns:1.18fr 1fr;gap:6%}
@@ -232,26 +251,26 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 @media(min-width:1660px){.hero{--size:min(50vw,1000px)}.hero .frame{margin-inline:calc((100% - 1472px)/2)}.slide-bar{inset-inline:calc((100% - 1472px)/2)}}
 @media(max-width:1100px){
  :root{--header:70px;--pad:4.5vw}
+ nav{gap:1.7vw;font-size:13px}
  .hero{height:max(565px,53vw)}.stage{bottom:50%;transform:translateY(50%);width:100%;height:100%}.stage>img{object-position:72% center}
  .hero-copy p{max-width:23.5em;font-size:17px}.hero .frame{padding-bottom:50px}
  .actions{gap:20px}.pill{min-height:48px;gap:14px;padding:0 20px}
  .split,.community .frame{gap:5%}.switches button{padding:0 13px;font-size:14px}
  .label{font-size:11px}.diagram text{font-size:22px}
  .brand{font-size:22px;gap:8px}.mark{width:34px}
- .note{width:194px}.story-text{position:static}.discussion{width:94%}
+ .note{width:194px}
 }
 @media(max-width:920px){
  .languages{margin-left:auto;margin-right:20px}
  .menu{display:grid;place-items:center;width:40px;height:42px;margin-right:-7px}.menu svg{width:25px;height:25px}
- nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:12px var(--pad) 25px;box-shadow:0 20px 30px #17335812}
+ nav{display:none;position:absolute;max-height:calc(100dvh - var(--header));overflow-y:auto;top:100%;left:0;right:0;background:white;padding:12px var(--pad) 25px;box-shadow:0 20px 30px #17335812}
  nav.open{display:grid;gap:0;font-size:18px}nav a{border-top:1px solid var(--line)}nav a:after{display:none}
  .hero-copy{width:51%}.hero-copy p{font-size:16px;max-width:22.5em}
  .stage>img{object-fit:cover}.stage{height:55vw;width:110vw;right:-3%}
  .hero{background:linear-gradient(#edf6fa,#dcecf7)}.stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#edf6fa,transparent 8%,transparent 88%,#dcecf7)}
  .stage.photo:after{background:linear-gradient(#edf6fa,transparent 14%,transparent 87%,#dcecf7),linear-gradient(90deg,#ebf4fa 50%,transparent 65%)}
  .actions .link,.actions .pill{font-size:14px}.actions{gap:16px}.pill{gap:10px;padding-inline:17px}
- .story,.split,.section-head,.community .frame{gap:36px;grid-template-columns:1fr}
- .story-photos{display:grid;grid-template-columns:1fr 1fr;gap:20px}.discussion{width:100%;margin:0}
+ .problem-intro,.split,.section-head,.community .frame{gap:36px;grid-template-columns:1fr}
  .diagram{grid-row:2;width:min(100%,650px);margin:auto}
  .section-head{gap:20px;margin-bottom:32px}.films{gap:38px 24px}
  .next{grid-template-columns:1fr 1fr;align-items:start}
@@ -280,8 +299,8 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  .slide-bar{bottom:15px;inset-inline:var(--pad)}.slide-tools{gap:7px}.slide-tools .round{width:36px;height:36px;background:#ffffffdc;border:none}
  .index{display:none}.tag{font-size:11px;gap:7px;padding:9px 13px}.tag svg{width:16px;height:16px}
  h2,.community h2{font-size:clamp(36px,8.7vw,52px)}.label+h2{margin-top:18px}h2+.copy{margin-top:20px}
- .copy{font-size:16px;line-height:1.58}.story .link{font-size:13px}
- .story-photos,.films,.next{grid-template-columns:1fr}.story-photos{gap:28px}.discussion{width:91%;margin-left:auto}
+ .copy{font-size:16px;line-height:1.58}
+ .films,.next{grid-template-columns:1fr}
  .section-head{gap:18px}.next{margin-top:40px;padding-top:40px;gap:24px}.next .still{grid-row:2}
  .switches{margin:24px 0 18px}.switches button{font-size:14px;gap:6px;padding:0 14px}
  .diagram text{font-size:23px}.diagram figcaption{margin-top:0}.media-type{margin:18px 0 9px}
@@ -308,10 +327,11 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 <header><div class="row frame">
  <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
  <nav id="nav" aria-label="Main navigation" data-label="主导航">
-  <a href="#story" data-zh="我们的故事">Our story</a>
+  <a href="#story" data-zh="灾情与风险">The Problem</a>
+  <a href="#field-research" data-zh="实地调研">Field Research</a>
   <a href="#demo" data-zh="工作原理">How it works</a>
   <a href="#tests" data-zh="样机试验">Prototype tests</a>
-  <a href="#community" data-zh="社区方案">Community</a>
+  <a href="#community" data-zh="社区与团队">Community &amp; Team</a>
  </nav>
  <div class="languages" role="group" aria-label="Language" data-label="语言">
   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
@@ -350,29 +370,28 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   <button class="tag" aria-haspopup="dialog" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="06R 轮腿版 · 设计渲染图">06R wheel-leg design · Render</span></button>
  </div>
 </section>
-<section id="story" class="frame section">
- <div class="story">
- <div class="story-text">
-  <div class="label" data-zh="我们的故事">Our story</div>
-  <h2><span data-zh="街上有清淤车，">Loaders clear streets.</span><span class="blue"><span style="display:inline" data-zh="屋里">What about </span><em data-zh="呢？">homes?</em></span></h2>
-  <p class="copy" data-zh="洪水退去后，住宅里会残留大量受污染的淤泥。大型清淤设备难以开进狭窄的室内空间，灾后清淤仍高度依赖人工。淤泥中潜藏着病原体、尖锐杂物、受损电线甚至蛇类，不仅可能带来直接伤害，一旦皮肤破损接触到污染淤泥，感染风险还会进一步增加。">After a flood, homes are left with large amounts of contaminated mud. Large clearing vehicles cannot fit into narrow indoor spaces, leaving families to clear it manually. Pathogens, sharp debris, damaged wiring and even snakes can hide in the mud. Besides direct injuries, any cuts exposed to the contaminated sludge further increase the risk of infection.</p>
-  <p class="copy" data-zh="于是，我们把目光转向了屋里，希望让居民少弯腰、少碰脏水。可吸头越贴近泥面，进屋时就越容易卡在门槛上。">We turned our attention indoors to help families spend less time bent over in contaminated water. But the closer we put the robot’s intake to the mud, the more likely it was to catch on a door sill.</p>
+<section id="story" class="frame section" aria-labelledby="problem-title">
+ <div class="problem-intro">
+  <div>
+   <div class="label" data-zh="灾情与风险 · 2026 年广西洪灾">The Problem / Guangxi floods, 2026</div>
+   <h2 id="problem-title"><span data-zh="洪水退去，">The water recedes.</span> <span class="blue"><em data-zh="淤泥还在屋里。">The mud stays.</em></span></h2>
+   <p class="copy" data-zh="2026 年广西洪灾过后，受灾住宅里留下了大量受污染的淤泥。街上的大型清淤车开不进狭窄的房间，居民往往只能弯下腰，一铲一铲地清理。">After the 2026 floods in Guangxi, families faced rooms full of contaminated mud. The machines that clear streets can’t fit through narrow doorways, so residents often have to shovel it out by hand.</p>
+  </div>
+  <div>
+   <div class="hazard">
+    <svg class="icon symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 5q2-3 4 0l12 21q1 2-2 2H4q-3 0-2-2Z"/><path d="M16 12v7m0 4v.5" stroke-width="2.4"/></svg>
+    <div><h3 data-zh="物理威胁">Physical hazards</h3>
+     <p class="copy" data-zh="淤泥遮住了脚下的危险。尖锐杂物可能划伤手脚，受损电线可能导致触电，藏在泥水中的蛇也可能咬伤清淤人员。">Mud can hide sharp debris that cuts hands and feet, damaged wiring that poses a shock hazard, and even snakes that may bite.</p>
+    </div>
+   </div>
+   <div class="hazard">
+    <svg class="icon symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C13 8 6 15 6 20a10 10 0 0 0 20 0C26 15 19 8 16 3Z"/><path d="M11 20a5 5 0 0 0 5 5"/></svg>
+    <div><h3 data-zh="感染风险">Infection risk</h3>
+     <p class="copy" data-zh="哪怕只是一道小划痕，也可能让污染泥水中的病原体进入人体。钩端螺旋体就是其中一种。">Even a small cut can give bacteria in contaminated water or mud a way into the body. Leptospira are one example.</p>
   <a class="link" href="https://www.cdc.gov/leptospirosis/about/index.html" target="_blank" rel="noopener noreferrer"><span data-zh="美国疾控中心谈洪水与钩端螺旋体病">CDC on floods and leptospirosis</span><svg class="icon" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></a>
- </div>
- <div class="story-photos">
-         <figure class="still">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge team photo" data-label="放大团队合照">
-            <img width="1440" height="810" decoding="async" loading="lazy" src="assets/conrad/team-prototype.webp" alt="Five team members in matching black shirts stand behind the prototype. A screen shows its CAD model." data-alt="五位身穿黑色队服的成员站在样机后方，背后的屏幕上显示着 CAD 模型。">
-          </button>
-          <figcaption data-zh="学生团队与实物样机">The student team with the physical prototype</figcaption>
-        </figure>
-         <figure class="still discussion">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge design discussion photo" data-label="放大方案讨论照片">
-            <img width="1280" height="720" decoding="async" loading="lazy" src="assets/conrad/assembly-discussion.webp" alt="One of three team members points to a component in the exploded view on screen. The prototype sits on the table." data-alt="三位成员中，一人指向屏幕上爆炸装配图中的零件，桌上摆着样机。">
-          </button>
-          <figcaption data-zh="对照爆炸装配图讨论结构方案">Discussing the design with an exploded assembly view</figcaption>
-        </figure>
- </div>
+    </div>
+   </div>
+  </div>
  </div>
  <section class="mud-risk" id="leptospirosis" aria-labelledby="risk-title">
   <h3 id="risk-title"><span data-zh="藏在淤泥里的">The hidden risk </span><span class="blue" data-zh="感染风险">in the mud</span></h3>
@@ -395,6 +414,23 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    <dd data-zh="退潮一号的设计目标是让操作员在干燥处遥控吸泥，减少皮肤和伤口接触污染淤泥的机会。">We’re designing Recede One so an operator can steer it from a dry spot. The aim is to reduce contact between contaminated mud and exposed skin or cuts.</dd>
   </dl>
  </section>
+</section>
+<section class="field-research frame section" id="field-research" aria-labelledby="field-title">
+ <div>
+  <div class="label" data-zh="一线求证">Field Research</div>
+  <h2 id="field-title"><span data-zh="把样机">From the lab </span><span class="blue" data-zh="带到一线">to the field</span></h2>
+  <p class="copy" data-zh="我们带着退潮一号来到广西贵港市高级中学，和一线人员交流清淤需求，实地考察样机能否顺利通行。吸头要贴近泥面才能吸泥，遇到门槛时，又该怎样抬起来？">We brought Recede One to Guigang Senior High School in Guangxi to check how the prototype moved through the site and hear what cleanup crews needed. How could the intake stay close to the mud yet lift over a door sill?</p>
+  <div class="field-place">
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+   <span data-zh="广西 · 贵港">Guigang, Guangxi, China</span>
+  </div>
+ </div>
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge the field research photo at Guigang Senior High School" data-label="放大贵港市高级中学实地调研合影">
+    <img loading="lazy" decoding="async" width="1600" height="1200" src="assets/conrad/field-research.webp" alt="Students and teachers stand by the stone sign at Guigang Senior High School, with the blue and white Recede One prototype in front of them." data-alt="团队师生站在刻有“贵港市高级中学”校名的石碑前，蓝白色的退潮一号样机摆在大家身前。">
+   </button>
+   <figcaption data-zh="团队师生与退潮一号样机在贵港市高级中学校门口合影。">Students and teachers with Recede One at the entrance to Guigang Senior High School.</figcaption>
+  </figure>
 </section>
 <section class="demo section" id="demo" aria-label="How it works" data-label="工作原理">
  <section class="frame split mechanism" id="wheel-legs" aria-labelledby="wheel-question">
@@ -602,10 +638,11 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    <p class="copy" data-zh="我们计划在模拟室内环境中，让整机分别在空载和带载时跨越同一道 20 毫米高的门槛。我们会记录吸头有没有碰到门槛，以及车身降下后能否接着吸泥。">We plan to test the same 20 mm sill in a mock room with the robot empty and then loaded. We’ll record whether the intake catches on the sill and whether it picks up mud again once the body comes down.</p></div>
  </div>
 </section>
-<section id="community" class="community section">
+<section id="community" aria-label="Community &amp; Team" data-label="社区与团队">
+ <div class="community section">
  <div class="frame">
   <div>
-   <div class="label" data-zh="社区共用设想">A proposal for communities</div>
+   <div class="label" data-zh="社区与团队">Community &amp; Team</div>
           <h2><span data-zh="一个社区，">One community.</span> <span data-zh="多户共用。">Many homes.</span></h2>
           <p class="copy" data-zh="为了偶尔一次的清淤，家家户户都买台机器人并不划算。我们设想由社区协调，让有需要的住户轮流用上同一台设备。这个方案还没有投入运行。">It’s hard to justify buying a robot for an occasional flood. We’d like neighbours to share one through a local service. This is still a proposal.</p>
           <button type="button" class="pill" id="share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6m-6 1-2 2a4 4 0 0 0 6 6l3-3m-2-1 3-3a4 4 0 0 0-6-6L8 8"/></svg><span data-zh="复制项目链接">Copy project link</span></button>
@@ -617,6 +654,30 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14q3 0 3 4v5q0 4-4 2l-3-3H9l-3 3q-4 2-4-2v-5q0-4 3-4ZM6 13h4m-2-2v4m8-2h.2m2.6 2h.2M8 5q4-4 8 0"/></svg><div><h3 data-zh="操作员遥控清淤">Operators steer remotely</h3><p class="copy" data-zh="操作员站在干燥处遥控机器人吸泥，让住户少接触泥水。每清完一户，设备就送回站点清洗、检查。">Operators would steer from a dry spot to limit residents’ contact with muddy water. The robot would return to the depot for cleaning and inspection after each visit.</p></div></li>
         </ol>
  </div>
+ </div>
+ <section class="frame section team" id="team" aria-labelledby="team-title">
+  <div class="section-head">
+   <div>
+    <div class="label" data-zh="学生团队">Our team</div>
+    <h2 id="team-title"><span data-zh="退潮一号">The team behind </span><span class="blue" data-zh="背后的我们">Recede One</span></h2>
+   </div>
+   <p class="copy" data-zh="我们是研制退潮一号的五人学生团队。讨论轮腿结构时，我们把样机摆在桌上，对照屏幕上的爆炸装配图，逐一查看连杆、车轮与箱体怎样连接。">We’re the five students building Recede One. With the prototype on the table, we compared it with the exploded CAD view on screen to see how the links, wheels and housing fit together.</p>
+  </div>
+ <div class="team-photos">
+         <figure class="still">
+          <button type="button" aria-haspopup="dialog" aria-label="Enlarge team photo" data-label="放大团队合照">
+            <img width="1440" height="810" decoding="async" loading="lazy" src="assets/conrad/team-prototype.webp" alt="Five team members in matching black shirts stand behind the prototype. A screen shows its CAD model." data-alt="五位身穿黑色队服的成员站在样机后方，背后的屏幕上显示着 CAD 模型。">
+          </button>
+          <figcaption data-zh="学生团队与实物样机">The student team with the physical prototype</figcaption>
+        </figure>
+         <figure class="still discussion">
+          <button type="button" aria-haspopup="dialog" aria-label="Enlarge design discussion photo" data-label="放大方案讨论照片">
+            <img width="1280" height="720" decoding="async" loading="lazy" src="assets/conrad/assembly-discussion.webp" alt="One of three team members points to a component in the exploded view on screen. The prototype sits on the table." data-alt="三位成员中，一人指向屏幕上爆炸装配图中的零件，桌上摆着样机。">
+          </button>
+          <figcaption data-zh="对照爆炸装配图讨论结构方案">Discussing the design with an exploded assembly view</figcaption>
+        </figure>
+ </div>
+ </section>
 </section>
 </main>
 <footer><div class="frame row">
@@ -749,7 +810,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  const languages=$$('.languages button');
  languages.forEach(button=>button.onclick=()=>{
    if(button.lang===document.documentElement.lang) return;
-   const anchor=$$('.mud-risk,.still,.film,.mechanism').find(el=>{
+   const anchor=$$('.mud-risk,.team,.still,.film,.mechanism').find(el=>{
      const r=el.getBoundingClientRect();return r.top<=innerHeight/2 && r.bottom>=innerHeight/2;
    }) || activeSection();
    const top=anchor.getBoundingClientRect().top;
