@@ -125,37 +125,49 @@ figcaption{font-size:13px;color:var(--muted);margin-top:12px;letter-spacing:-.01
 .mud-risk h3 span{display:block}
 .mud-risk .still{align-self:start;min-width:0}
 .mud-risk figcaption{line-height:1.55;font-size:clamp(12px,1vw,15px);margin-top:12px}
-.mud-risk figcaption a{color:#004fce;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#94b9ee}
-.mud-risk figcaption a:hover{text-decoration-color:currentColor}
+.mud-risk a{color:#004fce;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#94b9ee}
+.mud-risk a:hover{text-decoration-color:currentColor}
 .mud-risk figcaption span,#caption span{display:block}
 #caption a{text-decoration:underline;text-underline-offset:3px;color:#b9daff}
 #caption:has(a){font-size:clamp(13px,1vw,15px)}
-.mud-risk dl{grid-area:1 / 2 / 3 / 3;margin:0}
-.mud-risk dt{font-size:clamp(19px,1.6vw,27px);line-height:1.3;letter-spacing:-.03em;font-weight:630}
-.mud-risk dd{font-size:clamp(15px,1.17vw,18px);line-height:1.58;color:var(--muted);margin:9px 0 0;text-wrap:pretty}
-.mud-risk dd+dt{border-top:1px solid #d0dfef;margin-top:22px;padding-top:22px}
-html:lang(zh-CN) .mud-risk dd{line-height:1.75}
+.illness{grid-area:1 / 2 / 3 / 3}
+.illness li{position:relative;padding-left:29px}
+.illness li:not(:last-child){padding-bottom:clamp(16px,1.6vw,26px)}
+.illness li:not(:last-child)::before{content:"";position:absolute;left:4px;top:13px;bottom:-13px;border-left:1px solid #a6c4ec}
+.illness li::after{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #f0f6fc}
+.illness strong{display:block;font-size:clamp(18px,1.55vw,25px);line-height:1.3;letter-spacing:-.025em;font-weight:630;margin-bottom:5px}
+.illness p,.risk-figures p{font-size:clamp(15px,1.17vw,18px);line-height:1.58;color:var(--muted);text-wrap:pretty}
+html:lang(zh-CN) .mud-risk p{line-height:1.75}
+.risk-figures{grid-column:1/-1;border-top:1px solid #ccdded;padding-top:24px;margin-top:6px;display:grid;grid-template-columns:43% 1fr;gap:20px 7%}
+.risk-figures strong{display:block;color:var(--ink);font-size:clamp(28px,2.8vw,44px);line-height:1.15;letter-spacing:-.045em;font-weight:630;margin-bottom:5px}
+.risk-figures small{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:13px}
 @media(max-width:920px){
- .mud-risk{grid-template-columns:40% 1fr;column-gap:5%;padding:26px;row-gap:18px}
- .mud-risk dd+dt{margin-top:16px;padding-top:16px}
+ .mud-risk,.risk-figures{grid-template-columns:40% 1fr;column-gap:5%}
+ .mud-risk{padding:26px;row-gap:18px}
 }
 @media(max-width:740px){
- .mud-risk{grid-template-columns:100%;padding:24px clamp(16px,5vw,28px);border-radius:14px;gap:20px}
+ .mud-risk{grid-template-columns:100%;padding:24px clamp(16px,5vw,28px);border-radius:14px;gap:24px}
  .mud-risk h3{font-size:clamp(28px,7.8vw,38px)}
  .mud-risk h3 span{display:inline}
- .mud-risk dl{grid-area:auto}
- .mud-risk dd{margin-top:6px;font-size:15px}
+ .illness{grid-area:auto}
+ .illness li{padding-left:22px}
  .mud-risk figcaption{margin-top:9px}
+ .risk-figures{grid-template-columns:1fr 1fr;gap:18px 16px;margin:0;padding-top:18px}
+ .risk-figures p{font-size:14px}
+ .risk-figures strong{font-size:clamp(22px,6.2vw,30px)}
 }
-.field-research{display:grid;grid-template-columns:1fr 1.55fr;gap:6%;align-items:center;border-top:1px solid var(--line);padding-top:clamp(48px,5.5vw,96px)}
+.field-research{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,3vw,52px) 6%;align-items:center;border-top:1px solid var(--line);padding-top:clamp(48px,5.5vw,96px)}
+.field-research figcaption{font-size:clamp(13px,1.08vw,16px);text-wrap:pretty}
 .field-place{display:flex;align-items:center;gap:6px;margin-top:22px;color:var(--blue);font-size:14px;font-weight:550}
 .field-place .icon{width:18px;height:18px}
+.field-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,34px)}
 @media(max-width:920px){
  .field-research{grid-template-columns:1fr;gap:28px}
  .field-place{margin-top:14px}
 }
-@media(min-width:741px) and (max-width:920px){
- .field-research img{aspect-ratio:2;object-fit:cover;object-position:center bottom}
+@media(max-width:660px){
+ .field-gallery{grid-template-columns:1fr;gap:26px}
+ .field-research figcaption{margin-top:9px;font-size:14px}
 }
 .team-photos{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(20px,3vw,56px);align-items:end}
 @media(max-width:740px){
@@ -228,10 +240,10 @@ html:lang(zh-CN) .mud-risk dd{line-height:1.75}
 .community .pill:hover{background:#e8f2ff}
 #status{overflow-wrap:anywhere;font-size:14px;margin-top:10px}
 ol{list-style:none;padding:0}
-ol li{border-top:1px solid #ffffff61;display:grid;grid-template-columns:54px 1fr;gap:16px;padding:27px 0}
-ol li:last-child{padding-bottom:0}
-ol li .icon{width:34px;height:34px;stroke-width:1.4}
-ol .copy{margin-top:10px;font-size:clamp(15px,1.2vw,19px)}
+.process li{border-top:1px solid #ffffff61;display:grid;grid-template-columns:54px 1fr;gap:16px;padding:27px 0}
+.process li:last-child{padding-bottom:0}
+.process li .icon{width:34px;height:34px;stroke-width:1.4}
+.process .copy{margin-top:10px;font-size:clamp(15px,1.2vw,19px)}
 footer .row{padding-block:42px;gap:20px}
 footer small{color:var(--muted)}
 /* Shared media viewer */
@@ -305,7 +317,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  .switches{margin:24px 0 18px}.switches button{font-size:14px;gap:6px;padding:0 14px}
  .diagram text{font-size:23px}.diagram figcaption{margin-top:0}.media-type{margin:18px 0 9px}
  .still button,.film button{border-radius:10px}
- figcaption{font-size:12px;margin-top:9px}ol li{grid-template-columns:32px 1fr;gap:16px}ol li .icon{width:26px;height:26px}
+ figcaption{font-size:12px;margin-top:9px} .process li{grid-template-columns:32px 1fr;gap:16px}.process li .icon{width:26px;height:26px}
  footer .row{padding-block:30px;flex-wrap:wrap}footer small{order:3;width:100%}footer .link{font-size:13px}
  #media.large img{width:260%}
 }
@@ -405,32 +417,68 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
     <span data-zh="CDC 扫描电镜资料图，非本项目采样结果。">CDC electron micrograph, not a sample from our project.</span>
    </figcaption>
   </figure>
-  <dl>
-   <dt data-zh="什么是钩端螺旋体？">What is Leptospira?</dt>
-   <dd data-zh="钩端螺旋体（Leptospira）是一类螺旋状细菌。受感染动物的尿液可能污染洪水和淤泥，其中的致病菌可引发钩端螺旋体病。">Leptospira are spiral-shaped bacteria that can cause leptospirosis. Urine from infected animals can carry them into floodwater and mud.</dd>
-   <dt data-zh="如何感染？">How it enters the body</dt>
-   <dd data-zh="病菌可通过破损的皮肤或眼、鼻、口的黏膜进入人体。赤脚涉水、徒手清淤或让伤口接触污染的泥水，都会增加感染风险。">The bacteria can enter through cuts or the lining of the eyes, nose or mouth. Walking barefoot, clearing mud by hand or exposing cuts to contaminated water increases the risk of infection.</dd>
-   <dt data-zh="遥控清淤如何降低接触风险？">Why remote cleaning matters</dt>
-   <dd data-zh="退潮一号的设计目标是让操作员在干燥处遥控吸泥，减少皮肤和伤口接触污染淤泥的机会。">We’re designing Recede One so an operator can steer it from a dry spot. The aim is to reduce contact between contaminated mud and exposed skin or cuts.</dd>
-  </dl>
+  <ol class="illness" aria-label="How leptospirosis can develop" data-label="钩端螺旋体病可能的病程">
+   <li>
+    <strong data-zh="泥水中的病菌">Contaminated mud</strong>
+    <p data-zh="钩端螺旋体是能引起钩端螺旋体病的螺旋状细菌。受感染动物的尿液可将病菌带入洪水和淤泥。">Leptospira are spiral-shaped bacteria that can cause leptospirosis. Urine from infected animals can carry them into floodwater and mud.</p>
+   </li>
+   <li>
+    <strong data-zh="病菌从伤口进入">Entry through a cut</strong>
+    <p data-zh="清淤时，病菌可经细小的皮肤破口，或眼、鼻、口的黏膜进入人体。">During cleanup, bacteria can enter through even a small cut or through the lining of the eyes, nose or mouth.</p>
+   </li>
+   <li>
+    <strong data-zh="病菌可随血液扩散至全身">Bacteria can spread through the blood</strong>
+    <p data-zh="许多感染者没有症状。若发病，通常在接触后 5–14 天出现发热、头痛或肌肉酸痛。">Many infections cause no symptoms. Those who fall ill often develop fever, headache or muscle aches 5–14 days after exposure.</p>
+   </li>
+   <li>
+    <strong data-zh="重症可能损伤器官">Organ damage in severe cases</strong>
+    <p data-zh="少数患者会发展为重症，可能出现肾衰竭、肝衰竭或肺出血。">A minority of patients develop severe leptospirosis, which can cause kidney or liver failure or bleeding in the lungs.</p>
+   </li>
+  </ol>
+  <div class="risk-figures">
+   <p><strong>5%–10%</strong><span data-zh="有症状患者中的重症比例">of patients with symptoms develop severe disease.</span></p>
+   <p><strong>5%–15%</strong><span data-zh="重症患者的病死率">of patients with severe disease die.</span></p>
+   <small><a href="https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html" target="_blank" rel="noopener noreferrer" data-zh="来源：美国 CDC 黄皮书">Source: CDC Yellow Book</a><span data-zh="公共卫生科学资料，非本项目实测数据。">Public health reference data, not measurements from this project.</span></small>
+  </div>
  </section>
 </section>
 <section class="field-research frame section" id="field-research" aria-labelledby="field-title">
  <div>
   <div class="label" data-zh="一线求证">Field Research</div>
   <h2 id="field-title"><span data-zh="把样机">From the lab </span><span class="blue" data-zh="带到一线">to the field</span></h2>
-  <p class="copy" data-zh="我们带着退潮一号来到广西贵港市高级中学，和一线人员交流清淤需求，实地考察样机能否顺利通行。吸头要贴近泥面才能吸泥，遇到门槛时，又该怎样抬起来？">We brought Recede One to Guigang Senior High School in Guangxi to check how the prototype moved through the site and hear what cleanup crews needed. How could the intake stay close to the mud yet lift over a door sill?</p>
+  <p class="copy" data-zh="在广西贵港，我们走访了石卡镇陆村卫生室和受灾街区，还带着样机到贵港市高级中学，和一线人员交流清淤需求，查看样机通行的空间。">In Guigang, we visited the clinic in Lu Village and walked through flood-damaged streets. We took our prototype to Guigang Senior High School to discuss cleanup needs and check where it could fit.</p>
+  <p class="copy" data-zh="我们希望操作员能站在干燥处遥控清淤，少接触泥水。吸头要贴地吸泥，又该怎样越过门槛？">Remote control would let operators stay on dry ground, away from the mud. How could the intake stay low enough to collect mud and still clear a door sill?</p>
   <div class="field-place">
    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
    <span data-zh="广西 · 贵港">Guigang, Guangxi, China</span>
   </div>
  </div>
+ <figure class="still">
+  <button type="button" aria-haspopup="dialog" aria-label="Enlarge the interview at Lu Village clinic" data-label="放大陆村卫生室访谈照片">
+   <img loading="lazy" decoding="async" width="1600" height="900" src="assets/conrad/clinic-interview.webp" alt="Students take notes around a desk with clinic staff. The Recede One prototype sits beside the desk." data-alt="师生与医务人员围桌交谈，学生手持访谈记录，退潮一号样机放在桌旁。">
+  </button>
+  <figcaption data-zh="在石卡镇陆村卫生室，我们与医务人员交流灾后清淤中的感染风险。">At the Lu Village clinic in Shika, we asked health workers about infection risks during flood cleanup.</figcaption>
+ </figure>
+ <div class="field-gallery">
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge the flood mark on the door" data-label="放大木门上的洪水水位线">
+    <img loading="lazy" decoding="async" width="1080" height="810" src="assets/conrad/door-waterline.webp" alt="A dark, uneven line runs across both wooden doors above the handles." data-alt="一道深色水痕横贯两扇木门，位置高于门把手。">
+   </button>
+   <figcaption data-zh="洪水退去，木门上留下的水位线仍清晰可见。">The waterline left on the door shows how high the flood reached.</figcaption>
+  </figure>
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge the flood-damaged warehouse photo" data-label="放大受灾仓库照片">
+    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/warehouse-mud.webp" alt="Mud covers the floor under a half-open shutter. Bent metal and damaged goods fill the warehouse entrance." data-alt="半开的卷帘门下，地面覆盖泥浆，弯曲的金属和受损物品堆在仓库入口。">
+   </button>
+   <figcaption data-zh="仓库入口堆满受损物品，淤泥覆盖了剩下的通道。">Damaged goods crowd the warehouse entrance. Mud covers the narrow path left between them.</figcaption>
+  </figure>
   <figure class="still">
    <button type="button" aria-haspopup="dialog" aria-label="Enlarge the field research photo at Guigang Senior High School" data-label="放大贵港市高级中学实地调研合影">
     <img loading="lazy" decoding="async" width="1600" height="1200" src="assets/conrad/field-research.webp" alt="Students and teachers stand by the stone sign at Guigang Senior High School, with the blue and white Recede One prototype in front of them." data-alt="团队师生站在刻有“贵港市高级中学”校名的石碑前，蓝白色的退潮一号样机摆在大家身前。">
    </button>
    <figcaption data-zh="团队师生与退潮一号样机在贵港市高级中学校门口合影。">Students and teachers with Recede One at the entrance to Guigang Senior High School.</figcaption>
   </figure>
+ </div>
 </section>
 <section class="demo section" id="demo" aria-label="How it works" data-label="工作原理">
  <section class="frame split mechanism" id="wheel-legs" aria-labelledby="wheel-question">
