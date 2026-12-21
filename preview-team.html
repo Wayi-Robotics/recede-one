@@ -521,7 +521,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
    const clearHeroTimer=()=>{clearTimeout(heroTimer);heroTimer=null};
    const canAuto=()=>!reducedMotion.matches&&!pageHidden&&!heroHover&&!heroFocus&&!viewer?.open;
-   const resetHeroTimer=()=>{clearHeroTimer();if(canAuto())heroTimer=setTimeout(()=>displaySlide(slide+1),5000)};
+   const resetHeroTimer=()=>{clearHeroTimer();if(canAuto())heroTimer=setTimeout(()=>displaySlide(slide+1),3000)};
    function displaySlide(index){
      const next=(index+slides.length)%slides.length,change=slide!==next;slide=next;const item=slides[slide];
      stage.classList.toggle('photo',slide!==0);stage.classList.toggle('side',slide===1);product.src=item.image.src;product.alt=item.image.alt;
