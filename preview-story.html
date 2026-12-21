@@ -1,0 +1,625 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="退潮一号 | 我们的故事">Recede One | Our Story</title>
+<meta name="description" content="The Recede One story: field research, flood risk, an early prototype and what we will improve next." data-description="退潮一号的故事：实地调研、洪灾风险、初步样机与下一步改进计划。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230055ff' d='M0 14 12 4h28L28 14zm0 12 12-10h28L28 26zm0 12 12-10h17L17 38z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Story;src:url(assets/conrad/serif-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+:root{--blue:#05f;--ink:#101318;--muted:#485465;--wash:#f2f6fa;--line:#dce2ea;--pad:max(5.6vw,(100vw - 1472px)/2);--header:76px;--space:clamp(76px,8.3vw,144px);scroll-behavior:smooth;scroll-padding-top:var(--header)}
+*{box-sizing:border-box}
+body,h1,h2,h3,figure,p,ol{margin:0}
+body{color:var(--ink);background:#fff;font:16px/1.55 Inter,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{padding:0;border:0;background:none}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffad22;outline-offset:4px}
+[hidden]{display:none!important}
+img,video{display:block;width:100%;height:auto}
+svg{display:block}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.frame{margin-inline:var(--pad)}
+.row,.brand,.link,.pill,.round,.tag,.label,.languages,nav,.actions,.switches,.media-type,.slide-tools,.index,.toolbox{display:flex;align-items:center}
+.row{justify-content:space-between}
+header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid #132f5212}
+header .row{height:calc(var(--header) - 1px)}
+.brand{gap:11px;line-height:1;font-size:24px;letter-spacing:-.05em;font-weight:740}
+.mark{width:39px;height:34px;color:var(--blue)}
+nav{gap:clamp(18px,2.35vw,42px);font-size:14px;white-space:nowrap;font-weight:540;letter-spacing:-.018em}
+nav a{padding-block:15px;position:relative}
+nav a:after{content:'';position:absolute;left:0;bottom:7px;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:.22s}
+nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
+nav a[aria-current],nav a:hover,.languages button:is(:hover,[aria-pressed=true]){color:var(--blue)}
+.languages{gap:9px;font-size:13px;line-height:1;font-weight:600}
+.languages button{min-height:42px;color:#525e6a;padding-inline:2px}
+.languages i{height:12px;width:1px;background:#c9cfd9}
+.languages svg{width:18px}
+.menu{display:none}
+.hero{--size:50vw;background:#ebf4fa;position:relative;isolation:isolate;height:var(--size);overflow:hidden;max-width:2000px;margin-inline:auto}
+.hero .frame{height:100%;display:flex;align-items:center;pointer-events:none;padding-bottom:3.4vw}
+.hero-copy{width:54%;position:relative}
+.hero-copy .actions>*{pointer-events:auto}
+.hero-copy h1{font-size:min(7.05vw,124px);letter-spacing:-.056em;font-weight:665;line-height:.99;margin:clamp(20px,1.8vw,32px) 0 clamp(20px,1.85vw,34px) -.052em}
+h1 span,h2 span{display:block}
+h1 span:last-child,.blue{color:var(--blue)}
+.hero-copy p{font-size:clamp(17px,1.48vw,25px);letter-spacing:-.023em;line-height:1.52;max-width:25em;color:#354351;text-wrap:pretty}
+.label,.media-type{gap:11px;font-size:12px;line-height:1.35;font-weight:670;letter-spacing:.105em;text-transform:uppercase;color:var(--blue)}
+.label:before{content:'';display:block;width:32px;height:3px;background:currentColor}
+.actions{gap:27px;margin-top:clamp(24px,2.4vw,44px)}
+.link,.pill{width:max-content;max-width:100%;gap:10px;font-size:15px;line-height:1.3;font-weight:580;letter-spacing:-.02em;transition:color .2s,background .2s,transform .2s}
+.pill{border-radius:99px;background:var(--blue);color:white;padding:0 24px;gap:20px;min-height:54px;justify-content:center}
+.pill:hover{background:#003ecc;transform:translateY(-2px)}
+.link:hover{color:var(--blue)}
+.link svg{transition:transform .2s}
+.link:hover svg{transform:scale(1.12)}
+.actions .link svg{width:26px;height:26px;stroke-width:1.6}
+.stage{position:absolute;right:0;bottom:0;width:calc(2 * var(--size));height:var(--size);z-index:-1}
+.stage>img{height:100%;object-fit:cover;cursor:zoom-in}
+.stage>img.swap{animation:appear .36s ease-out}
+@keyframes appear{from{opacity:.48;transform:translateX(6px)}to{opacity:1;transform:none}}
+.stage.photo:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#ebf4fa 47%,transparent 64%)}
+.stage.photo>img{width:54%;margin-left:auto;object-fit:cover;object-position:10% 50%}
+.stage.photo .spot{display:none}
+.stage.photo.side>img{object-position:left center}
+.stage.photo.side:after{background:linear-gradient(90deg,#ebf4fa 47%,transparent 56%)}
+.spot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:1}
+.spot>button,.round{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.spot>button{color:#fff;background:var(--blue);width:34px;height:34px;box-shadow:0 0 0 6px #ffffff59,0 2px 12px #002b6233}
+.spot>button:before{content:'';position:absolute;inset:-7px;border:1px solid #ffffffac;border-radius:50%}
+.spot svg{transition:transform .28s}
+.spot>button:is([aria-expanded=true],:hover){background:#fff;color:var(--blue)}
+.spot>button[aria-expanded=true] svg{transform:rotate(45deg)}
+.spot:has([aria-expanded=true]){z-index:2}
+.note{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);background:#fff;width:230px;padding:18px;border-radius:14px;box-shadow:0 12px 48px #01152e30;font-size:14px;line-height:1.5;color:var(--muted)}
+.note strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.slide-bar{position:absolute;inset:auto var(--pad) clamp(24px,2.5vw,42px);pointer-events:none}
+.slide-tools,.tag{pointer-events:auto}
+.slide-tools{gap:10px}
+.hero-dots{display:flex;align-items:center;gap:7px;margin-left:2px}
+.hero-dots button{width:24px;height:24px;display:grid;place-items:center;position:relative}
+.hero-dots button:after{content:'';width:7px;height:7px;border-radius:50%;background:#13233955;transition:width .28s,background .28s}
+.hero-dots button[aria-current=true]:after{width:24px;border-radius:5px;background:var(--blue)}
+@media(prefers-reduced-motion:reduce){.hero-dots button:after{transition:none}}
+.round{border:1px solid #102b4940}
+.round:hover{background:var(--ink);border-color:var(--ink);color:white}
+.prev svg{transform:rotate(180deg)}
+.index{gap:14px;margin-left:12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.index span:last-child{color:#5a6777;font-weight:500}
+.rail{width:108px;height:2px;background:#1323392b;position:relative}
+.rail:after{content:'';position:absolute;inset:0 auto 0 0;width:33.333%;transform:translateX(var(--position,0%));background:var(--blue);transition:transform .36s}
+.tag{gap:9px;font-size:12px;font-weight:550;background:#ffffffda;padding:11px 16px;border-radius:40px;backdrop-filter:blur(12px);transition:.2s}
+.tag svg{width:17px;height:17px}
+.tag{cursor:zoom-in}
+:lang(zh-CN) .brand{letter-spacing:-.02em}
+html:lang(zh-CN) .hero h1{font-size:min(6.25vw,112px);line-height:1.14;letter-spacing:-.058em;font-weight:740}
+html:lang(zh-CN) .hero-copy p{max-width:23em;line-height:1.7;letter-spacing:0}
+html:lang(zh-CN) :is(.pill,.link,nav,.switches button){letter-spacing:.015em}
+html:lang(zh-CN) .label{font-size:14px}
+/* Editorial sections */
+.section{padding-block:var(--space)}
+h2{font-size:clamp(44px,4.7vw,82px);line-height:1.04;font-weight:635;letter-spacing:-.05em;text-wrap:balance}
+.label+h2{margin-top:25px}
+h3{font-size:clamp(23px,2.05vw,34px);line-height:1.19;font-weight:620;letter-spacing:-.04em}
+.copy{color:var(--muted);font-size:clamp(16px,1.26vw,20px);line-height:1.65;letter-spacing:-.012em;text-wrap:pretty}
+h2+.copy{margin-top:26px}
+.copy+.copy{margin-top:14px}
+html:lang(zh-CN) :is(h2,h3){letter-spacing:-.04em;line-height:1.23}
+html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
+
+/* Our Story: one continuous, evidence-led chapter */
+.story-nav{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin-bottom:clamp(48px,6vw,92px);font-size:13px;color:var(--muted)}
+.story-nav a{position:relative;padding:3px 0}.story-nav a:before{content:attr(data-index);color:var(--blue);font-variant-numeric:tabular-nums;margin-right:7px;font-weight:650}.story-nav a:hover{color:var(--blue)}
+.story-part{scroll-margin-top:calc(var(--header) + 18px)}.story-principles{margin-top:clamp(34px,4vw,60px);padding:clamp(22px,3vw,38px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px)}.principle-index{display:block;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:12px}.story-principles h3{font-size:clamp(20px,1.7vw,28px);margin-bottom:8px}.story-principles p{color:var(--muted);font-size:15px;line-height:1.65}.principles-note{grid-column:1/-1;margin-top:-4px;color:var(--muted);font-size:12px}.principles-note a{color:#004fce;text-decoration:underline;text-underline-offset:3px}
+
+.story-part+.story-part{margin-top:clamp(88px,10vw,168px);padding-top:clamp(54px,6vw,96px);border-top:1px solid var(--line)}
+.story-kicker{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:650;margin-bottom:12px}
+.story-kicker strong{color:var(--blue);font-weight:700}
+.story-part-head{display:grid;grid-template-columns:1.12fr .88fr;gap:8%;align-items:end;margin-bottom:clamp(28px,4vw,60px)}
+.story-part-head .copy{max-width:34em}
+.global-grid{display:grid;grid-template-columns:2fr 1fr;gap:clamp(20px,3vw,52px);align-items:start}
+.global-grid figure,.world-card{min-width:0}.story-image{border-radius:14px;overflow:hidden;background:var(--wash)}
+.story-image img{aspect-ratio:16/10;object-fit:cover}.story-image figcaption{padding-right:5px}
+.world-card{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,42px)}
+.world-card .story-image img{aspect-ratio:4/3}.world-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.world-head h3{font-size:clamp(20px,1.8vw,28px)}
+.world-controls{display:flex;gap:7px}.world-controls button{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}.world-controls button:hover{color:var(--blue);border-color:var(--blue)}.world-controls svg{width:16px;height:16px}.world-controls .prev svg{transform:rotate(180deg)}
+.world-dots{display:flex;align-items:center;gap:8px;margin-top:18px}.world-dots button{width:8px;height:8px;border-radius:50%;background:#b8c6d5}.world-dots button[aria-current=true]{background:var(--blue);width:22px;border-radius:5px}.world-dots button:focus-visible{outline-offset:4px}
+.world-note{font-size:12px;color:var(--muted);margin-top:12px}
+.death-data{margin-top:clamp(28px,4vw,58px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.death-data-head{display:flex;justify-content:space-between;gap:24px;align-items:baseline;margin-bottom:20px}.death-data h3{font-size:clamp(20px,2vw,30px)}.death-data-head span{font-size:13px;color:var(--muted)}
+.death-bars{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}.death-bar strong{display:block;font-size:clamp(34px,4vw,62px);letter-spacing:-.055em;line-height:1;color:var(--blue)}.death-bar p{margin-top:8px;color:var(--muted);font-size:14px}.bar-track{height:9px;background:#e2eaf3;margin-top:17px;position:relative;border-radius:6px;overflow:hidden}.bar-fill{height:100%;background:var(--blue);border-radius:6px}.death-bar:first-child .bar-fill{width:100%}.death-bar:last-child .bar-fill{width:94.7%}.death-source{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:18px;color:var(--muted);font-size:12px}.death-source a{color:#004fce;text-decoration:underline;text-underline-offset:3px}.causal-note{margin-top:17px;padding:14px 16px;border-left:3px solid var(--blue);background:var(--wash);color:var(--muted);font-size:13px;line-height:1.6}
+.sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}.source-list{display:grid;gap:18px}.source-item{border-top:1px solid var(--line);padding-top:18px}.source-item h3{font-size:clamp(20px,1.7vw,28px);margin-bottom:7px}.source-item p{color:var(--muted);font-size:clamp(15px,1.1vw,18px);line-height:1.65}
+.hazard-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}.hazard-strip div{min-width:0;color:var(--muted);font-size:11px;text-align:center}.hazard-strip .icon{display:block;width:30px;height:30px;margin:0 auto 6px;color:var(--blue);stroke-width:1.5}.field-finding{grid-column:1/-1;margin-top:24px;padding:15px 18px;border-left:3px solid var(--blue);background:var(--wash);color:var(--muted);font-size:14px;line-height:1.65}.world-card figcaption small{display:block;margin-top:8px;font-size:11px}.world-card figcaption a{color:#004fce;text-decoration:underline;text-underline-offset:3px}.world-slide figcaption strong,.world-slide figcaption span{display:block}.world-slide figcaption small{display:block}
+
+.risk-pathway{margin-top:clamp(46px,6vw,90px);background:var(--wash);border-radius:18px;padding:clamp(24px,4vw,58px);display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center}.risk-pathway-copy h3{font-size:clamp(26px,2.7vw,44px);margin-bottom:14px}.risk-pathway-copy p{color:var(--muted);font-size:15px;line-height:1.7}.risk-toggle{margin-top:22px}.risk-drawing{width:100%;height:auto}.risk-drawing .route{stroke-dasharray:7 9;stroke-dashoffset:0}.risk-drawing .route,.risk-drawing .node{transition:opacity .3s}.risk-drawing .node{opacity:.38}.risk-drawing.playing .node{opacity:1}.risk-drawing.playing .route{animation:riskflow 1.2s linear infinite}.risk-drawing .organ{opacity:.28;transition:opacity .3s}.risk-drawing.playing .organ{opacity:.8}@keyframes riskflow{to{stroke-dashoffset:-32}}
+.prototype-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}.prototype-grid .still img{aspect-ratio:16/10;object-fit:cover}.evidence-note{padding:22px 24px;background:var(--wash);border-left:3px solid var(--blue);color:var(--muted);font-size:15px;line-height:1.7}.evidence-note strong{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}.prototype-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.prototype-photos figcaption{font-size:12px}
+.plan-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:7%;align-items:center}.plan-grid .still img{aspect-ratio:16/10;object-fit:cover}.plan-list{display:grid;gap:16px}.plan-item{display:grid;grid-template-columns:16px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px}.plan-item:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px}.plan-item strong{display:block;font-size:17px}.plan-item p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.55}.runtime-note{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 14px;background:var(--wash);font-size:13px;color:var(--muted)}.runtime-note strong{color:var(--ink);font-size:20px}
+@media(max-width:920px){.story-part-head,.global-grid,.sources-grid,.risk-pathway,.prototype-grid,.plan-grid,.story-principles{grid-template-columns:1fr;gap:28px}.world-card{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.story-part+.story-part{margin-top:82px}.prototype-photos{gap:12px}}
+@media(max-width:740px){.story-nav{gap:8px 15px;font-size:12px}.story-nav a{flex:0 0 calc(50% - 8px)}.death-data-head{display:block}.death-data-head span{display:block;margin-top:6px}.death-bars{gap:16px}.death-bar strong{font-size:34px}.death-bar p{font-size:12px}.risk-pathway{padding:22px 18px;border-radius:14px}.prototype-photos{grid-template-columns:1fr 1fr}.plan-list{gap:13px}}
+.problem-intro{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.problem-intro em{font-family:Story,Georgia,serif;font-weight:400;letter-spacing:-.045em}
+html:lang(zh-CN) .problem-intro em{font:inherit}
+.hazard{display:grid;grid-template-columns:36px 1fr;gap:18px}
+.hazard+.hazard{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.hazard .symbol{width:34px;height:34px;color:var(--blue);stroke-width:1.5}
+.hazard .copy{margin-top:10px}
+.hazard .link{margin-top:16px;color:var(--blue);font-size:14px}
+.hazard .link:hover{text-decoration:underline}
+.still button,.film button{width:100%;display:block;position:relative;overflow:hidden;border-radius:14px;background:var(--wash)}
+.still button{cursor:zoom-in}
+.stage>img,.still img,.film img{transition:filter .22s ease}
+@media(hover:hover){
+ .stage>img:hover,.still button:hover img,.film button:hover img{filter:brightness(1.035)}
+}
+figcaption{font-size:13px;color:var(--muted);margin-top:12px;letter-spacing:-.012em}
+.mud-risk{margin-top:clamp(44px,5vw,80px);padding:clamp(32px,4vw,68px);border-radius:18px;background:#f0f6fc;display:grid;grid-template-columns:43% 1fr;gap:24px 7%;align-items:center}
+.mud-risk h3{font-size:clamp(34px,3.55vw,60px);line-height:1.06;letter-spacing:-.055em;align-self:end;text-wrap:balance}
+.mud-risk h3 span{display:block}
+.mud-risk .still{align-self:start;min-width:0}
+.mud-risk figcaption{line-height:1.55;font-size:clamp(12px,1vw,15px);margin-top:12px}
+.mud-risk a{color:#004fce;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#94b9ee}
+.mud-risk a:hover{text-decoration-color:currentColor}
+.mud-risk figcaption span,#caption span{display:block}
+#caption a{text-decoration:underline;text-underline-offset:3px;color:#b9daff}
+#caption:has(a){font-size:clamp(13px,1vw,15px)}
+.illness{grid-area:1 / 2 / 3 / 3}
+.illness li{position:relative;padding-left:29px}
+.illness li:not(:last-child){padding-bottom:clamp(16px,1.6vw,26px)}
+.illness li:not(:last-child)::before{content:"";position:absolute;left:4px;top:13px;bottom:-13px;border-left:1px solid #a6c4ec}
+.illness li::after{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #f0f6fc}
+.illness strong{display:block;font-size:clamp(18px,1.55vw,25px);line-height:1.3;letter-spacing:-.025em;font-weight:630;margin-bottom:5px}
+.illness p,.risk-figures p{font-size:clamp(15px,1.17vw,18px);line-height:1.58;color:var(--muted);text-wrap:pretty}
+html:lang(zh-CN) .mud-risk p{line-height:1.75}
+.risk-figures{grid-column:1/-1;border-top:1px solid #ccdded;padding-top:24px;margin-top:6px;display:grid;grid-template-columns:43% 1fr;gap:20px 7%}
+.risk-figures strong{display:block;color:var(--ink);font-size:clamp(28px,2.8vw,44px);line-height:1.15;letter-spacing:-.045em;font-weight:630;margin-bottom:5px}
+.risk-figures small{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:13px}
+@media(max-width:920px){
+ .mud-risk,.risk-figures{grid-template-columns:40% 1fr;column-gap:5%}
+ .mud-risk{padding:26px;row-gap:18px}
+}
+@media(max-width:740px){
+ .mud-risk{grid-template-columns:100%;padding:24px clamp(16px,5vw,28px);border-radius:14px;gap:24px}
+ .mud-risk h3{font-size:clamp(28px,7.8vw,38px)}
+ .mud-risk h3 span{display:inline}
+ .illness{grid-area:auto}
+ .illness li{padding-left:22px}
+ .mud-risk figcaption{margin-top:9px}
+ .risk-figures{grid-template-columns:1fr 1fr;gap:18px 16px;margin:0;padding-top:18px}
+ .risk-figures p{font-size:14px}
+ .risk-figures strong{font-size:clamp(22px,6.2vw,30px)}
+}
+.field-research{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,3vw,52px) 6%;align-items:center;border-top:1px solid var(--line);padding-top:clamp(48px,5.5vw,96px)}
+.field-research figcaption{font-size:clamp(13px,1.08vw,16px);text-wrap:pretty}
+.field-place{display:flex;align-items:center;gap:6px;margin-top:22px;color:var(--blue);font-size:14px;font-weight:550}
+.field-place .icon{width:18px;height:18px}
+.field-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(18px,2vw,34px)}
+.field-gallery strong{display:block;color:var(--ink);font-size:clamp(16px,1.32vw,22px);font-weight:630;line-height:1.35;margin-bottom:4px}
+@media(max-width:920px){
+ .field-research{grid-template-columns:1fr;gap:28px}
+ .field-place{margin-top:14px}
+}
+@media(max-width:660px){
+ .field-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .field-gallery strong{font-size:15px}
+ .field-research figcaption{margin-top:9px;font-size:14px}
+}
+.team-photos{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(20px,3vw,56px);align-items:end}
+@media(max-width:740px){
+ .hazard{grid-template-columns:26px 1fr;gap:14px}
+ .hazard .symbol{width:26px;height:26px}
+ .hazard+.hazard{margin-top:20px;padding-top:20px}
+ .hazard .link{font-size:13px}
+ .team-photos{grid-template-columns:1fr;gap:28px}
+ .team-photos .discussion{width:92%;margin-left:auto}
+}
+.demo{background:var(--wash)}
+.demo .mechanism{grid-template-columns:1.18fr 1fr;gap:6%}
+.demo #spray{grid-template-columns:1fr 1.18fr;margin-top:calc(var(--space)*.68);padding-top:calc(var(--space)*.68);border-top:1px solid #cbd6e3}
+.mechanism h2{font-size:clamp(36px,3.55vw,64px);line-height:1.08;letter-spacing:-.055em;margin-top:20px}
+.mechanism .label{letter-spacing:.07em}
+#spray .copy{margin:22px 0 26px}
+#spray .copy strong{color:var(--ink);font-weight:620}
+#spray-toggle{gap:11px}
+#spray-toggle[aria-pressed=true]{background:var(--ink)}
+#spray-toggle[aria-pressed=true] .start,#spray-toggle[aria-pressed=false] .stop{display:none}
+#spray .jet,#spray .flow,#spray .wet{opacity:0;transition:opacity .18s}
+#spray .wet{transform:scaleX(.25);transform-origin:551px 345px;transition:opacity .3s,transform .35s}
+#spray .liquid{transition:opacity .25s;opacity:.54}
+#spray.on .liquid,#spray.on .flow,#spray.on .jet,#spray.on .wet{opacity:1}
+#spray.on .flow{animation:circulate .68s linear infinite}
+#spray.on .jet{transition-delay:.3s}
+#spray.on .drops path{animation:drizzle .48s linear infinite}
+#spray.on .drops path:nth-child(even){animation-duration:.56s;animation-delay:-.22s}
+#spray.on .wet{transform:scaleX(1);transition:opacity .35s .48s,transform 1.85s ease-out .48s}
+#spray.on .pump{animation:diaphragm .68s ease-in-out infinite alternate;transform-origin:346px 178px}
+@keyframes circulate{to{stroke-dashoffset:-38}}
+@keyframes drizzle{to{stroke-dashoffset:-48}}
+@keyframes diaphragm{to{transform:scale(.79);fill:#9eebff}}
+@media(max-width:920px){
+ .demo .mechanism,.demo #spray{grid-template-columns:1fr;gap:22px}
+ .mechanism h2{font-size:clamp(30px,6.35vw,42px)}
+ .mechanism .label{flex-wrap:wrap;column-gap:8px;row-gap:5px}
+ #spray .copy{margin:18px 0 22px}
+}
+.split{display:grid;grid-template-columns:1.35fr 1fr;gap:7%;align-items:center}
+.switches{padding:5px;background:#e2e8f0;border-radius:32px;margin:32px 0 22px;width:max-content;max-width:100%}
+.switches button{display:flex;align-items:center;justify-content:center;gap:9px;padding:0 19px;height:44px;border-radius:26px;font-size:15px;letter-spacing:-.025em;font-weight:560;transition:.2s}
+.switches button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 3px 8px #0038be24}
+.switches button[aria-pressed=false]:hover{color:var(--blue)}
+.down{transform:rotate(90deg)}
+.up{transform:rotate(-90deg)}
+.demo .link{margin-top:22px;color:var(--blue)}
+.diagram{min-width:0;text-align:center}
+.diagram>svg{width:100%;height:auto;display:block}
+.diagram text{fill:var(--blue);font-size:19px;letter-spacing:-.03em;font-weight:600}
+.diagram .high,.raised .low{opacity:0}
+.diagram.raised .high{opacity:1}
+.diagram .low,.diagram .high{transition:opacity .22s}
+.section-head{display:grid;grid-template-columns:1.25fr 1fr;gap:8%;align-items:end;margin-bottom:48px}
+.films{display:grid;grid-template-columns:1fr 1fr;gap:52px 32px}
+.film button{background:#171b23;aspect-ratio:16/9}
+.film img{height:100%;object-fit:cover}
+.film button:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 70%,#0206144a)}
+.film .play{position:absolute;left:18px;bottom:18px;width:26px;height:26px;color:white;filter:drop-shadow(0 1px 4px #0006);z-index:1;pointer-events:none}
+.media-type{margin:23px 0 11px;font-size:11px;letter-spacing:.08em;gap:8px}
+.film .copy{margin:12px 0 0;max-width:56ch}
+.next{margin-top:72px;border-top:1px solid var(--line);padding-top:56px}
+.next h3{margin:18px 0}
+.community{background:var(--blue);color:white}
+.community .frame{display:grid;grid-template-columns:1fr 1.06fr;gap:11%}
+.community :is(.label,.copy){color:#fff}
+.community .copy{opacity:.91}
+.community h2{font-size:clamp(42px,5vw,88px)}
+.community .pill{margin-top:32px;background:white;color:var(--blue);gap:12px}
+.community .pill:hover{background:#e8f2ff}
+#status{overflow-wrap:anywhere;font-size:14px;margin-top:10px}
+ol{list-style:none;padding:0}
+.process li{border-top:1px solid #ffffff61;display:grid;grid-template-columns:54px 1fr;gap:16px;padding:27px 0}
+.process li:last-child{padding-bottom:0}
+.process li .icon{width:34px;height:34px;stroke-width:1.4}
+.process .copy{margin-top:10px;font-size:clamp(15px,1.2vw,19px)}
+footer .row{padding-block:42px;gap:20px}
+.brand-placeholders{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:48px}.brand-placeholders article{border:1px solid var(--line);padding:28px;min-height:160px}.brand-placeholders h3{font-size:24px;margin-bottom:16px}.brand-placeholders p{font-size:14px;color:var(--muted);line-height:1.7}@media(max-width:740px){.brand-placeholders{grid-template-columns:1fr}.brand-placeholders article{min-height:0;padding:22px}}
+.member-placeholders{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:48px}.member-placeholders article{border-top:2px solid var(--line);padding-top:20px}.member-placeholders span{font-size:13px;color:var(--blue)}.member-placeholders h3{font-size:20px;margin:24px 0 12px}.member-placeholders p{font-size:14px;color:var(--muted);line-height:1.6}@media(max-width:920px){.member-placeholders{grid-template-columns:repeat(2,1fr);gap:28px 16px}.member-placeholders h3{font-size:17px;margin-top:18px}}
+footer small{color:var(--muted)}
+/* Shared media viewer */
+html:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border:0;background:none;color:white;width:min(92vw,1360px);max-width:none;max-height:96dvh;overflow:auto}
+dialog::backdrop{background:#07111ff2}
+.toolbox{justify-content:flex-end;gap:12px;margin-bottom:14px}
+dialog .round{background:white;color:var(--ink);border:0}
+dialog .round:hover{color:white;background:var(--blue)}
+#media{overflow:auto;display:grid;max-height:72vh;max-height:72dvh}
+#media>*{margin:auto;max-height:72vh;max-height:72dvh;object-fit:contain}
+#media img{cursor:zoom-in}
+#media video::-webkit-media-controls-fullscreen-button{display:none}
+#media.large img{width:200%;max-height:none;cursor:zoom-out}
+dialog figcaption{color:#fff;font-size:15px;text-align:center}
+#retry{display:block;text-align:center;text-decoration:underline}
+@media(min-width:1660px){.hero{--size:min(50vw,1000px)}.hero .frame{margin-inline:calc((100% - 1472px)/2)}.slide-bar{inset-inline:calc((100% - 1472px)/2)}}
+@media(max-width:1100px){
+ :root{--header:70px;--pad:4.5vw}
+ nav{gap:1.7vw;font-size:13px}
+ .hero{height:max(565px,53vw)}.stage{bottom:50%;transform:translateY(50%);width:100%;height:100%}.stage>img{object-position:72% center}
+ .hero-copy p{max-width:23.5em;font-size:17px}.hero .frame{padding-bottom:50px}
+ .actions{gap:20px}.pill{min-height:48px;gap:14px;padding:0 20px}
+ .split,.community .frame{gap:5%}.switches button{padding:0 13px;font-size:14px}
+ .label{font-size:11px}.diagram text{font-size:22px}
+ .brand{font-size:22px;gap:8px}.mark{width:34px}
+ .note{width:194px}
+}
+@media(max-width:920px){
+ .languages{margin-left:auto;margin-right:20px}
+ .menu{display:grid;place-items:center;width:40px;height:42px;margin-right:-7px}.menu svg{width:25px;height:25px}
+ nav{display:none;position:absolute;max-height:calc(100dvh - var(--header));overflow-y:auto;top:100%;left:0;right:0;background:white;padding:12px var(--pad) 25px;box-shadow:0 20px 30px #17335812}
+ nav.open{display:grid;gap:0;font-size:18px}nav a{border-top:1px solid var(--line)}nav a:after{display:none}
+ .hero-copy{width:51%}.hero-copy p{font-size:16px;max-width:22.5em}
+ .stage>img{object-fit:cover}.stage{height:55vw;width:110vw;right:-3%}
+ .hero{background:linear-gradient(#edf6fa,#dcecf7)}.stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#edf6fa,transparent 8%,transparent 88%,#dcecf7)}
+ .stage.photo:after{background:linear-gradient(#edf6fa,transparent 14%,transparent 87%,#dcecf7),linear-gradient(90deg,#ebf4fa 50%,transparent 65%)}
+ .actions .link,.actions .pill{font-size:14px}.actions{gap:16px}.pill{gap:10px;padding-inline:17px}
+ .problem-intro,.split,.section-head,.community .frame{gap:36px;grid-template-columns:1fr}
+ .diagram{grid-row:2;width:min(100%,650px);margin:auto}
+ .section-head{gap:20px;margin-bottom:32px}.films{gap:38px 24px}
+ .next{grid-template-columns:1fr 1fr;align-items:start}
+ .media-type{font-size:10px}.film .play{left:12px;bottom:12px;width:22px;height:22px}
+ .community .frame{gap:24px}footer .brand{font-size:19px}footer small{font-size:12px}
+}
+@media(max-width:740px){
+ :root{--header:62px;--pad:6vw;--space:64px}
+ .brand{font-size:20px;gap:7px}.mark{width:31px;height:28px}.languages{gap:6px;margin-right:10px;font-size:12px}.languages svg{width:16px}
+ .hero{--size:90vw;height:auto;background:#edf6fb;display:flex;flex-direction:column;isolation:isolate}
+ .hero .frame{height:auto;padding:45px 0 0;margin-bottom:0;order:-1;position:relative;z-index:1}
+ .hero-copy{width:100%;pointer-events:auto}.hero-copy h1{font-size:clamp(40px,12.7vw,76px);margin-block:18px;line-height:1.01;letter-spacing:-.055em}
+ .hero-copy p{font-size:16px;max-width:31em;line-height:1.48}.actions{margin-top:24px;gap:20px}
+ .label{font-size:10.5px;gap:9px}.label:before{width:25px;height:2px}
+ .actions .link svg{width:22px;height:22px}.actions .link{gap:7px}.pill{min-height:46px}
+ html:lang(zh-CN) .hero h1{font-size:clamp(37px,11.9vw,69px);line-height:1.15;letter-spacing:-.05em}
+ html:lang(zh-CN) .hero-copy p{max-width:29em;font-size:16px;line-height:1.65}
+ html:lang(zh-CN) .label{font-size:12px}
+ .stage,.stage.photo{position:relative;width:calc(2 * var(--size));height:var(--size);right:auto;left:50%;transform:translateX(-72%);margin:5px 0 0;bottom:auto;flex:none;z-index:0}
+ .stage:after,.stage.photo:after,.stage.photo.side:after{background:linear-gradient(#edf6fb,transparent 15%)}
+ .stage.photo{background:#edf6fb}
+ .stage.photo>img{width:100vw;height:calc(100% - 64px);margin-left:calc(72% - 50vw);object-fit:cover;object-position:40% center}
+ .slide-tools .round:hover{color:var(--blue)}
+ .spot>button{height:28px;width:28px;box-shadow:0 0 0 5px #ffffff59}.spot>button:before{inset:-6px}.spot svg{width:18px;height:18px}
+ .spot:first-of-type .note{left:auto;right:-34px;transform:none}.spot:last-of-type .note{left:-34px;transform:none}
+ .slide-bar{bottom:15px;inset-inline:var(--pad)}.slide-tools{gap:7px}.slide-tools .round{width:36px;height:36px;background:#ffffffdc;border:none}
+ .index{display:none}.tag{font-size:11px;gap:7px;padding:9px 13px}.tag svg{width:16px;height:16px}
+ h2,.community h2{font-size:clamp(36px,8.7vw,52px)}.label+h2{margin-top:18px}h2+.copy{margin-top:20px}
+ .copy{font-size:16px;line-height:1.58}
+ .films,.next{grid-template-columns:1fr}
+ .section-head{gap:18px}.next{margin-top:40px;padding-top:40px;gap:24px}.next .still{grid-row:2}
+ .switches{margin:24px 0 18px}.switches button{font-size:14px;gap:6px;padding:0 14px}
+ .diagram text{font-size:23px}.diagram figcaption{margin-top:0}.media-type{margin:18px 0 9px}
+ .still button,.film button{border-radius:10px}
+ figcaption{font-size:12px;margin-top:9px} .process li{grid-template-columns:32px 1fr;gap:16px}.process li .icon{width:26px;height:26px}
+ footer .row{padding-block:30px;flex-wrap:wrap}footer small{order:3;width:100%}footer .link{font-size:13px}
+ #media.large img{width:260%}
+}
+@media(max-width:370px){.languages svg{display:none}.actions{gap:12px}.actions .link,.actions .pill,.switches button{font-size:13px}.actions .pill,.switches button{padding-inline:11px}.actions .pill{gap:6px}.switches button{gap:3px}.switches .icon{width:16px}.tag{font-size:10px;padding:9px 10px;gap:4px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 42 34"><path fill="currentColor" d="M1 10 12 1h29L30 10zm0 11 11-9h29l-11 9zm0 11 11-9h17l-11 9z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="hamburger" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h5l2-3h4l2 3h5q1 0 1 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path stroke-width="1" fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+</svg>
+<header><div class="row frame">
+ <a class="brand" href="preview.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <nav id="nav" aria-label="Main navigation" data-label="主导航">
+  <a href="preview.html" data-zh="工作原理">How it works</a>
+  <a href="preview-tests.html" data-zh="样机试验">Prototype tests</a>
+  <a href="preview-team.html" data-zh="社区与团队">Community &amp; Team</a>
+  <a href="preview-story.html" aria-current="page" data-zh="我们的故事">Our Story</a>
+ </nav>
+ <div class="languages" role="group" aria-label="Language" data-label="语言">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+  <button lang="en" aria-pressed="true">EN</button><i></i><button lang="zh-CN" aria-pressed="false">中文</button>
+ </div>
+ <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu" data-label="菜单"><svg class="icon" aria-hidden="true"><use href="#hamburger"/></svg></button>
+</div></header>
+<main>
+<section id="story" class="frame section story" aria-labelledby="story-title">
+ <div class="story-nav" aria-label="Our Story sections" data-label="我们的故事小节导航">
+  <a href="#story-global" data-index="01" data-zh="广西与全球洪灾">Guangxi &amp; global floods</a>
+  <a href="#story-sources" data-index="02" data-zh="查阅资料 · 风险与现有方案">Research &amp; existing options</a>
+  <a href="#story-prototype" data-index="03" data-zh="初步样机">Early prototype</a>
+  <a href="#field-research" data-index="04" data-zh="实地调研">Field research</a>
+  <a href="#story-plan" data-index="05" data-zh="根据调研的改进计划">What we will improve</a>
+ </div>
+ <section id="story-global" class="story-part" aria-labelledby="story-title">
+  <div class="story-part-head">
+   <div><div class="label" data-zh="我们的故事 · 01">Our Story · 01</div><h2 id="story-title"><span data-zh="洪水退去，">The water recedes.</span><span class="blue" data-zh="问题留下。">The problem stays.</span></h2></div>
+   <p class="copy" data-zh="我们从广西贵港开始，也把这次走访放进更大的洪灾背景里。洪水会改变住宅、街道和社区的日常；清淤只是灾后恢复的一部分。">We started in Guigang, Guangxi, and placed what we saw in a wider flood context. Floods reshape homes, streets and everyday life; cleanup is one part of recovery.</p>
+  </div>
+  <div class="global-grid">
+   <figure><div class="story-image"><img width="1280" height="960" src="assets/conrad/warehouse-mud.webp" alt="A flood-damaged warehouse entrance in Guigang, with muddy debris and bent metal blocking the path." data-alt="贵港受灾仓库入口，淤泥和弯曲的金属杂物堵住了通道。"></div><figcaption data-zh="广西 · 贵港：走访记录中的受灾仓库入口，淤泥和受损杂物留下了狭窄的通道。">Guigang, Guangxi: a visited warehouse entrance where mud and damaged goods left only a narrow path. <span>Field research photograph · Recede One team</span></figcaption></figure>
+   <div class="world-card">
+    <div class="world-head"><h3 data-zh="世界各地的洪灾">Floods around the world</h3><div class="world-controls"><button class="prev" type="button" aria-label="Previous flood case" data-label="上一张洪灾案例"><svg class="icon"><use href="#arrow"/></svg></button><button class="world-next" type="button" aria-label="Next flood case" data-label="下一张洪灾案例"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
+    <figure class="world-slide"><div class="story-image"><img width="1080" height="607" src="assets/conrad/global-pakistan-2022.webp" alt="A flood-submerged village in Sindh, Pakistan, in 2022." data-alt="2022 年巴基斯坦信德省被洪水淹没的村庄。"></div><figcaption><strong data-zh="2022 · 巴基斯坦信德省：被洪水淹没的村庄">2022 · Sindh, Pakistan: a village submerged by floods</strong><span data-zh="图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。">Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.</span><small><a href="https://commons.wikimedia.org/wiki/File:Flood_in_Sindh_2022.jpg" target="_blank" rel="noopener noreferrer" data-zh="查看 Wikimedia Commons 原图来源">View the Wikimedia Commons source</a></small></figcaption></figure>
+    <div class="world-dots"><button type="button" aria-current="true" aria-label="Flood case 1" data-label="洪灾案例 1"></button></div><button class="world-pause link" type="button" aria-pressed="false" data-label="暂停轮播"><span data-zh="不自动轮播">No auto-advance</span></button><p class="world-note" data-zh="目前仅使用一张已在本地的案例图；没有来源明确的其他全球照片，因此不虚构或补用无来源图片。">Only one local case is included for now; no other global photos are used without a verified source.</p>
+   </div>
+  </div>
+  <div class="death-data"><div class="death-data-head"><h3 data-zh="报告死亡 · 洪灾比较">Reported deaths · flood comparison</h3><span data-zh="CRED / EM-DAT 2024 年度报告 · Human Impact: Total Deaths · Fig. 3">CRED / EM-DAT 2024 Annual Report · Human Impact: Total Deaths · Fig. 3</span></div><div class="death-bars"><div class="death-bar"><strong>5,883</strong><p data-zh="2024 年洪灾报告死亡">Reported flood deaths, 2024</p><div class="bar-track"><div class="bar-fill"></div></div></div><div class="death-bar"><strong>5,570</strong><p data-zh="2004–2023 年洪灾报告死亡年均值">Annual average reported flood deaths, 2004–2023</p><div class="bar-track"><div class="bar-fill"></div></div></div></div><div class="death-source"><a href="https://files.emdat.be/reports/2024_EMDAT_report.pdf" target="_blank" rel="noopener noreferrer" data-zh="来源：CRED / EM-DAT 2024 年度报告（PDF）">Source: CRED / EM-DAT 2024 Annual Report (PDF)</a><span data-zh="报告死亡含确认死亡与推定死亡。">Reported deaths include confirmed and estimated deaths.</span></div><p class="causal-note" data-zh="这些是灾害相关死亡，不是清淤专项死亡。清淤过程中的伤害与感染风险尚缺统一统计。">These are disaster-related deaths, not cleanup-specific deaths. Injuries and infection risks during cleanup do not yet have a unified statistic.</p></div>
+  <div class="story-principles" aria-label="Mission, vision and values" data-label="团队使命、愿景与价值观">
+   <div><span class="principle-index">01</span><h3 data-zh="使命">Mission</h3><p data-zh="让清淤人员少接触污染泥水，在室内收尾时少弯腰、少暴露。">Keep cleanup workers farther from contaminated mud, with less bending and exposure during indoor finishing work.</p></div>
+   <div><span class="principle-index">02</span><h3 data-zh="愿景">Vision</h3><p data-zh="从真实走访开始，用一次次调研把问题带回样机，再把验证结果带回现场。">Start with real visits, bring each question back to the prototype, and take each test result back to the field.</p></div>
+   <div><span class="principle-index">03</span><h3 data-zh="价值观">Values</h3><p data-zh="把设计渲染、CAD 仿真、部件实测和整机验证分开说明，让证据边界始终清楚。">Keep design renders, CAD simulations, component tests and whole-robot validation distinct, so the evidence boundary stays clear.</p></div>
+   <p class="principles-note" data-zh="这是团队当前的设计立场，不代表任何外部组织的认可、认证或背书。">These are the team’s current design commitments, not recognition, certification or endorsement by any outside organization.</p>
+  </div>
+ </section>
+ <section id="story-sources" class="story-part" aria-labelledby="sources-title">
+  <div class="story-part-head"><div><div class="label" data-zh="我们的故事 · 02">Our Story · 02</div><h2 id="sources-title"><span data-zh="先查阅资料，">Research first,</span><span class="blue" data-zh="再决定怎么做。">then decide what to build.</span></h2></div><p class="copy" data-zh="洪水退去后，住宅内留下受污染的淤泥。大型市政设备难以进入狭窄室内；现有专业清淤机器人多面向河道、管网，灾后室内清淤与消杀一体化仍是空缺。小型清洁设备和人工通常需要近距离操作，劳动强度与暴露风险都不应被忽略。">After floods recede, contaminated mud can remain inside homes. Large municipal equipment struggles with narrow rooms; existing professional cleanup robots mainly serve rivers and pipes, leaving a gap for integrated indoor cleanup and disinfection after floods. Small cleaning tools and manual work still happen at close range, with real physical effort and exposure concerns.</p></div>
+  <div class="sources-grid"><div class="source-list"><div class="source-item"><h3 data-zh="物理伤害">Physical hazards</h3><p data-zh="尖锐杂物、受损电线、蛇和湿滑地面可能藏在淤泥与杂物中。这里用信息图表达风险，不使用血腥摆拍。">Sharp debris, damaged wiring, snakes and slippery floors can hide in mud and clutter. We use restrained information graphics rather than staged gore.</p><div class="hazard-strip" aria-label="Physical hazard symbols" data-label="物理伤害图示"><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 18 5-5m-5 1 4 4m3-8 4-4m-1 5 4-4"/><path d="M4 20h16"/></svg><span data-zh="伤口">Skin break</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 19 6-14 3 8 3-5 4 11Z"/><path d="M10 16h.1"/></svg><span data-zh="尖锐杂物">Sharp debris</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 19h16M8 5v14m8-14v14"/><path d="m6 15 4-5 4 4 4-6"/></svg><span data-zh="受损电线">Damaged wire</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17q3-6 7-3t4-3q1-4 5-4"/><circle cx="19" cy="7" r="1.5"/></svg><span data-zh="蛇">Snake</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17v-5h8l3 5M9 12V8h5l2 4M6 20h2m8 0h2"/></svg><span data-zh="急救">First aid</span></div></div></div><div class="source-item"><h3 data-zh="现有方案的边界">Where current options stop</h3><p data-zh="市政设备适合街道和大空间，专业机器人常针对河道或管网；小型设备与人工则要在室内近距离完成收尾。我们的问题是：能否为室内边角和薄层黏泥减少直接接触？">Municipal equipment suits streets and large spaces, while professional robots often target rivers or pipes. Small tools and manual work still finish indoor edges and thin mud at close range. Our question is whether direct contact can be reduced.</p></div></div><div class="source-item"><h3 data-zh="为什么关注感染风险">Why infection risk matters</h3><p data-zh="钩端螺旋体可经破损皮肤或黏膜暴露进入人体。以下 CDC 科普只解释可能机制，不是个体诊断，也不是本项目检测病原体或验证杀菌的结果。">Leptospira can enter through broken skin or exposed mucous membranes. The CDC material below explains a possible mechanism; it is not an individual diagnosis, nor a result from pathogen testing or verified disinfection by this project.</p><a class="link" href="https://www.cdc.gov/leptospirosis/about/index.html" target="_blank" rel="noopener noreferrer" data-label="阅读 CDC 钩端螺旋体病科普"><span data-zh="阅读 CDC 钩端螺旋体病科普">Read CDC leptospirosis guidance</span><svg class="icon" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+  <section class="mud-risk" id="leptospirosis" aria-labelledby="risk-title"><h3 id="risk-title"><span data-zh="藏在淤泥里的">The hidden risk </span><span class="blue" data-zh="感染风险">in the mud</span></h3><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the CDC micrograph of Leptospira" data-label="放大 CDC 钩端螺旋体显微图"><img loading="lazy" decoding="async" width="700" height="463" src="assets/conrad/leptospira-cdc.webp" alt="Scanning electron micrograph showing two slender, spiral-shaped Leptospira interrogans bacteria on a filter" data-alt="扫描电镜图：滤膜上有两条细长、呈螺旋状的问号钩端螺旋体。"></button><figcaption><a href="https://wwwn.cdc.gov/phil/Details.aspx?pid=1220" target="_blank" rel="noopener noreferrer" data-zh="图片来源：美国 CDC 公共卫生图像库">Source: CDC Public Health Image Library (PHIL)</a><span data-zh="摄影：Janice Haney Carr · PHIL 1220">Photo: Janice Haney Carr · PHIL 1220</span><span data-zh="CDC 扫描电镜资料图，非本项目采样结果。">CDC electron micrograph, not a sample from our project.</span></figcaption></figure><ol class="illness" aria-label="How leptospirosis can develop" data-label="钩端螺旋体病可能的病程"><li><strong data-zh="泥水中的病菌">Contaminated mud</strong><p data-zh="钩端螺旋体是能引起钩端螺旋体病的螺旋状细菌。受感染动物的尿液可将病菌带入洪水和淤泥。">Leptospira are spiral-shaped bacteria that can cause leptospirosis. Urine from infected animals can carry them into floodwater and mud.</p></li><li><strong data-zh="病菌从伤口进入">Entry through a cut</strong><p data-zh="清淤时，病菌可经细小的皮肤破口，或眼、鼻、口的黏膜进入人体。">During cleanup, bacteria can enter through even a small cut or through the lining of the eyes, nose or mouth.</p></li><li><strong data-zh="病菌可随血液扩散至全身">Bacteria can spread through the blood</strong><p data-zh="许多感染者没有症状。若发病，通常在接触后 5–14 天出现发热、头痛或肌肉酸痛。">Many infections cause no symptoms. Those who fall ill often develop fever, headache or muscle aches 5–14 days after exposure.</p></li><li><strong data-zh="重症可能损伤器官">Organ damage in severe cases</strong><p data-zh="少数患者会发展为重症，可能出现肾衰竭、肝衰竭或肺出血。">A minority of patients develop severe leptospirosis, which can cause kidney or liver failure or bleeding in the lungs.</p></li></ol><div class="risk-figures"><p><strong>5%–10%</strong><span data-zh="有症状患者中的重症比例">of patients with symptoms develop severe disease.</span></p><p><strong>5%–15%</strong><span data-zh="重症患者的病死率">of patients with severe disease die.</span></p><small><a href="https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html" target="_blank" rel="noopener noreferrer" data-zh="来源：美国 CDC 黄皮书">Source: CDC Yellow Book</a><span data-zh="公共卫生科学资料，非本项目实测数据。">Public health reference data, not measurements from this project.</span></small></div></section>
+  <div class="risk-pathway"><div class="risk-pathway-copy"><div class="label" data-zh="机制科普">Mechanism, not diagnosis</div><h3 data-zh="从暴露到可能的全身风险">From exposure to possible systemic risk</h3><p data-zh="这条路径只概括 CDC 所述的可能机制：经皮肤破损或黏膜暴露，病菌可能进入血液并播散，重症时可能影响肾、肝或肺。它不代表每次暴露都会发病。">This pathway summarizes a CDC-described mechanism: exposure through broken skin or mucous membranes can allow bacteria to enter the blood and spread; severe illness can affect the kidneys, liver or lungs. Exposure does not mean illness is inevitable.</p><button class="pill risk-toggle" id="risk-toggle" type="button" aria-controls="risk-drawing" aria-pressed="false"><span data-zh="播放风险路径">Play pathway</span></button></div><svg id="risk-drawing" class="risk-drawing" viewBox="0 0 500 260" role="img" aria-labelledby="risk-title-svg risk-desc-svg"><title id="risk-title-svg" data-zh="钩端螺旋体可能的感染路径">Possible leptospirosis pathway</title><desc id="risk-desc-svg" data-zh="从破损皮肤或黏膜，到血液和全身播散，再到可能受影响的肾、肝和肺。">From broken skin or mucous membranes to blood and systemic spread, then possible effects on the kidneys, liver and lungs.</desc><path class="route" d="M79 130H185m40 0h102m42 0h70" stroke="#05f" stroke-width="3" fill="none" marker-end="url(#risk-arrow)"/><defs><marker id="risk-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#05f"/></marker></defs><g class="node" transform="translate(30 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M26 47q22-19 44 0M35 27q13 10 26 0" fill="none" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="破损皮肤 / 黏膜">Broken skin / mucosa</text></g><g class="node" transform="translate(175 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M24 38h48M48 14v48" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="进入血液">Blood entry</text></g><g class="node" transform="translate(320 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M22 38h52M34 23l28 30M62 23 34 53" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="全身播散">Systemic spread</text></g><g class="organ"><path d="M440 72q18 18 0 34q-18-16 0-34M456 72q18 18 0 34q-18-16 0-34M448 132q-24 10-15 35q18-10 15-35M465 132q24 10 15 35q-18-10-15-35" fill="#dbeeff" stroke="#05f" stroke-width="2"/><text x="450" y="205" text-anchor="middle" data-zh="肾 · 肝 · 肺">Kidneys · liver · lungs</text></g></svg></div>
+ </section>
+ <section id="story-prototype" class="story-part" aria-labelledby="prototype-story-title"><div class="story-part-head"><div><div class="label" data-zh="我们的故事 · 03">Our Story · 03</div><h2 id="prototype-story-title"><span data-zh="先做出样机，">Build an early prototype,</span><span class="blue" data-zh="再接受证据检验。">then test the evidence.</span></h2></div><p class="copy" data-zh="团队先查阅资料、讨论结构，再做出样机。铝合金轮腿和手持吸头已有部件测试，但部件测试不等于整机室内验证。">We studied the problem, discussed the structure and built an early prototype. The aluminium wheel legs and handheld suction head have component tests, but component tests are not whole-robot indoor validation.</p></div><div class="prototype-grid"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype design discussion" data-label="放大样机方案讨论"><img loading="lazy" width="1280" height="720" src="assets/conrad/assembly-discussion.webp" alt="Team members discuss an exploded assembly view while the prototype sits on the table." data-alt="队员对照爆炸装配图讨论结构方案，样机摆在桌上。"></button><figcaption data-zh="学生团队对照爆炸装配图讨论样机结构。">The student team discusses the prototype against an exploded assembly view.</figcaption></figure><div class="evidence-note"><strong data-zh="证据边界">Evidence boundary</strong><span data-zh="两段视频是部件实拍，另两段是 CAD 仿真。整机在真实住宅内的通过性、清淤效果和消杀效果仍需后续测试。">Two videos show component footage and two show CAD simulations. Whole-robot passage, cleanup performance and disinfection efficacy inside a real home still require testing.</span><div class="prototype-photos"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the student team with the prototype" data-label="放大学生团队与样机照片"><img loading="lazy" width="1440" height="810" src="assets/conrad/team-prototype.webp" alt="The student team stands behind the physical prototype." data-alt="学生团队站在实物样机后方。"></button><figcaption data-zh="团队与实物样机">Team with the physical prototype</figcaption></figure><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype side view" data-label="放大样机侧视照片"><img loading="lazy" width="1440" height="810" src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with its wheel legs and wide intake." data-alt="蓝白色样机侧面，可见轮腿和宽吸头。"></button><figcaption data-zh="样机侧视">Prototype side view</figcaption></figure></div></div></div></section>
+<section class="field-research frame section story-part" id="field-research" aria-labelledby="field-title">
+ <div>
+  <div class="label" data-zh="我们的故事 · 04 / 一线求证">Our Story · 04 / Field Research</div>
+  <h2 id="field-title"><span data-zh="把样机">From the lab </span><span class="blue" data-zh="带到一线">to the field</span></h2>
+  <p class="copy" data-zh="在广西贵港，我们带着退潮一号来到贵港市高级中学，也走访了沿街商铺、药店和石卡镇陆村卫生室。">In Guigang, Guangxi, we took Recede One to Guigang Senior High School. We also visited shops along the street, a pharmacy and the clinic in Lu Village, Shika.</p>
+  <p class="copy" data-zh="木门上的水痕高过把手，仓库入口堆着沾满泥的杂物。清淤时，怎样让人少接触泥水，又让贴地的吸头越过门槛？">A flood mark ran above the door handles. Muddy debris crowded a warehouse entrance. How could we keep people out of the mud and still get a low intake over a door sill?</p>
+  <div class="field-place">
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+   <span data-zh="广西 · 贵港">Guigang, Guangxi, China</span>
+  </div>
+  <p class="field-finding" data-zh="贵港疾控、学校、物业等访谈记录显示：重型机械完成初步粗清后，室内边角和薄层黏泥的收尾仍依赖人工。物业提到的约 20 厘米淤泥是访谈中的现场描述，不代表机器已达到或验证了这一能力。">Interviews with Guigang CDC, the school and property staff suggest that after heavy equipment makes an initial rough pass, indoor corners and thin sticky mud still rely on manual work. The roughly 20 cm mud depth mentioned by property staff is an interview description, not a measured or verified robot capability.</p>
+ </div>
+ <figure class="still">
+  <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Guigang Senior High School" data-label="放大照片：贵港市高级中学">
+   <img loading="lazy" decoding="async" width="1600" height="1200" src="assets/conrad/field-school.webp" alt="Seven members of the school group stand in front of the stone school sign, with the blue and white prototype in the foreground." data-alt="七位师生站在刻有“贵港市高级中学”的校名石前，蓝白色样机摆在队伍前方。">
+  </button>
+  <figcaption><span data-zh="团队师生与退潮一号样机在贵港市高级中学校门口合影。">Students and teachers with Recede One at the entrance to Guigang Senior High School.</span></figcaption>
+ </figure>
+ <div class="field-gallery">
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Along the street" data-label="放大照片：沿街商铺">
+    <img loading="lazy" decoding="async" width="792" height="594" src="assets/conrad/field-street.webp" alt="The group stands by the road in front of several storefronts, some with their shutters down." data-alt="团队站在几家相邻的店铺前，部分店铺的卷帘门落下。">
+   </button>
+   <figcaption><strong data-zh="沿街商铺">Along the street</strong> <span data-zh="团队在沿街的店铺前驻足。">Our team stopped outside a row of shops.</span></figcaption>
+  </figure>
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Inside a pharmacy" data-label="放大照片：药店">
+    <img loading="lazy" decoding="async" width="1200" height="900" src="assets/conrad/field-pharmacy.webp" alt="Team members stand between the counter and shelves of medicine, facing the staff." data-alt="队员站在柜台和药品货架之间，面向店内人员。">
+   </button>
+   <figcaption><strong data-zh="药店">Inside a pharmacy</strong> <span data-zh="团队在柜台前与店内人员交流。">We spoke with staff at the counter.</span></figcaption>
+  </figure>
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Lu Village clinic, Shika" data-label="放大照片：石卡镇陆村卫生室">
+    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/field-clinic.webp" alt="Students hold interview notes around a desk. The prototype sits beside them." data-alt="学生手持访谈记录围坐在桌旁，身边放着退潮一号样机。">
+   </button>
+   <figcaption><strong data-zh="石卡镇陆村卫生室">Lu Village clinic, Shika</strong> <span data-zh="我们向医务人员了解清淤时的感染风险。">We asked health workers about infection risks during cleanup.</span></figcaption>
+  </figure>
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Residential doorway" data-label="放大照片：住宅门口">
+    <img loading="lazy" decoding="async" width="1080" height="810" src="assets/conrad/door-waterline.webp" alt="A dark, uneven line runs across the wooden doors. The wood below it is lighter." data-alt="深色水痕横贯两扇木门，水痕下方的木板颜色较浅。">
+   </button>
+   <figcaption><strong data-zh="住宅门口">Residential doorway</strong> <span data-zh="两扇木门上，水位线高过了门把手。">A flood mark crosses both doors above the handles.</span></figcaption>
+  </figure>
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Warehouse entrance" data-label="放大照片：仓库入口">
+    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/warehouse-mud.webp" alt="Bent metal and muddy goods are piled under a partly open roller shutter." data-alt="半开的卷帘门下堆着弯曲的金属和沾满泥的物品。">
+   </button>
+   <figcaption><strong data-zh="仓库入口">Warehouse entrance</strong> <span data-zh="杂物之间只剩一条覆着淤泥的窄道。">Mud covers the narrow path between piles of debris.</span></figcaption>
+  </figure>
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Damaged wall" data-label="放大照片：受损墙面">
+    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/field-wall.webp" alt="Several team members face a stained wall. One bends down to inspect the lower part." data-alt="几位队员背对镜头，其中一人弯腰查看墙面下方的痕迹。">
+   </button>
+   <figcaption><strong data-zh="受损墙面">Damaged wall</strong> <span data-zh="队员俯身查看墙面上的污痕和剥落处。">We examined the stains and peeling plaster up close.</span></figcaption>
+  </figure>
+ </div>
+</section>
+ <section id="story-plan" class="story-part" aria-labelledby="plan-title"><div class="story-part-head"><div><div class="label" data-zh="我们的故事 · 05">Our Story · 05</div><h2 id="plan-title"><span data-zh="把一线问题，">Turn field questions</span><span class="blue" data-zh="变成下一步计划。">into the next plan.</span></h2></div><p class="copy" data-zh="调研不是终点。我们把空间、泥质和作业工况转成四项下一步验证，再回到样机和团队记录中。">Research is not the endpoint. We are turning space, mud and operating conditions into four next validations, then bringing those questions back to the prototype and team record.</p></div><div class="plan-grid"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the Recede One design render" data-label="放大退潮一号设计渲染图"><img loading="lazy" width="2880" height="1440" src="assets/conrad/doorway.webp" alt="Recede One design render with its wide intake near a wet floor." data-alt="退潮一号设计渲染图，宽吸头贴近湿润地面。"></button><figcaption data-zh="现有 3D 设计渲染图，不是改进版成品。">Existing 3D design render, not a finished improved version.</figcaption></figure><div><div class="plan-list"><div class="plan-item"><div><strong data-zh="前端：冲洗 / 打散黏泥">Front: rinse / break up sticky mud</strong><p data-zh="计划验证吸力、堵塞和前端处理方式。">Plan to verify suction, clogging and a way to break up sticky mud.</p></div></div><div class="plan-item"><div><strong data-zh="储泥模块：容量与倾倒">Sludge module: capacity and quick emptying</strong><p data-zh="评估可用容量和快速倾倒是否适合室内收尾。">Assess usable capacity and whether quick emptying suits indoor finishing work.</p></div></div><div class="plan-item"><div><strong data-zh="底盘：门槛与杂物">Chassis: sills and indoor clutter</strong><p data-zh="优化门槛与室内杂物环境的通过性，仍是计划验证。">Improve passage over sills and around indoor clutter; this remains a planned validation.</p></div></div><div class="plan-item"><div><strong data-zh="电气：续航与防护">Electrical: runtime and protection</strong><p data-zh="按实际作业工况核验续航与防护，不预设未经核实的参数。">Verify runtime and protection under actual operating conditions, without inventing unverified parameters.</p></div></div></div><div class="runtime-note"><span data-zh="第一代续航 · 团队记录">First generation runtime · team record</span><strong>40 min</strong></div></div></div></section>
+</section>
+
+</main>
+<footer><div class="frame row">
+ <a class="brand" href="preview.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <small data-zh="学生创新项目 · 康莱德挑战赛 2026–27">Student project · Conrad Challenge 2026–27</small>
+ <a class="link" href="#top"><span data-zh="回到顶部">Back to top</span><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div></footer>
+<dialog id="viewer" aria-labelledby="caption">
+ <div class="toolbox">
+  <button class="round prev" aria-label="Previous video" data-label="上一段视频"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button class="round forward" aria-label="Next video" data-label="下一段视频"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button class="round" id="dismiss" autofocus aria-label="Close" data-label="关闭"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+ </div>
+ <figure><div id="media"></div><figcaption id="caption"></figcaption></figure>
+ <a id="retry" hidden data-zh="打开视频文件">Open video file</a>
+</dialog>
+
+<script>
+ const $=selector=>document.querySelector(selector);
+ const $$=selector=>Array.from(document.querySelectorAll(selector));
+ const viewer=$('#viewer'),media=$('#media'),retry=$('#retry');
+ const videoNav=$$('.toolbox .prev,.toolbox .forward');
+ const languages=$$('.languages button');
+ const nav=$('#nav'),menu=$('.menu');
+ const isChinese=()=>document.documentElement.lang==='zh-CN';
+
+ function toggleNav(open){
+   if(!menu||!nav)return;
+   menu.setAttribute('aria-expanded',open);
+   menu.querySelector('use')?.setAttribute('href',open?'#x':'#hamburger');
+   nav.classList.toggle('open',open);
+ }
+ if(menu&&nav)menu.onclick=()=>toggleNav(!nav.classList.contains('open'));
+ document.addEventListener('click',event=>{
+   if(nav?.classList.contains('open')&&!nav.contains(event.target)&&!menu?.contains(event.target))toggleNav(false);
+ });
+
+ // Wheel-leg interaction, only when the product mechanism exists on this page.
+ const modes=$$('#demo .switches button'),notes=$$('#explanation p');
+ if(modes.length){
+   let progress=0,frame;
+   function pose(t){
+     const angle=t*56*Math.PI/180,dx=77-77*Math.cos(angle)+38*Math.sin(angle),dy=38-77*Math.sin(angle)-38*Math.cos(angle);
+     $('#bodywork')?.setAttribute('transform',`translate(0 ${dy})`);
+     $('#running-gear')?.setAttribute('transform',`translate(${-dx} 0)`);
+     $('#pivots')?.setAttribute('transform',`translate(${dx} ${dy})`);
+     const arms=`M392 260l${dx-77} ${dy-38}M476 222l${dx-77} ${dy-38}`;
+     $('#rockers path')?.setAttribute('d',arms);$('#arms path')?.setAttribute('d',arms);
+   }
+   modes.forEach((button,goal)=>button.onclick=()=>{
+     modes.forEach((b,i)=>{b.setAttribute('aria-pressed',goal===i);if(notes[i])notes[i].hidden=goal!==i});
+     $('#wheel-legs .diagram')?.classList.toggle('raised',goal===1);
+     cancelAnimationFrame(frame);const start=performance.now(),from=progress,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+     function move(now){const t=reduced?1:Math.min(1,Math.max(0,(now-start)/560));progress=from+(goal-from)*t*t*(3-2*t);pose(progress);if(t<1)frame=requestAnimationFrame(move)}
+     move(start);
+   });
+ }
+ const spray=$('#spray'),sprayToggle=$('#spray-toggle');
+ if(spray&&sprayToggle)sprayToggle.onclick=()=>{const enabled=spray.classList.toggle('on');sprayToggle.setAttribute('aria-pressed',enabled)};
+
+ // Story-only global case and risk-pathway controls.
+ const worldSlideEl=$('.world-slide');
+ let showWorld=()=>{};
+ if(worldSlideEl){
+   const worldSlides=[{en:'2022 · Sindh, Pakistan: a village submerged by floods',zh:'2022 · 巴基斯坦信德省：被洪水淹没的村庄',alt:'A flood-submerged village in Sindh, Pakistan, in 2022.',altzh:'2022 年巴基斯坦信德省被洪水淹没的村庄。',source:'Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.',sourcezh:'图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。',src:'assets/conrad/global-pakistan-2022.webp'}];
+   let worldSlide=0;
+   showWorld=i=>{worldSlide=(i+worldSlides.length)%worldSlides.length;const x=worldSlides[worldSlide],im=$('.world-slide img'),strong=$('.world-slide strong'),source=$('.world-slide figcaption span');im.src=x.src;im.alt=isChinese()?x.altzh:x.alt;strong.textContent=isChinese()?x.zh:x.en;source.textContent=isChinese()?x.sourcezh:x.source;$$('.world-dots button').forEach((b,n)=>b.setAttribute('aria-current',n===worldSlide))};
+   $('.world-controls .prev')?.addEventListener('click',()=>showWorld(worldSlide-1));$('.world-controls .world-next')?.addEventListener('click',()=>showWorld(worldSlide+1));
+ }
+ const riskToggle=$('#risk-toggle'),riskDrawing=$('#risk-drawing');
+ if(riskToggle&&riskDrawing)riskToggle.onclick=()=>{const on=riskDrawing.classList.toggle('playing');riskToggle.setAttribute('aria-pressed',on);const label=riskToggle.querySelector('span');if(label)label.textContent=isChinese()?(on?'停止风险路径':'播放风险路径'):(on?'Pause pathway':'Play pathway')};
+
+ // The hero is optional: this block runs only on preview.html.
+ let heroController=null;
+ const heroExtras=[];
+ const stage=$('.stage'),product=stage?.querySelector('img'),heroCaption=$('.tag span'),hero=$('.hero');
+ if(stage&&product&&heroCaption&&hero){
+   const render=product.cloneNode(),renderCaption=heroCaption.cloneNode(true);heroExtras.push(render,renderCaption);
+   const slides=[{image:render,caption:renderCaption},...['.next','.discussion'].map(selector=>({image:$(selector+' img'),caption:$(selector+' figcaption')}))].filter(item=>item.image&&item.caption);
+   const heroDots=$$('.hero-dots button');let slide=0,heroTimer=null,heroHover=false,heroFocus=false,pageHidden=document.hidden;
+   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+   const clearHeroTimer=()=>{clearTimeout(heroTimer);heroTimer=null};
+   const canAuto=()=>!reducedMotion.matches&&!pageHidden&&!heroHover&&!heroFocus&&!viewer?.open;
+   const resetHeroTimer=()=>{clearHeroTimer();if(canAuto())heroTimer=setTimeout(()=>displaySlide(slide+1),5000)};
+   function displaySlide(index){
+     const next=(index+slides.length)%slides.length,change=slide!==next;slide=next;const item=slides[slide];
+     stage.classList.toggle('photo',slide!==0);stage.classList.toggle('side',slide===1);product.src=item.image.src;product.alt=item.image.alt;
+     heroCaption.textContent=slide===0?renderCaption.textContent:(slide===1?(isChinese()?'样机侧视 · 实拍':'Prototype · Side view'):(isChinese()?'方案讨论 · 实拍':'Design discussion'));
+     $('.tag use')?.setAttribute('href',slide?'#camera':'#cube');$('.index span')&&( $('.index span').textContent=String(slide+1).padStart(2,'0'));
+     $('.rail')?.style.setProperty('--position',slide*100+'%');heroDots.forEach((button,i)=>button.setAttribute('aria-current',i===slide));
+     if(change){product.classList.remove('swap');void product.offsetWidth;product.classList.add('swap')}resetHeroTimer();
+   }
+   $('.slide-bar .prev')?.addEventListener('click',()=>displaySlide(slide-1));$('.slide-bar .forward')?.addEventListener('click',()=>displaySlide(slide+1));heroDots.forEach(button=>button.onclick=()=>displaySlide(Number(button.dataset.slide)));
+   hero.addEventListener('mouseenter',()=>{heroHover=true;clearHeroTimer()});hero.addEventListener('mouseleave',()=>{heroHover=false;resetHeroTimer()});
+   hero.addEventListener('focusin',event=>{if(event.target.closest('.slide-bar')){heroFocus=true;clearHeroTimer()}});hero.addEventListener('focusout',()=>setTimeout(()=>{heroFocus=!!$('.slide-bar :focus');if(!heroFocus)resetHeroTimer()},0));
+   document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;if(pageHidden)clearHeroTimer();else resetHeroTimer()});
+   const updateReduced=()=>{if(reducedMotion.matches)clearHeroTimer();else resetHeroTimer()};
+   if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',updateReduced);else reducedMotion.addListener(updateReduced);
+   heroController={refresh:()=>displaySlide(slide),clear:clearHeroTimer};displaySlide(0);
+ }
+
+ // Translate every element present on the current page, including hidden hero clones.
+ const translatable=[];
+ $$('[data-zh],[data-alt],[data-label],[data-description]').forEach(el=>translatable.push(el));
+ heroExtras.forEach(el=>translatable.push(el));
+ const translations=[];
+ for(const field of ['zh','alt','label','description']){
+   const attr={alt:'alt',label:'aria-label',description:'content'}[field];
+   for(const el of translatable){
+     if(!el.hasAttribute('data-'+field))continue;
+     const english=attr?el.getAttribute(attr):el.textContent;
+     translations.push(zh=>{const value=zh?el.dataset[field]:english;if(attr)el.setAttribute(attr,value);else el.textContent=value});
+   }
+ }
+ function applyLanguage(lang){
+   const zh=lang==='zh-CN';document.documentElement.lang=lang;translations.forEach(set=>set(zh));languages.forEach(button=>button.setAttribute('aria-pressed',button.lang===lang));
+   if(showWorld)showWorld(0);
+   if(riskToggle&&riskDrawing){const label=riskToggle.querySelector('span');if(label)label.textContent=zh?(riskDrawing.classList.contains('playing')?'停止风险路径':'播放风险路径'):(riskDrawing.classList.contains('playing')?'Pause pathway':'Play pathway')}
+   heroController?.refresh();
+ }
+ languages.forEach(button=>button.onclick=()=>{try{localStorage.setItem('recede-language',button.lang)}catch{}applyLanguage(button.lang)});
+ let savedLanguage=null;try{savedLanguage=localStorage.getItem('recede-language')}catch{}
+ if(savedLanguage==='en'||savedLanguage==='zh-CN')applyLanguage(savedLanguage);else applyLanguage(document.documentElement.lang);
+
+ // One lightbox implementation for the media actually present on this page.
+ const films=$$('.film button');let film=0;videoNav.forEach(button=>button.hidden=true);
+ function openMedia(node,text){if(!viewer||!media)return;const photo=node.tagName==='IMG';media.replaceChildren(node);$('#caption')?.replaceChildren(text);if(retry)retry.hidden=true;videoNav.forEach(button=>button.hidden=photo||films.length<2);if(!viewer.open)viewer.showModal()}
+ function setZoom(large){media?.classList.toggle('large',large);media?.querySelector('img')?.setAttribute('aria-pressed',large);if(media){media.scrollLeft=(media.scrollWidth-media.clientWidth)/2;media.scrollTop=(media.scrollHeight-media.clientHeight)/2}}
+ function enlarge(image,description){if(!image)return;const detail=new Image();detail.src=image.src;detail.alt=image.alt;detail.tabIndex=0;detail.setAttribute('role','button');detail.setAttribute('aria-label',isChinese()?'缩放图片':'Zoom image');detail.onclick=()=>setZoom(!media.classList.contains('large'));detail.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();detail.click()}};const caption=document.createDocumentFragment();if(description)caption.append(...description.cloneNode(true).childNodes);openMedia(detail,caption);setZoom(false)}
+ $$('.still button').forEach(button=>button.onclick=()=>enlarge(button.querySelector('img'),button.nextElementSibling));
+ if(product&&heroCaption){$('.tag')?.addEventListener('click',()=>enlarge(product,heroCaption));product.onclick=()=>enlarge(product,heroCaption)}
+ function play(index){if(!films.length)return;film=(index+films.length)%films.length;const button=films[film],poster=button.querySelector('img');if(!poster)return;const video=document.createElement('video');video.setAttribute('aria-label',poster.alt);video.controls=true;video.setAttribute('controlslist','nofullscreen');video.playsInline=true;video.muted=true;video.loop=true;video.poster=poster.src;video.src=button.dataset.video;const type=button.parentElement.querySelector('.media-type span')?.textContent||'';openMedia(video,`${type} · ${button.parentElement.querySelector('h3')?.textContent||''}`);if(retry){retry.href=video.src;video.play().catch(()=>{if(video.isConnected)retry.hidden=false})}else video.play().catch(()=>{})}
+ films.forEach((button,i)=>button.onclick=()=>play(i));$('#simulation')?.addEventListener('click',()=>play(2));videoNav.forEach((button,i)=>button.onclick=()=>play(film+(i?'1':'-1')));
+ if(viewer){$('#dismiss')?.addEventListener('click',()=>viewer.close());viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});viewer.addEventListener('close',()=>{media?.querySelector('video')?.pause();media?.replaceChildren();setZoom(false);heroController?.refresh()})}
+
+ const share=$('#share');if(share)share.onclick=async()=>{const status=$('#status'),url=location.href.split('#')[0];try{await navigator.clipboard.writeText(url);if(status)status.textContent=isChinese()?'项目链接已复制':'Project link copied'}catch{if(status)status.textContent=url}};
+</script>
+</body>
+</html>

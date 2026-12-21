@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -79,6 +78,11 @@ h1 span:last-child,.blue{color:var(--blue)}
 .slide-bar{position:absolute;inset:auto var(--pad) clamp(24px,2.5vw,42px);pointer-events:none}
 .slide-tools,.tag{pointer-events:auto}
 .slide-tools{gap:10px}
+.hero-dots{display:flex;align-items:center;gap:7px;margin-left:2px}
+.hero-dots button{width:24px;height:24px;display:grid;place-items:center;position:relative}
+.hero-dots button:after{content:'';width:7px;height:7px;border-radius:50%;background:#13233955;transition:width .28s,background .28s}
+.hero-dots button[aria-current=true]:after{width:24px;border-radius:5px;background:var(--blue)}
+@media(prefers-reduced-motion:reduce){.hero-dots button:after{transition:none}}
 .round{border:1px solid #102b4940}
 .round:hover{background:var(--ink);border-color:var(--ink);color:white}
 .prev svg{transform:rotate(180deg)}
@@ -371,12 +375,12 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <symbol id="play" viewBox="0 0 24 24"><path stroke-width="1" fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
 </svg>
 <header><div class="row frame">
- <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <a class="brand" href="preview.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
  <nav id="nav" aria-label="Main navigation" data-label="主导航">
-  <a href="#story" data-zh="我们的故事">Our Story</a>
-  <a href="#demo" data-zh="工作原理">How it works</a>
-  <a href="#tests" data-zh="样机试验">Prototype tests</a>
-  <a href="#community" data-zh="社区与团队">Community &amp; Team</a>
+  <a href="preview.html" aria-current="page" data-zh="工作原理">How it works</a>
+  <a href="preview-tests.html" data-zh="样机试验">Prototype tests</a>
+  <a href="preview-team.html" data-zh="社区与团队">Community &amp; Team</a>
+  <a href="preview-story.html" data-zh="我们的故事">Our Story</a>
  </nav>
  <div class="languages" role="group" aria-label="Language" data-label="语言">
   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
@@ -403,113 +407,28 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   <p data-zh="我们正在研制一台遥控机器人，帮受灾家庭吸走屋里的湿泥，少弯腰，少碰脏水。">We’re building a remote-controlled robot to help families clear wet mud from their homes after a flood.</p>
   <div class="actions">
    <a class="pill" href="#demo"><span data-zh="看工作原理">How it works</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-   <button class="link" id="watch" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke-width="1" d="M10 8.4v7.2l5.8-3.6Z"/></svg><span data-zh="看试验实拍">Watch tests</span></button>
+   <a class="link" href="preview-tests.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke-width="1" d="M10 8.4v7.2l5.8-3.6Z"/></svg><span data-zh="看试验实拍">Watch tests</span></a>
   </div>
  </div></div>
  <div class="slide-bar row">
   <div class="slide-tools">
    <button class="round prev" aria-label="Previous image" data-label="上一张图片"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
    <button class="round forward" aria-label="Next image" data-label="下一张图片"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+   <div class="hero-dots" role="group" aria-label="Product slides" data-label="产品轮播">
+    <button type="button" data-slide="0" aria-current="true" aria-label="Product slide 1: design render" data-label="产品图 1：设计渲染图"></button>
+    <button type="button" data-slide="1" aria-current="false" aria-label="Product slide 2: physical side view" data-label="产品图 2：实物侧视图"></button>
+    <button type="button" data-slide="2" aria-current="false" aria-label="Product slide 3: design discussion" data-label="产品图 3：设计讨论"></button>
+   </div>
    <div class="index" aria-hidden="true"><span>01</span><div class="rail"></div><span>03</span></div>
   </div>
   <button class="tag" aria-haspopup="dialog" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号轮腿版 · 设计渲染图">Recede One wheel-leg design · Render</span></button>
  </div>
 </section>
-<section id="story" class="frame section story" aria-labelledby="story-title">
- <div class="story-nav" aria-label="Our Story sections" data-label="我们的故事小节导航">
-  <a href="#story-global" data-index="01" data-zh="广西与全球洪灾">Guangxi &amp; global floods</a>
-  <a href="#story-sources" data-index="02" data-zh="查阅资料 · 风险与现有方案">Research &amp; existing options</a>
-  <a href="#story-prototype" data-index="03" data-zh="初步样机">Early prototype</a>
-  <a href="#field-research" data-index="04" data-zh="实地调研">Field research</a>
-  <a href="#story-plan" data-index="05" data-zh="根据调研的改进计划">What we will improve</a>
- </div>
- <section id="story-global" class="story-part" aria-labelledby="story-title">
-  <div class="story-part-head">
-   <div><div class="label" data-zh="我们的故事 · 01">Our Story · 01</div><h2 id="story-title"><span data-zh="洪水退去，">The water recedes.</span><span class="blue" data-zh="问题留下。">The problem stays.</span></h2></div>
-   <p class="copy" data-zh="我们从广西贵港开始，也把这次走访放进更大的洪灾背景里。洪水会改变住宅、街道和社区的日常；清淤只是灾后恢复的一部分。">We started in Guigang, Guangxi, and placed what we saw in a wider flood context. Floods reshape homes, streets and everyday life; cleanup is one part of recovery.</p>
-  </div>
-  <div class="global-grid">
-   <figure><div class="story-image"><img width="1280" height="960" src="assets/conrad/warehouse-mud.webp" alt="A flood-damaged warehouse entrance in Guigang, with muddy debris and bent metal blocking the path." data-alt="贵港受灾仓库入口，淤泥和弯曲的金属杂物堵住了通道。"></div><figcaption data-zh="广西 · 贵港：走访记录中的受灾仓库入口，淤泥和受损杂物留下了狭窄的通道。">Guigang, Guangxi: a visited warehouse entrance where mud and damaged goods left only a narrow path. <span>Field research photograph · Recede One team</span></figcaption></figure>
-   <div class="world-card">
-    <div class="world-head"><h3 data-zh="世界各地的洪灾">Floods around the world</h3><div class="world-controls"><button class="prev" type="button" aria-label="Previous flood case" data-label="上一张洪灾案例"><svg class="icon"><use href="#arrow"/></svg></button><button class="world-next" type="button" aria-label="Next flood case" data-label="下一张洪灾案例"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
-    <figure class="world-slide"><div class="story-image"><img width="1080" height="607" src="assets/conrad/global-pakistan-2022.webp" alt="A flood-submerged village in Sindh, Pakistan, in 2022." data-alt="2022 年巴基斯坦信德省被洪水淹没的村庄。"></div><figcaption><strong data-zh="2022 · 巴基斯坦信德省：被洪水淹没的村庄">2022 · Sindh, Pakistan: a village submerged by floods</strong><span data-zh="图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。">Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.</span><small><a href="https://commons.wikimedia.org/wiki/File:Flood_in_Sindh_2022.jpg" target="_blank" rel="noopener noreferrer" data-zh="查看 Wikimedia Commons 原图来源">View the Wikimedia Commons source</a></small></figcaption></figure>
-    <div class="world-dots"><button type="button" aria-current="true" aria-label="Flood case 1" data-label="洪灾案例 1"></button></div><button class="world-pause link" type="button" aria-pressed="false" data-label="暂停轮播"><span data-zh="不自动轮播">No auto-advance</span></button><p class="world-note" data-zh="目前仅使用一张已在本地的案例图；没有来源明确的其他全球照片，因此不虚构或补用无来源图片。">Only one local case is included for now; no other global photos are used without a verified source.</p>
-   </div>
-  </div>
-  <div class="death-data"><div class="death-data-head"><h3 data-zh="报告死亡 · 洪灾比较">Reported deaths · flood comparison</h3><span data-zh="CRED / EM-DAT 2024 年度报告 · Human Impact: Total Deaths · Fig. 3">CRED / EM-DAT 2024 Annual Report · Human Impact: Total Deaths · Fig. 3</span></div><div class="death-bars"><div class="death-bar"><strong>5,883</strong><p data-zh="2024 年洪灾报告死亡">Reported flood deaths, 2024</p><div class="bar-track"><div class="bar-fill"></div></div></div><div class="death-bar"><strong>5,570</strong><p data-zh="2004–2023 年洪灾报告死亡年均值">Annual average reported flood deaths, 2004–2023</p><div class="bar-track"><div class="bar-fill"></div></div></div></div><div class="death-source"><a href="https://files.emdat.be/reports/2024_EMDAT_report.pdf" target="_blank" rel="noopener noreferrer" data-zh="来源：CRED / EM-DAT 2024 年度报告（PDF）">Source: CRED / EM-DAT 2024 Annual Report (PDF)</a><span data-zh="报告死亡含确认死亡与推定死亡。">Reported deaths include confirmed and estimated deaths.</span></div><p class="causal-note" data-zh="这些是灾害相关死亡，不是清淤专项死亡。清淤过程中的伤害与感染风险尚缺统一统计。">These are disaster-related deaths, not cleanup-specific deaths. Injuries and infection risks during cleanup do not yet have a unified statistic.</p></div>
-  <div class="story-principles" aria-label="Mission, vision and values" data-label="团队使命、愿景与价值观">
-   <div><span class="principle-index">01</span><h3 data-zh="使命">Mission</h3><p data-zh="让清淤人员少接触污染泥水，在室内收尾时少弯腰、少暴露。">Keep cleanup workers farther from contaminated mud, with less bending and exposure during indoor finishing work.</p></div>
-   <div><span class="principle-index">02</span><h3 data-zh="愿景">Vision</h3><p data-zh="从真实走访开始，用一次次调研把问题带回样机，再把验证结果带回现场。">Start with real visits, bring each question back to the prototype, and take each test result back to the field.</p></div>
-   <div><span class="principle-index">03</span><h3 data-zh="价值观">Values</h3><p data-zh="把设计渲染、CAD 仿真、部件实测和整机验证分开说明，让证据边界始终清楚。">Keep design renders, CAD simulations, component tests and whole-robot validation distinct, so the evidence boundary stays clear.</p></div>
-   <p class="principles-note" data-zh="这是团队当前的设计立场，不代表任何外部组织的认可、认证或背书。">These are the team’s current design commitments, not recognition, certification or endorsement by any outside organization.</p>
-  </div>
- </section>
- <section id="story-sources" class="story-part" aria-labelledby="sources-title">
-  <div class="story-part-head"><div><div class="label" data-zh="我们的故事 · 02">Our Story · 02</div><h2 id="sources-title"><span data-zh="先查阅资料，">Research first,</span><span class="blue" data-zh="再决定怎么做。">then decide what to build.</span></h2></div><p class="copy" data-zh="洪水退去后，住宅内留下受污染的淤泥。大型市政设备难以进入狭窄室内；现有专业清淤机器人多面向河道、管网，灾后室内清淤与消杀一体化仍是空缺。小型清洁设备和人工通常需要近距离操作，劳动强度与暴露风险都不应被忽略。">After floods recede, contaminated mud can remain inside homes. Large municipal equipment struggles with narrow rooms; existing professional cleanup robots mainly serve rivers and pipes, leaving a gap for integrated indoor cleanup and disinfection after floods. Small cleaning tools and manual work still happen at close range, with real physical effort and exposure concerns.</p></div>
-  <div class="sources-grid"><div class="source-list"><div class="source-item"><h3 data-zh="物理伤害">Physical hazards</h3><p data-zh="尖锐杂物、受损电线、蛇和湿滑地面可能藏在淤泥与杂物中。这里用信息图表达风险，不使用血腥摆拍。">Sharp debris, damaged wiring, snakes and slippery floors can hide in mud and clutter. We use restrained information graphics rather than staged gore.</p><div class="hazard-strip" aria-label="Physical hazard symbols" data-label="物理伤害图示"><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 18 5-5m-5 1 4 4m3-8 4-4m-1 5 4-4"/><path d="M4 20h16"/></svg><span data-zh="伤口">Skin break</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 19 6-14 3 8 3-5 4 11Z"/><path d="M10 16h.1"/></svg><span data-zh="尖锐杂物">Sharp debris</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 19h16M8 5v14m8-14v14"/><path d="m6 15 4-5 4 4 4-6"/></svg><span data-zh="受损电线">Damaged wire</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17q3-6 7-3t4-3q1-4 5-4"/><circle cx="19" cy="7" r="1.5"/></svg><span data-zh="蛇">Snake</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17v-5h8l3 5M9 12V8h5l2 4M6 20h2m8 0h2"/></svg><span data-zh="急救">First aid</span></div></div></div><div class="source-item"><h3 data-zh="现有方案的边界">Where current options stop</h3><p data-zh="市政设备适合街道和大空间，专业机器人常针对河道或管网；小型设备与人工则要在室内近距离完成收尾。我们的问题是：能否为室内边角和薄层黏泥减少直接接触？">Municipal equipment suits streets and large spaces, while professional robots often target rivers or pipes. Small tools and manual work still finish indoor edges and thin mud at close range. Our question is whether direct contact can be reduced.</p></div></div><div class="source-item"><h3 data-zh="为什么关注感染风险">Why infection risk matters</h3><p data-zh="钩端螺旋体可经破损皮肤或黏膜暴露进入人体。以下 CDC 科普只解释可能机制，不是个体诊断，也不是本项目检测病原体或验证杀菌的结果。">Leptospira can enter through broken skin or exposed mucous membranes. The CDC material below explains a possible mechanism; it is not an individual diagnosis, nor a result from pathogen testing or verified disinfection by this project.</p><a class="link" href="https://www.cdc.gov/leptospirosis/about/index.html" target="_blank" rel="noopener noreferrer" data-label="阅读 CDC 钩端螺旋体病科普"><span data-zh="阅读 CDC 钩端螺旋体病科普">Read CDC leptospirosis guidance</span><svg class="icon" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-  <section class="mud-risk" id="leptospirosis" aria-labelledby="risk-title"><h3 id="risk-title"><span data-zh="藏在淤泥里的">The hidden risk </span><span class="blue" data-zh="感染风险">in the mud</span></h3><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the CDC micrograph of Leptospira" data-label="放大 CDC 钩端螺旋体显微图"><img loading="lazy" decoding="async" width="700" height="463" src="assets/conrad/leptospira-cdc.webp" alt="Scanning electron micrograph showing two slender, spiral-shaped Leptospira interrogans bacteria on a filter" data-alt="扫描电镜图：滤膜上有两条细长、呈螺旋状的问号钩端螺旋体。"></button><figcaption><a href="https://wwwn.cdc.gov/phil/Details.aspx?pid=1220" target="_blank" rel="noopener noreferrer" data-zh="图片来源：美国 CDC 公共卫生图像库">Source: CDC Public Health Image Library (PHIL)</a><span data-zh="摄影：Janice Haney Carr · PHIL 1220">Photo: Janice Haney Carr · PHIL 1220</span><span data-zh="CDC 扫描电镜资料图，非本项目采样结果。">CDC electron micrograph, not a sample from our project.</span></figcaption></figure><ol class="illness" aria-label="How leptospirosis can develop" data-label="钩端螺旋体病可能的病程"><li><strong data-zh="泥水中的病菌">Contaminated mud</strong><p data-zh="钩端螺旋体是能引起钩端螺旋体病的螺旋状细菌。受感染动物的尿液可将病菌带入洪水和淤泥。">Leptospira are spiral-shaped bacteria that can cause leptospirosis. Urine from infected animals can carry them into floodwater and mud.</p></li><li><strong data-zh="病菌从伤口进入">Entry through a cut</strong><p data-zh="清淤时，病菌可经细小的皮肤破口，或眼、鼻、口的黏膜进入人体。">During cleanup, bacteria can enter through even a small cut or through the lining of the eyes, nose or mouth.</p></li><li><strong data-zh="病菌可随血液扩散至全身">Bacteria can spread through the blood</strong><p data-zh="许多感染者没有症状。若发病，通常在接触后 5–14 天出现发热、头痛或肌肉酸痛。">Many infections cause no symptoms. Those who fall ill often develop fever, headache or muscle aches 5–14 days after exposure.</p></li><li><strong data-zh="重症可能损伤器官">Organ damage in severe cases</strong><p data-zh="少数患者会发展为重症，可能出现肾衰竭、肝衰竭或肺出血。">A minority of patients develop severe leptospirosis, which can cause kidney or liver failure or bleeding in the lungs.</p></li></ol><div class="risk-figures"><p><strong>5%–10%</strong><span data-zh="有症状患者中的重症比例">of patients with symptoms develop severe disease.</span></p><p><strong>5%–15%</strong><span data-zh="重症患者的病死率">of patients with severe disease die.</span></p><small><a href="https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html" target="_blank" rel="noopener noreferrer" data-zh="来源：美国 CDC 黄皮书">Source: CDC Yellow Book</a><span data-zh="公共卫生科学资料，非本项目实测数据。">Public health reference data, not measurements from this project.</span></small></div></section>
-  <div class="risk-pathway"><div class="risk-pathway-copy"><div class="label" data-zh="机制科普">Mechanism, not diagnosis</div><h3 data-zh="从暴露到可能的全身风险">From exposure to possible systemic risk</h3><p data-zh="这条路径只概括 CDC 所述的可能机制：经皮肤破损或黏膜暴露，病菌可能进入血液并播散，重症时可能影响肾、肝或肺。它不代表每次暴露都会发病。">This pathway summarizes a CDC-described mechanism: exposure through broken skin or mucous membranes can allow bacteria to enter the blood and spread; severe illness can affect the kidneys, liver or lungs. Exposure does not mean illness is inevitable.</p><button class="pill risk-toggle" id="risk-toggle" type="button" aria-controls="risk-drawing" aria-pressed="false"><span data-zh="播放风险路径">Play pathway</span></button></div><svg id="risk-drawing" class="risk-drawing" viewBox="0 0 500 260" role="img" aria-labelledby="risk-title-svg risk-desc-svg"><title id="risk-title-svg" data-zh="钩端螺旋体可能的感染路径">Possible leptospirosis pathway</title><desc id="risk-desc-svg" data-zh="从破损皮肤或黏膜，到血液和全身播散，再到可能受影响的肾、肝和肺。">From broken skin or mucous membranes to blood and systemic spread, then possible effects on the kidneys, liver and lungs.</desc><path class="route" d="M79 130H185m40 0h102m42 0h70" stroke="#05f" stroke-width="3" fill="none" marker-end="url(#risk-arrow)"/><defs><marker id="risk-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#05f"/></marker></defs><g class="node" transform="translate(30 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M26 47q22-19 44 0M35 27q13 10 26 0" fill="none" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="破损皮肤 / 黏膜">Broken skin / mucosa</text></g><g class="node" transform="translate(175 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M24 38h48M48 14v48" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="进入血液">Blood entry</text></g><g class="node" transform="translate(320 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M22 38h52M34 23l28 30M62 23 34 53" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="全身播散">Systemic spread</text></g><g class="organ"><path d="M440 72q18 18 0 34q-18-16 0-34M456 72q18 18 0 34q-18-16 0-34M448 132q-24 10-15 35q18-10 15-35M465 132q24 10 15 35q-18-10-15-35" fill="#dbeeff" stroke="#05f" stroke-width="2"/><text x="450" y="205" text-anchor="middle" data-zh="肾 · 肝 · 肺">Kidneys · liver · lungs</text></g></svg></div>
- </section>
- <section id="story-prototype" class="story-part" aria-labelledby="prototype-story-title"><div class="story-part-head"><div><div class="label" data-zh="我们的故事 · 03">Our Story · 03</div><h2 id="prototype-story-title"><span data-zh="先做出样机，">Build an early prototype,</span><span class="blue" data-zh="再接受证据检验。">then test the evidence.</span></h2></div><p class="copy" data-zh="团队先查阅资料、讨论结构，再做出样机。铝合金轮腿和手持吸头已有部件测试，但部件测试不等于整机室内验证。">We studied the problem, discussed the structure and built an early prototype. The aluminium wheel legs and handheld suction head have component tests, but component tests are not whole-robot indoor validation.</p></div><div class="prototype-grid"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype design discussion" data-label="放大样机方案讨论"><img loading="lazy" width="1280" height="720" src="assets/conrad/assembly-discussion.webp" alt="Team members discuss an exploded assembly view while the prototype sits on the table." data-alt="队员对照爆炸装配图讨论结构方案，样机摆在桌上。"></button><figcaption data-zh="学生团队对照爆炸装配图讨论样机结构。">The student team discusses the prototype against an exploded assembly view.</figcaption></figure><div class="evidence-note"><strong data-zh="证据边界">Evidence boundary</strong><span data-zh="两段视频是部件实拍，另两段是 CAD 仿真。整机在真实住宅内的通过性、清淤效果和消杀效果仍需后续测试。">Two videos show component footage and two show CAD simulations. Whole-robot passage, cleanup performance and disinfection efficacy inside a real home still require testing.</span><div class="prototype-photos"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the student team with the prototype" data-label="放大学生团队与样机照片"><img loading="lazy" width="1440" height="810" src="assets/conrad/team-prototype.webp" alt="The student team stands behind the physical prototype." data-alt="学生团队站在实物样机后方。"></button><figcaption data-zh="团队与实物样机">Team with the physical prototype</figcaption></figure><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype side view" data-label="放大样机侧视照片"><img loading="lazy" width="1440" height="810" src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with its wheel legs and wide intake." data-alt="蓝白色样机侧面，可见轮腿和宽吸头。"></button><figcaption data-zh="样机侧视">Prototype side view</figcaption></figure></div></div></div></section>
-<section class="field-research frame section story-part" id="field-research" aria-labelledby="field-title">
- <div>
-  <div class="label" data-zh="我们的故事 · 04 / 一线求证">Our Story · 04 / Field Research</div>
-  <h2 id="field-title"><span data-zh="把样机">From the lab </span><span class="blue" data-zh="带到一线">to the field</span></h2>
-  <p class="copy" data-zh="在广西贵港，我们带着退潮一号来到贵港市高级中学，也走访了沿街商铺、药店和石卡镇陆村卫生室。">In Guigang, Guangxi, we took Recede One to Guigang Senior High School. We also visited shops along the street, a pharmacy and the clinic in Lu Village, Shika.</p>
-  <p class="copy" data-zh="木门上的水痕高过把手，仓库入口堆着沾满泥的杂物。清淤时，怎样让人少接触泥水，又让贴地的吸头越过门槛？">A flood mark ran above the door handles. Muddy debris crowded a warehouse entrance. How could we keep people out of the mud and still get a low intake over a door sill?</p>
-  <div class="field-place">
-   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
-   <span data-zh="广西 · 贵港">Guigang, Guangxi, China</span>
-  </div>
-  <p class="field-finding" data-zh="贵港疾控、学校、物业等访谈记录显示：重型机械完成初步粗清后，室内边角和薄层黏泥的收尾仍依赖人工。物业提到的约 20 厘米淤泥是访谈中的现场描述，不代表机器已达到或验证了这一能力。">Interviews with Guigang CDC, the school and property staff suggest that after heavy equipment makes an initial rough pass, indoor corners and thin sticky mud still rely on manual work. The roughly 20 cm mud depth mentioned by property staff is an interview description, not a measured or verified robot capability.</p>
- </div>
- <figure class="still">
-  <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Guigang Senior High School" data-label="放大照片：贵港市高级中学">
-   <img loading="lazy" decoding="async" width="1600" height="1200" src="assets/conrad/field-school.webp" alt="Seven members of the school group stand in front of the stone school sign, with the blue and white prototype in the foreground." data-alt="七位师生站在刻有“贵港市高级中学”的校名石前，蓝白色样机摆在队伍前方。">
-  </button>
-  <figcaption><span data-zh="团队师生与退潮一号样机在贵港市高级中学校门口合影。">Students and teachers with Recede One at the entrance to Guigang Senior High School.</span></figcaption>
- </figure>
- <div class="field-gallery">
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Along the street" data-label="放大照片：沿街商铺">
-    <img loading="lazy" decoding="async" width="792" height="594" src="assets/conrad/field-street.webp" alt="The group stands by the road in front of several storefronts, some with their shutters down." data-alt="团队站在几家相邻的店铺前，部分店铺的卷帘门落下。">
-   </button>
-   <figcaption><strong data-zh="沿街商铺">Along the street</strong> <span data-zh="团队在沿街的店铺前驻足。">Our team stopped outside a row of shops.</span></figcaption>
-  </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Inside a pharmacy" data-label="放大照片：药店">
-    <img loading="lazy" decoding="async" width="1200" height="900" src="assets/conrad/field-pharmacy.webp" alt="Team members stand between the counter and shelves of medicine, facing the staff." data-alt="队员站在柜台和药品货架之间，面向店内人员。">
-   </button>
-   <figcaption><strong data-zh="药店">Inside a pharmacy</strong> <span data-zh="团队在柜台前与店内人员交流。">We spoke with staff at the counter.</span></figcaption>
-  </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Lu Village clinic, Shika" data-label="放大照片：石卡镇陆村卫生室">
-    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/field-clinic.webp" alt="Students hold interview notes around a desk. The prototype sits beside them." data-alt="学生手持访谈记录围坐在桌旁，身边放着退潮一号样机。">
-   </button>
-   <figcaption><strong data-zh="石卡镇陆村卫生室">Lu Village clinic, Shika</strong> <span data-zh="我们向医务人员了解清淤时的感染风险。">We asked health workers about infection risks during cleanup.</span></figcaption>
-  </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Residential doorway" data-label="放大照片：住宅门口">
-    <img loading="lazy" decoding="async" width="1080" height="810" src="assets/conrad/door-waterline.webp" alt="A dark, uneven line runs across the wooden doors. The wood below it is lighter." data-alt="深色水痕横贯两扇木门，水痕下方的木板颜色较浅。">
-   </button>
-   <figcaption><strong data-zh="住宅门口">Residential doorway</strong> <span data-zh="两扇木门上，水位线高过了门把手。">A flood mark crosses both doors above the handles.</span></figcaption>
-  </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Warehouse entrance" data-label="放大照片：仓库入口">
-    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/warehouse-mud.webp" alt="Bent metal and muddy goods are piled under a partly open roller shutter." data-alt="半开的卷帘门下堆着弯曲的金属和沾满泥的物品。">
-   </button>
-   <figcaption><strong data-zh="仓库入口">Warehouse entrance</strong> <span data-zh="杂物之间只剩一条覆着淤泥的窄道。">Mud covers the narrow path between piles of debris.</span></figcaption>
-  </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Damaged wall" data-label="放大照片：受损墙面">
-    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/field-wall.webp" alt="Several team members face a stained wall. One bends down to inspect the lower part." data-alt="几位队员背对镜头，其中一人弯腰查看墙面下方的痕迹。">
-   </button>
-   <figcaption><strong data-zh="受损墙面">Damaged wall</strong> <span data-zh="队员俯身查看墙面上的污痕和剥落处。">We examined the stains and peeling plaster up close.</span></figcaption>
-  </figure>
- </div>
-</section>
- <section id="story-plan" class="story-part" aria-labelledby="plan-title"><div class="story-part-head"><div><div class="label" data-zh="我们的故事 · 05">Our Story · 05</div><h2 id="plan-title"><span data-zh="把一线问题，">Turn field questions</span><span class="blue" data-zh="变成下一步计划。">into the next plan.</span></h2></div><p class="copy" data-zh="调研不是终点。我们把空间、泥质和作业工况转成四项下一步验证，再回到样机和团队记录中。">Research is not the endpoint. We are turning space, mud and operating conditions into four next validations, then bringing those questions back to the prototype and team record.</p></div><div class="plan-grid"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the Recede One design render" data-label="放大退潮一号设计渲染图"><img loading="lazy" width="2880" height="1440" src="assets/conrad/doorway.webp" alt="Recede One design render with its wide intake near a wet floor." data-alt="退潮一号设计渲染图，宽吸头贴近湿润地面。"></button><figcaption data-zh="现有 3D 设计渲染图，不是改进版成品。">Existing 3D design render, not a finished improved version.</figcaption></figure><div><div class="plan-list"><div class="plan-item"><div><strong data-zh="前端：冲洗 / 打散黏泥">Front: rinse / break up sticky mud</strong><p data-zh="计划验证吸力、堵塞和前端处理方式。">Plan to verify suction, clogging and a way to break up sticky mud.</p></div></div><div class="plan-item"><div><strong data-zh="储泥模块：容量与倾倒">Sludge module: capacity and quick emptying</strong><p data-zh="评估可用容量和快速倾倒是否适合室内收尾。">Assess usable capacity and whether quick emptying suits indoor finishing work.</p></div></div><div class="plan-item"><div><strong data-zh="底盘：门槛与杂物">Chassis: sills and indoor clutter</strong><p data-zh="优化门槛与室内杂物环境的通过性，仍是计划验证。">Improve passage over sills and around indoor clutter; this remains a planned validation.</p></div></div><div class="plan-item"><div><strong data-zh="电气：续航与防护">Electrical: runtime and protection</strong><p data-zh="按实际作业工况核验续航与防护，不预设未经核实的参数。">Verify runtime and protection under actual operating conditions, without inventing unverified parameters.</p></div></div></div><div class="runtime-note"><span data-zh="第一代续航 · 团队记录">First generation runtime · team record</span><strong>40 min</strong></div></div></div></section>
-</section>
+<div class="hero-slide-sources" hidden aria-hidden="true">
+ <figure class="next"><img src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with its wheel legs and wide intake" data-alt="蓝白色样机侧视图，可见轮腿和宽吸头"><figcaption data-zh="样机侧视 · 实拍">Prototype · Side view</figcaption></figure>
+ <figure class="discussion"><img src="assets/conrad/assembly-discussion.webp" alt="Team members discuss the prototype against an exploded assembly view" data-alt="队员对照爆炸装配图讨论样机结构"><figcaption data-zh="方案讨论 · 实拍">Design discussion</figcaption></figure>
+</div>
+
 <section class="demo section" id="demo" aria-label="How it works" data-label="工作原理">
  <section class="frame split mechanism" id="wheel-legs" aria-labelledby="wheel-question">
       <figure class="diagram">
@@ -658,116 +577,10 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   </figure>
  </section>
 </section>
-<section class="section frame" id="tests">
- <div class="section-head">
-  <div>
-   <div class="label" data-zh="样机试验">Prototype tests</div>
-   <h2><span data-zh="从仿真到">From CAD to</span><span class="blue" data-zh="工作台。">the workbench.</span></h2>
-  </div>
-  <p class="copy" data-zh="我们分别测试了铝合金轮腿和手持吸头。两段实拍只展示部件的表现，另两段是退潮一号设计的 CAD 仿真。整机入户作业的效果还有待验证。">We tested the aluminium wheel legs and the suction head separately. Two clips show those tests, and two show the Recede One design in CAD. We still need to test the complete robot inside a home.</p>
- </div>
- <div class="films">
-  <article class="film">
-   <button data-video="assets/conrad/wheel-leg-test.mp4" aria-haspopup="dialog" aria-label="Play video · Wheel-leg prototype lifting and lowering the chassis" data-label="播放视频 · 轮腿样机带动底盘升降实拍">
-    <img loading="lazy" src="assets/conrad/wheel-leg-test.webp" alt="Wheel-leg prototype lifting and lowering the chassis" data-alt="轮腿样机带动底盘升降实拍">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span data-zh="部件实拍 · 铝合金轮腿升降">Component test · Wheel legs</span></div>
-          <h3 data-zh="从五连杆到四连杆">From five bars to four</h3>
-          <p class="copy" data-zh="为了让抬升机构更紧凑，我们把早期的五连杆改成了四连杆。注意看车轮上方的两根连杆。它们转动时，底盘随之升降，车轮始终贴着地面。">We switched from a five-bar linkage to a four-bar design to make the lift more compact. Watch the two links above the wheel. As they rotate, the chassis rises and falls while the wheel stays on the ground.</p>
-  </article>
-  <article class="film">
-   <button data-video="assets/conrad/wet-suction.mp4" aria-haspopup="dialog" aria-label="Play video · Handheld suction head drawing up wet mud from concrete" data-label="播放视频 · 用手持吸头抽走水泥地上的湿泥">
-    <img loading="lazy" src="assets/conrad/wet-suction.webp" alt="Handheld suction head drawing up wet mud from concrete" data-alt="用手持吸头抽走水泥地上的湿泥">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span data-zh="部件实拍 · 手持吸头试吸湿泥">Component test · Handheld suction</span></div>
-          <h3 data-zh="吸头经过后，地面露了出来">A patch of concrete comes into view</h3>
-          <p class="copy" data-zh="我们手持吸头，沿着地面慢慢移动。泥水被吸走后，露出了一小块湿润的水泥地。这次只试了吸头，没有测量整机的清淤率。">We guided the suction head by hand. As it drew up the muddy water, a small patch of damp concrete came into view. We tested only the head, so we can’t say how much mud the complete robot would remove.</p>
-  </article>
-  <article class="film">
-   <button data-video="assets/conrad/06r-motion.mp4" aria-haspopup="dialog" aria-label="Play video · Recede One CAD simulation of the body rising and lowering" data-label="播放视频 · 退潮一号车身升降仿真">
-    <img loading="lazy" src="assets/conrad/06r-motion.webp" alt="Recede One CAD simulation of the body rising and lowering" data-alt="退潮一号车身升降仿真">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号 · CAD 运动仿真">Recede One · CAD simulation</span></div>
-   <h3 data-zh="连杆如何抬起车身">How the links lift the body</h3>
-   <p class="copy" data-zh="从斜后方看，轮腿连杆转动，车身随之升降。这段画面来自退潮一号的 CAD 运动仿真，并非实机试验。">Watch the body rise and fall as the links rotate. This rear view shows the motion of the Recede One model in CAD. It is a simulation, not footage of a physical test.</p>
-  </article>
-  <article class="film">
-   <button data-video="assets/conrad/06r-step.mp4" aria-haspopup="dialog" aria-label="Play video · Recede One CAD simulation of a 20 mm sill crossing" data-label="播放视频 · 退潮一号跨越 20 毫米门槛仿真">
-    <img loading="lazy" src="assets/conrad/06r-step.webp" alt="Recede One CAD simulation of a 20 mm sill crossing" data-alt="退潮一号跨越 20 毫米门槛仿真">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号 · CAD 越障仿真">Recede One · CAD simulation</span></div>
-   <h3 data-zh="模拟跨越 20 毫米门槛">A 20 mm sill in CAD</h3>
-   <p class="copy" data-zh="从侧面观察吸头怎样越过门槛。20 毫米只是设计和仿真目标，整机能否通过还需实测。">Follow the intake over the sill from the side. The 20 mm height is a design target in the simulation. We have yet to verify it with the complete robot.</p>
-  </article>
- </div>
- <div class="next split">
-        <figure class="still">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge prototype side view" data-label="放大样机侧视照片">
-            <img width="1440" height="810" decoding="async" loading="lazy" src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with aluminium links above the wheel and a wide suction head resting on the tiled floor." data-alt="蓝白色样机侧面，车轮上方可见铝合金连杆，宽吸头平放在地砖上。">
-          </button>
-          <figcaption data-zh="整机侧面实拍 · 轮腿、箱体与吸头">Prototype side view · Wheel legs, housing and suction head</figcaption>
-        </figure>
-  <div><div class="label" data-zh="下一步试什么">Our next test</div>
-   <h3 data-zh="空载和带载，跨同一道门槛">One sill, two loads</h3>
-   <p class="copy" data-zh="我们计划在模拟室内环境中，让整机分别在空载和带载时跨越同一道 20 毫米高的门槛。我们会记录吸头有没有碰到门槛，以及车身降下后能否接着吸泥。">We plan to test the same 20 mm sill in a mock room with the robot empty and then loaded. We’ll record whether the intake catches on the sill and whether it picks up mud again once the body comes down.</p></div>
- </div>
-</section>
-<section id="community" aria-label="Community &amp; Team" data-label="社区与团队">
- <div class="community section">
- <div class="frame">
-  <div>
-   <div class="label" data-zh="社区与团队">Community &amp; Team</div>
-          <h2><span data-zh="一个社区，">One community.</span> <span data-zh="多户共用。">Many homes.</span></h2>
-          <p class="copy" data-zh="为了偶尔一次的清淤，家家户户都买台机器人并不划算。我们设想由社区协调，让有需要的住户轮流用上同一台设备。这个方案还没有投入运行。">It’s hard to justify buying a robot for an occasional flood. We’d like neighbours to share one through a local service. This is still a proposal.</p>
-          <button type="button" class="pill" id="share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6m-6 1-2 2a4 4 0 0 0 6 6l3-3m-2-1 3-3a4 4 0 0 0-6-6L8 8"/></svg><span data-zh="复制项目链接">Copy project link</span></button>
-   <div id="status" role="status"></div>
-  </div>
-        <ol class="process">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg><div><h3 data-zh="应急部门统一采购">Emergency agencies buy the robots</h3><p class="copy" data-zh="设备由当地应急部门采购，交给就近的站点保管和维护。">Local emergency agencies would buy the robots and entrust their storage and upkeep to a nearby depot.</p></div></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/></svg><div><h3 data-zh="社区协调入户">Communities coordinate visits</h3><p class="copy" data-zh="居民向社区提出清淤需求，社区再联系站点，安排操作员带设备上门。">Residents would request help through their community. A coordinator would arrange for the depot to send an operator with a robot.</p></div></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14q3 0 3 4v5q0 4-4 2l-3-3H9l-3 3q-4 2-4-2v-5q0-4 3-4ZM6 13h4m-2-2v4m8-2h.2m2.6 2h.2M8 5q4-4 8 0"/></svg><div><h3 data-zh="操作员遥控清淤">Operators steer remotely</h3><p class="copy" data-zh="操作员站在干燥处遥控机器人吸泥，让住户少接触泥水。每清完一户，设备就送回站点清洗、检查。">Operators would steer from a dry spot to limit residents’ contact with muddy water. The robot would return to the depot for cleaning and inspection after each visit.</p></div></li>
-        </ol>
- </div>
- </div>
- <section class="frame section team" id="team" aria-labelledby="team-title">
-  <div class="section-head">
-   <div>
-    <div class="label" data-zh="学生团队">Our team</div>
-    <h2 id="team-title"><span data-zh="退潮一号">The team behind </span><span class="blue" data-zh="背后的我们">Recede One</span></h2>
-   </div>
-   <p class="copy" data-zh="我们是研制退潮一号的五人学生团队。讨论轮腿结构时，我们把样机摆在桌上，对照屏幕上的爆炸装配图，逐一查看连杆、车轮与箱体怎样连接。">We’re the five students building Recede One. With the prototype on the table, we compared it with the exploded CAD view on screen to see how the links, wheels and housing fit together.</p>
-  </div>
- <div class="team-photos">
-         <figure class="still">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge team photo" data-label="放大团队合照">
-            <img width="1440" height="810" decoding="async" loading="lazy" src="assets/conrad/team-prototype.webp" alt="Five team members in matching black shirts stand behind the prototype. A screen shows its CAD model." data-alt="五位身穿黑色队服的成员站在样机后方，背后的屏幕上显示着 CAD 模型。">
-          </button>
-          <figcaption data-zh="学生团队与实物样机">The student team with the physical prototype</figcaption>
-        </figure>
-         <figure class="still discussion">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge design discussion photo" data-label="放大方案讨论照片">
-            <img width="1280" height="720" decoding="async" loading="lazy" src="assets/conrad/assembly-discussion.webp" alt="One of three team members points to a component in the exploded view on screen. The prototype sits on the table." data-alt="三位成员中，一人指向屏幕上爆炸装配图中的零件，桌上摆着样机。">
-          </button>
-          <figcaption data-zh="对照爆炸装配图讨论结构方案">Discussing the design with an exploded assembly view</figcaption>
-        </figure>
- </div>
- </section>
- <section class="frame section" id="members" aria-labelledby="members-title">
-  <div class="section-head"><div><div class="label" data-zh="团队成员">Meet the Team</div><h2 id="members-title"><span data-zh="每一个人，">Every member.</span><span class="blue" data-zh="每一份贡献。">Every contribution.</span></h2></div><p class="copy" data-zh="成员姓名、分工、具体贡献与照片将由团队补充。以下为资料版位，不是正式成员介绍。">Names, roles, specific contributions and portraits will be supplied by the team. These are content placeholders, not final member profiles.</p></div>
-  <div class="member-placeholders" aria-label="Member profile placeholders" data-label="成员资料占位"><article><span>01</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article><article><span>02</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article><article><span>03</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article><article><span>04</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article><article><span>05</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article></div>
- </section>
- <section class="frame section" id="brand" aria-labelledby="brand-title">
-  <div class="section-head"><div><div class="label" data-zh="品牌形象">Our Brand</div><h2 id="brand-title"><span data-zh="一个名字，">One name.</span><span class="blue" data-zh="一种表达。">One voice.</span></h2></div><p class="copy" data-zh="品牌名称、标志、色彩、语调与设计说明将由团队补充。以下为资料版位，不是最终品牌手册。">The name, logo, colors, voice and design notes will be supplied by the team. These are content placeholders, not a final brand guide.</p></div>
-  <div class="brand-placeholders"><article><h3 data-zh="名称与标志">Name &amp; logo</h3><p data-zh="名称含义与标志设计说明，待团队补充。">Name meaning and logo rationale, to be supplied.</p></article><article><h3 data-zh="色彩与设计">Color &amp; design</h3><p data-zh="色彩方案、字体与视觉设计说明，待团队补充。">Color palette, typography and visual design notes, to be supplied.</p></article><article><h3 data-zh="语调与表达">Voice &amp; tone</h3><p data-zh="团队希望如何向公众表达，待团队补充。">How the team wants to communicate with the public, to be supplied.</p></article></div>
- </section>
-</section>
+
 </main>
 <footer><div class="frame row">
- <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <a class="brand" href="preview.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
  <small data-zh="学生创新项目 · 康莱德挑战赛 2026–27">Student project · Conrad Challenge 2026–27</small>
  <a class="link" href="#top"><span data-zh="回到顶部">Back to top</span><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
 </div></footer>
@@ -780,218 +593,126 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <figure><div id="media"></div><figcaption id="caption"></figcaption></figure>
  <a id="retry" hidden data-zh="打开视频文件">Open video file</a>
 </dialog>
+
 <script>
- const $ = selector => document.querySelector(selector);
- const $$ = selector => Array.from(document.querySelectorAll(selector));
-    // Rotate two equal arms about the lower joints. Keep both upper pivots on
-    // the body, and translate the wheel horizontally so its ground contact holds.
-    const modes=$$('#demo .switches button'), notes=$$('#explanation p');
-    let progress=0, frame;
-    function pose(t) {
-      const angle=t*56*Math.PI/180;
-      const dx=77-77*Math.cos(angle)+38*Math.sin(angle);
-      const dy=38-77*Math.sin(angle)-38*Math.cos(angle);
-      $('#bodywork').setAttribute('transform',`translate(0 ${dy})`);
-      $('#running-gear').setAttribute('transform',`translate(${-dx} 0)`);
-      $('#pivots').setAttribute('transform',`translate(${dx} ${dy})`);
-      const arms=`M392 260l${dx-77} ${dy-38}M476 222l${dx-77} ${dy-38}`;
-      $('#rockers path').setAttribute('d',arms);
-      $('#arms path').setAttribute('d',arms);
-    }
-    modes.forEach((button,goal)=>button.onclick=()=>{
-      modes.forEach((b,i)=>{b.setAttribute('aria-pressed',goal===i); notes[i].hidden=goal!==i});
-      $('#wheel-legs .diagram').classList.toggle('raised',goal===1);
-      cancelAnimationFrame(frame);
-      const start=performance.now(), from=progress;
-      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function move(now){
-        const t=reduced?1:Math.min(1,Math.max(0,(now-start)/560));
-        progress=from+(goal-from)*t*t*(3-2*t);
-        pose(progress);
-        if(t<1) frame=requestAnimationFrame(move);
-      }
-      move(start);
-    });
+ const $=selector=>document.querySelector(selector);
+ const $$=selector=>Array.from(document.querySelectorAll(selector));
+ const viewer=$('#viewer'),media=$('#media'),retry=$('#retry');
+ const videoNav=$$('.toolbox .prev,.toolbox .forward');
+ const languages=$$('.languages button');
+ const nav=$('#nav'),menu=$('.menu');
+ const isChinese=()=>document.documentElement.lang==='zh-CN';
 
- const sprayToggle=$('#spray-toggle');
- sprayToggle.onclick=()=>{
-   const enabled=$('#spray').classList.toggle('on');
-   sprayToggle.setAttribute('aria-pressed',enabled);
- };
-
-
- const worldSlides=[{en:'2022 · Sindh, Pakistan: a village submerged by floods',zh:'2022 · 巴基斯坦信德省：被洪水淹没的村庄',alt:'A flood-submerged village in Sindh, Pakistan, in 2022.',altzh:'2022 年巴基斯坦信德省被洪水淹没的村庄。',source:'Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.',sourcezh:'图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。',src:'assets/conrad/global-pakistan-2022.webp'}];
- let worldSlide=0;
- function showWorld(i){worldSlide=(i+worldSlides.length)%worldSlides.length;const x=worldSlides[worldSlide],im=$('.world-slide img'),strong=$('.world-slide strong'),source=$('.world-slide figcaption span');im.src=x.src;im.alt=isChinese()?x.altzh:x.alt;strong.textContent=isChinese()?x.zh:x.en;source.textContent=isChinese()?x.sourcezh:x.source;$$('.world-dots button').forEach((b,n)=>b.setAttribute('aria-current',n===worldSlide));}
- $('.world-controls .prev').onclick=()=>showWorld(worldSlide-1);$('.world-controls .world-next').onclick=()=>showWorld(worldSlide+1);$('.world-pause').onclick=()=>{};
- const riskToggle=$('#risk-toggle'),riskDrawing=$('#risk-drawing');riskToggle.onclick=()=>{const on=riskDrawing.classList.toggle('playing');riskToggle.setAttribute('aria-pressed',on);riskToggle.querySelector('span').textContent=isChinese()?(on?'停止风险路径':'播放风险路径'):(on?'Pause pathway':'Play pathway')};
- const nav = $('#nav'), menu = $('.menu'), navLinks = $$('nav a');
- function toggleNav(open) {
+ function toggleNav(open){
+   if(!menu||!nav)return;
    menu.setAttribute('aria-expanded',open);
-   menu.querySelector('use').setAttribute('href',open?'#x':'#hamburger');
+   menu.querySelector('use')?.setAttribute('href',open?'#x':'#hamburger');
    nav.classList.toggle('open',open);
  }
- menu.onclick = () => toggleNav(!nav.classList.contains('open'));
- function activeSection() {
-   if (scrollY+innerHeight>=document.documentElement.scrollHeight-1) return $('#community');
-   return $$('main>section').filter(s=>s.getBoundingClientRect().top<=$('header').offsetHeight+48).at(-1) || $('.hero');
- }
- function highlight() {
-   const section=activeSection();
-   navLinks.forEach(a=>{
-     if (a.hash==='#'+section.id) a.setAttribute('aria-current','location');
-     else a.removeAttribute('aria-current');
-   });
- }
- addEventListener('scroll',highlight,{passive:true});
- addEventListener('resize',highlight);
- highlight();
-
- const stage=$('.stage'), product=$('.stage img'), caption=$('.tag span');
- const render=product.cloneNode(), renderCaption=caption.cloneNode(true);
- const slides=[{image:render,caption:renderCaption},...['.next','.discussion'].map(selector=>({
-   image:$(selector+' img'),caption:$(selector+' figcaption')
- }))];
- const translations=['zh','alt','label','description'].flatMap(field=>{
-   const attr={alt:'alt',label:'aria-label',description:'content'}[field];
-   const targets=$$(`[data-${field}]`).map(el=>el===product?render:el===caption?renderCaption:el);
-   return targets.map(el=>{
-     const english=attr?el.getAttribute(attr):el.textContent;
-     return zh=>{
-       const value=zh?el.dataset[field]:english;
-       if(attr) el.setAttribute(attr,value); else el.textContent=value;
-     };
-   });
- });
- let slide=0;
- const spots=$$('.spot button');
- function showSpot(active) {
-   for(const button of spots) {
-     button.setAttribute('aria-expanded',button===active);
-     button.nextElementSibling.hidden=button!==active;
-   }
- }
- spots.forEach(button=>button.onclick=()=>showSpot(button.nextElementSibling.hidden?button:null));
+ if(menu&&nav)menu.onclick=()=>toggleNav(!nav.classList.contains('open'));
  document.addEventListener('click',event=>{
-   if(!menu.contains(event.target)) toggleNav(false);
-   if(!event.target.closest('.spot')) showSpot(null);
- });
- document.addEventListener('keydown',event=>{
-   if(event.key==='Escape') {
-     if(nav.classList.contains('open')) {toggleNav(false);menu.focus()}
-     showSpot(null);
-   }
- });
- function displaySlide(index) {
-   const change=slide!==index;
-   slide=(index+slides.length)%slides.length;
-   const item=slides[slide];
-   stage.classList.toggle('photo',slide!==0);
-   stage.classList.toggle('side',slide===1);
-   product.src=item.image.src;
-   product.alt=item.image.alt;
-   caption.textContent=slide===0?renderCaption.textContent:(slide===1?(isChinese()?'样机侧视 · 实拍':'Prototype · Side view'):(isChinese()?'方案讨论 · 实拍':'Design discussion'));
-   $('.tag use').setAttribute('href',slide?'#camera':'#cube');
-   $('.index span').textContent=String(slide+1).padStart(2,'0');
-   $('.rail').style.setProperty('--position',slide*100+'%');
-   if(change){product.classList.remove('swap');void product.offsetWidth;product.classList.add('swap')}
- }
- $('.slide-bar .prev').onclick=()=>displaySlide(slide-1);
- $('.slide-bar .forward').onclick=()=>displaySlide(slide+1);
- function isChinese(){return document.documentElement.lang==='zh-CN'}
- const languages=$$('.languages button');
- languages.forEach(button=>button.onclick=()=>{
-   if(button.lang===document.documentElement.lang) return;
-   const anchor=$$('.mud-risk,.team,.still,.film,.mechanism').find(el=>{
-     const r=el.getBoundingClientRect();return r.top<=innerHeight/2 && r.bottom>=innerHeight/2;
-   }) || activeSection();
-   const top=anchor.getBoundingClientRect().top;
-   document.documentElement.lang=button.lang;
-   translations.forEach(set=>set(isChinese()));
-   languages.forEach(item=>item.setAttribute('aria-pressed',button===item));
-   displaySlide(slide);
-   showWorld(worldSlide);
-   if(riskToggle){riskToggle.querySelector('span').textContent=isChinese()?(riskDrawing.classList.contains('playing')?'停止风险路径':'播放风险路径'):(riskDrawing.classList.contains('playing')?'Pause pathway':'Play pathway')}
-   $('#status').replaceChildren();
-   window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
-   highlight();
+   if(nav?.classList.contains('open')&&!nav.contains(event.target)&&!menu?.contains(event.target))toggleNav(false);
  });
 
- // Photos and films share a modal. Only assign an MP4 source on explicit playback.
- const viewer=$('#viewer'), media=$('#media'), retry=$('#retry');
- const films=$$('.film button');
- let film=0;
- function openMedia(node,text) {
-   const photo=node.tagName==='IMG';
-   media.replaceChildren(node);
-   $('#caption').replaceChildren(text);
-   retry.hidden=true;
-   $$('.toolbox .prev,.toolbox .forward').forEach(button=>button.hidden=photo);
-   if(!viewer.open) viewer.showModal();
- }
- function setZoom(large){
-   media.classList.toggle('large',large);
-   media.querySelector('img')?.setAttribute('aria-pressed',large);
-   media.scrollLeft=(media.scrollWidth-media.clientWidth)/2;
-   media.scrollTop=(media.scrollHeight-media.clientHeight)/2;
- }
- function enlarge(image,description){
-   const detail=new Image();
-   detail.src=image.src;
-   detail.alt=image.alt;
-   detail.tabIndex=0;
-   detail.setAttribute('role','button');
-   detail.setAttribute('aria-label',isChinese()?'缩放图片':'Zoom image');
-   detail.onclick=()=>setZoom(!media.classList.contains('large'));
-   detail.onkeydown=event=>{
-     if(event.key==='Enter'||event.key===' '){event.preventDefault();detail.click()}
-   };
-   // Keep the source link and credit lines available in the lightbox.
-   const caption=document.createDocumentFragment();
-   caption.append(...description.cloneNode(true).childNodes);
-   openMedia(detail,caption);
-   setZoom(false);
- }
- $$('.still button').forEach(button=>button.onclick=()=>enlarge(button.querySelector('img'),button.nextElementSibling));
- $('.tag').onclick=product.onclick=()=>enlarge(product,slides[slide].caption);
- function play(index){
-   film=(index+films.length)%films.length;
-   const button=films[film], poster=button.querySelector('img');
-   const video=document.createElement('video');
-   video.setAttribute('aria-label',poster.alt);
-   video.controls=true;
-   video.setAttribute('controlslist','nofullscreen');
-   video.playsInline=true;
-   video.muted=true;
-   video.loop=true;
-   video.poster=poster.src;
-   video.src=button.dataset.video;
-   const type=button.parentElement.querySelector('.media-type span').textContent;
-   openMedia(video,`${type} · ${button.parentElement.querySelector('h3').textContent}`);
-   retry.href=video.src;
-   video.play().catch(()=>{if(video.isConnected)retry.hidden=false});
- }
- films.forEach((button,i)=>button.onclick=()=>play(i));
- $('#watch').onclick=()=>play(0);
- $('#simulation').onclick=()=>play(2);
- $('.toolbox .prev').onclick=()=>play(film-1);
- $('.toolbox .forward').onclick=()=>play(film+1);
- $('#dismiss').onclick=()=>viewer.close();
- viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
- viewer.addEventListener('close',()=>{
-   media.querySelector('video')?.pause();
-   media.replaceChildren();
-   setZoom(false);
- });
- $('#share').onclick=async()=>{
-   const url=location.href.split('#')[0];
-   try{
-     await navigator.clipboard.writeText(url);
-     $('#status').textContent=isChinese()?'项目链接已复制':'Project link copied';
-   }catch{
-     $('#status').textContent=url;
+ // Wheel-leg interaction, only when the product mechanism exists on this page.
+ const modes=$$('#demo .switches button'),notes=$$('#explanation p');
+ if(modes.length){
+   let progress=0,frame;
+   function pose(t){
+     const angle=t*56*Math.PI/180,dx=77-77*Math.cos(angle)+38*Math.sin(angle),dy=38-77*Math.sin(angle)-38*Math.cos(angle);
+     $('#bodywork')?.setAttribute('transform',`translate(0 ${dy})`);
+     $('#running-gear')?.setAttribute('transform',`translate(${-dx} 0)`);
+     $('#pivots')?.setAttribute('transform',`translate(${dx} ${dy})`);
+     const arms=`M392 260l${dx-77} ${dy-38}M476 222l${dx-77} ${dy-38}`;
+     $('#rockers path')?.setAttribute('d',arms);$('#arms path')?.setAttribute('d',arms);
    }
- };
+   modes.forEach((button,goal)=>button.onclick=()=>{
+     modes.forEach((b,i)=>{b.setAttribute('aria-pressed',goal===i);if(notes[i])notes[i].hidden=goal!==i});
+     $('#wheel-legs .diagram')?.classList.toggle('raised',goal===1);
+     cancelAnimationFrame(frame);const start=performance.now(),from=progress,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+     function move(now){const t=reduced?1:Math.min(1,Math.max(0,(now-start)/560));progress=from+(goal-from)*t*t*(3-2*t);pose(progress);if(t<1)frame=requestAnimationFrame(move)}
+     move(start);
+   });
+ }
+ const spray=$('#spray'),sprayToggle=$('#spray-toggle');
+ if(spray&&sprayToggle)sprayToggle.onclick=()=>{const enabled=spray.classList.toggle('on');sprayToggle.setAttribute('aria-pressed',enabled)};
+
+ // Story-only global case and risk-pathway controls.
+ const worldSlideEl=$('.world-slide');
+ let showWorld=()=>{};
+ if(worldSlideEl){
+   const worldSlides=[{en:'2022 · Sindh, Pakistan: a village submerged by floods',zh:'2022 · 巴基斯坦信德省：被洪水淹没的村庄',alt:'A flood-submerged village in Sindh, Pakistan, in 2022.',altzh:'2022 年巴基斯坦信德省被洪水淹没的村庄。',source:'Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.',sourcezh:'图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。',src:'assets/conrad/global-pakistan-2022.webp'}];
+   let worldSlide=0;
+   showWorld=i=>{worldSlide=(i+worldSlides.length)%worldSlides.length;const x=worldSlides[worldSlide],im=$('.world-slide img'),strong=$('.world-slide strong'),source=$('.world-slide figcaption span');im.src=x.src;im.alt=isChinese()?x.altzh:x.alt;strong.textContent=isChinese()?x.zh:x.en;source.textContent=isChinese()?x.sourcezh:x.source;$$('.world-dots button').forEach((b,n)=>b.setAttribute('aria-current',n===worldSlide))};
+   $('.world-controls .prev')?.addEventListener('click',()=>showWorld(worldSlide-1));$('.world-controls .world-next')?.addEventListener('click',()=>showWorld(worldSlide+1));
+ }
+ const riskToggle=$('#risk-toggle'),riskDrawing=$('#risk-drawing');
+ if(riskToggle&&riskDrawing)riskToggle.onclick=()=>{const on=riskDrawing.classList.toggle('playing');riskToggle.setAttribute('aria-pressed',on);const label=riskToggle.querySelector('span');if(label)label.textContent=isChinese()?(on?'停止风险路径':'播放风险路径'):(on?'Pause pathway':'Play pathway')};
+
+ // The hero is optional: this block runs only on preview.html.
+ let heroController=null;
+ const heroExtras=[];
+ const stage=$('.stage'),product=stage?.querySelector('img'),heroCaption=$('.tag span'),hero=$('.hero');
+ if(stage&&product&&heroCaption&&hero){
+   const render=product.cloneNode(),renderCaption=heroCaption.cloneNode(true);heroExtras.push(render,renderCaption);
+   const slides=[{image:render,caption:renderCaption},...['.next','.discussion'].map(selector=>({image:$(selector+' img'),caption:$(selector+' figcaption')}))].filter(item=>item.image&&item.caption);
+   const heroDots=$$('.hero-dots button');let slide=0,heroTimer=null,heroHover=false,heroFocus=false,pageHidden=document.hidden;
+   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+   const clearHeroTimer=()=>{clearTimeout(heroTimer);heroTimer=null};
+   const canAuto=()=>!reducedMotion.matches&&!pageHidden&&!heroHover&&!heroFocus&&!viewer?.open;
+   const resetHeroTimer=()=>{clearHeroTimer();if(canAuto())heroTimer=setTimeout(()=>displaySlide(slide+1),5000)};
+   function displaySlide(index){
+     const next=(index+slides.length)%slides.length,change=slide!==next;slide=next;const item=slides[slide];
+     stage.classList.toggle('photo',slide!==0);stage.classList.toggle('side',slide===1);product.src=item.image.src;product.alt=item.image.alt;
+     heroCaption.textContent=slide===0?renderCaption.textContent:(slide===1?(isChinese()?'样机侧视 · 实拍':'Prototype · Side view'):(isChinese()?'方案讨论 · 实拍':'Design discussion'));
+     $('.tag use')?.setAttribute('href',slide?'#camera':'#cube');$('.index span')&&( $('.index span').textContent=String(slide+1).padStart(2,'0'));
+     $('.rail')?.style.setProperty('--position',slide*100+'%');heroDots.forEach((button,i)=>button.setAttribute('aria-current',i===slide));
+     if(change){product.classList.remove('swap');void product.offsetWidth;product.classList.add('swap')}resetHeroTimer();
+   }
+   $('.slide-bar .prev')?.addEventListener('click',()=>displaySlide(slide-1));$('.slide-bar .forward')?.addEventListener('click',()=>displaySlide(slide+1));heroDots.forEach(button=>button.onclick=()=>displaySlide(Number(button.dataset.slide)));
+   hero.addEventListener('mouseenter',()=>{heroHover=true;clearHeroTimer()});hero.addEventListener('mouseleave',()=>{heroHover=false;resetHeroTimer()});
+   hero.addEventListener('focusin',event=>{if(event.target.closest('.slide-bar')){heroFocus=true;clearHeroTimer()}});hero.addEventListener('focusout',()=>setTimeout(()=>{heroFocus=!!$('.slide-bar :focus');if(!heroFocus)resetHeroTimer()},0));
+   document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;if(pageHidden)clearHeroTimer();else resetHeroTimer()});
+   const updateReduced=()=>{if(reducedMotion.matches)clearHeroTimer();else resetHeroTimer()};
+   if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',updateReduced);else reducedMotion.addListener(updateReduced);
+   heroController={refresh:()=>displaySlide(slide),clear:clearHeroTimer};displaySlide(0);
+ }
+
+ // Translate every element present on the current page, including hidden hero clones.
+ const translatable=[];
+ $$('[data-zh],[data-alt],[data-label],[data-description]').forEach(el=>translatable.push(el));
+ heroExtras.forEach(el=>translatable.push(el));
+ const translations=[];
+ for(const field of ['zh','alt','label','description']){
+   const attr={alt:'alt',label:'aria-label',description:'content'}[field];
+   for(const el of translatable){
+     if(!el.hasAttribute('data-'+field))continue;
+     const english=attr?el.getAttribute(attr):el.textContent;
+     translations.push(zh=>{const value=zh?el.dataset[field]:english;if(attr)el.setAttribute(attr,value);else el.textContent=value});
+   }
+ }
+ function applyLanguage(lang){
+   const zh=lang==='zh-CN';document.documentElement.lang=lang;translations.forEach(set=>set(zh));languages.forEach(button=>button.setAttribute('aria-pressed',button.lang===lang));
+   if(showWorld)showWorld(0);
+   if(riskToggle&&riskDrawing){const label=riskToggle.querySelector('span');if(label)label.textContent=zh?(riskDrawing.classList.contains('playing')?'停止风险路径':'播放风险路径'):(riskDrawing.classList.contains('playing')?'Pause pathway':'Play pathway')}
+   heroController?.refresh();
+ }
+ languages.forEach(button=>button.onclick=()=>{try{localStorage.setItem('recede-language',button.lang)}catch{}applyLanguage(button.lang)});
+ let savedLanguage=null;try{savedLanguage=localStorage.getItem('recede-language')}catch{}
+ if(savedLanguage==='en'||savedLanguage==='zh-CN')applyLanguage(savedLanguage);else applyLanguage(document.documentElement.lang);
+
+ // One lightbox implementation for the media actually present on this page.
+ const films=$$('.film button');let film=0;videoNav.forEach(button=>button.hidden=true);
+ function openMedia(node,text){if(!viewer||!media)return;const photo=node.tagName==='IMG';media.replaceChildren(node);$('#caption')?.replaceChildren(text);if(retry)retry.hidden=true;videoNav.forEach(button=>button.hidden=photo||films.length<2);if(!viewer.open)viewer.showModal()}
+ function setZoom(large){media?.classList.toggle('large',large);media?.querySelector('img')?.setAttribute('aria-pressed',large);if(media){media.scrollLeft=(media.scrollWidth-media.clientWidth)/2;media.scrollTop=(media.scrollHeight-media.clientHeight)/2}}
+ function enlarge(image,description){if(!image)return;const detail=new Image();detail.src=image.src;detail.alt=image.alt;detail.tabIndex=0;detail.setAttribute('role','button');detail.setAttribute('aria-label',isChinese()?'缩放图片':'Zoom image');detail.onclick=()=>setZoom(!media.classList.contains('large'));detail.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();detail.click()}};const caption=document.createDocumentFragment();if(description)caption.append(...description.cloneNode(true).childNodes);openMedia(detail,caption);setZoom(false)}
+ $$('.still button').forEach(button=>button.onclick=()=>enlarge(button.querySelector('img'),button.nextElementSibling));
+ if(product&&heroCaption){$('.tag')?.addEventListener('click',()=>enlarge(product,heroCaption));product.onclick=()=>enlarge(product,heroCaption)}
+ function play(index){if(!films.length)return;film=(index+films.length)%films.length;const button=films[film],poster=button.querySelector('img');if(!poster)return;const video=document.createElement('video');video.setAttribute('aria-label',poster.alt);video.controls=true;video.setAttribute('controlslist','nofullscreen');video.playsInline=true;video.muted=true;video.loop=true;video.poster=poster.src;video.src=button.dataset.video;const type=button.parentElement.querySelector('.media-type span')?.textContent||'';openMedia(video,`${type} · ${button.parentElement.querySelector('h3')?.textContent||''}`);if(retry){retry.href=video.src;video.play().catch(()=>{if(video.isConnected)retry.hidden=false})}else video.play().catch(()=>{})}
+ films.forEach((button,i)=>button.onclick=()=>play(i));$('#simulation')?.addEventListener('click',()=>play(2));videoNav.forEach((button,i)=>button.onclick=()=>play(film+(i?'1':'-1')));
+ if(viewer){$('#dismiss')?.addEventListener('click',()=>viewer.close());viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});viewer.addEventListener('close',()=>{media?.querySelector('video')?.pause();media?.replaceChildren();setZoom(false);heroController?.refresh()})}
+
+ const share=$('#share');if(share)share.onclick=async()=>{const status=$('#status'),url=location.href.split('#')[0];try{await navigator.clipboard.writeText(url);if(status)status.textContent=isChinese()?'项目链接已复制':'Project link copied'}catch{if(status)status.textContent=url}};
 </script>
 </body>
 </html>
