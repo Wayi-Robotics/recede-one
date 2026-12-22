@@ -205,14 +205,13 @@ html:lang(zh-CN) .mud-risk p{line-height:1.75}
  .field-gallery strong{font-size:15px}
  .field-research figcaption{margin-top:9px;font-size:14px}
 }
-.team-photos{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(20px,3vw,56px);align-items:end}
+.team-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);align-items:start}
 @media(max-width:740px){
  .hazard{grid-template-columns:26px 1fr;gap:14px}
  .hazard .symbol{width:26px;height:26px}
  .hazard+.hazard{margin-top:20px;padding-top:20px}
  .hazard .link{font-size:13px}
  .team-photos{grid-template-columns:1fr;gap:28px}
- .team-photos .discussion{width:92%;margin-left:auto}
 }
 .demo{background:var(--wash)}
 .demo .mechanism{grid-template-columns:1.18fr 1fr;gap:6%}
@@ -263,6 +262,9 @@ html:lang(zh-CN) .mud-risk p{line-height:1.75}
 .film img{height:100%;object-fit:cover}
 .film button:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 70%,#0206144a)}
 .film .play{position:absolute;left:18px;bottom:18px;width:26px;height:26px;color:white;filter:drop-shadow(0 1px 4px #0006);z-index:1;pointer-events:none}
+.clip-time{position:absolute;bottom:10px;right:12px;z-index:1;background:#101318bd;color:#fff;padding:2px 7px;border-radius:5px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#team > .label{margin-bottom:14px}
+
 .media-type{margin:23px 0 11px;font-size:11px;letter-spacing:.08em;gap:8px}
 .film .copy{margin:12px 0 0;max-width:56ch}
 .next{margin-top:72px;border-top:1px solid var(--line);padding-top:56px}
@@ -282,7 +284,17 @@ ol{list-style:none;padding:0}
 .process .copy{margin-top:10px;font-size:clamp(15px,1.2vw,19px)}
 footer .row{padding-block:42px;gap:20px}
 .brand-placeholders{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:48px}.brand-placeholders article{border:1px solid var(--line);padding:28px;min-height:160px}.brand-placeholders h3{font-size:24px;margin-bottom:16px}.brand-placeholders p{font-size:14px;color:var(--muted);line-height:1.7}@media(max-width:740px){.brand-placeholders{grid-template-columns:1fr}.brand-placeholders article{min-height:0;padding:22px}}
-.member-placeholders{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:48px}.member-placeholders article{border-top:2px solid var(--line);padding-top:20px}.member-placeholders span{font-size:13px;color:var(--blue)}.member-placeholders h3{font-size:20px;margin:24px 0 12px}.member-placeholders p{font-size:14px;color:var(--muted);line-height:1.6}@media(max-width:920px){.member-placeholders{grid-template-columns:repeat(2,1fr);gap:28px 16px}.member-placeholders h3{font-size:17px;margin-top:18px}}
+#members{border-top:1px solid var(--line)}
+.member-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(40px,4vw,64px) 2.75%;margin-top:clamp(32px,3.75vw,48px)}
+.member-grid article{width:31.5%;max-width:400px}
+.member-grid .still button{padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--wash)}
+.member-grid img{aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.member-grid h3{margin:20px 0 5px;font-size:clamp(22px,2vw,30px)}
+.member-role{color:var(--blue);font-size:15px;font-weight:600}
+.member-school{margin-top:4px;color:var(--muted);font-size:13px}
+.member-bio{border-top:1px solid var(--line);margin-top:15px;padding-top:14px;color:var(--muted);font-size:15px;line-height:1.6;text-wrap:pretty}
+@media(max-width:1020px){.member-grid article{width:48.5%}}
+@media(max-width:680px){.member-grid article{width:100%}.member-grid h3{margin-top:16px}}
 footer small{color:var(--muted)}
 /* Shared media viewer */
 html:has(dialog[open]){overflow:hidden}
@@ -361,7 +373,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 }
 @media(max-width:370px){.languages svg{display:none}.actions{gap:12px}.actions .link,.actions .pill,.switches button{font-size:13px}.actions .pill,.switches button{padding-inline:11px}.actions .pill{gap:6px}.switches button{gap:3px}.switches .icon{width:16px}.tag{font-size:10px;padding:9px 10px;gap:4px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-</style>
+.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0}</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -375,7 +387,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <symbol id="play" viewBox="0 0 24 24"><path stroke-width="1" fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
 </svg>
 <header><div class="row frame">
- <a class="brand" href="preview.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <a class="brand" href="preview.html"><img class="mark" src="assets/conrad/brand/mark.webp" alt="" width="783" height="351"><span data-zh="退潮一号">Recede One</span></a>
  <nav id="nav" aria-label="Main navigation" data-label="主导航">
   <a href="preview.html" data-zh="工作原理">How it works</a>
   <a href="preview-tests.html" data-zh="样机试验">Prototype tests</a>
@@ -414,34 +426,89 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    </div>
    <p class="copy" data-zh="我们是研制退潮一号的五人学生团队。讨论轮腿结构时，我们把样机摆在桌上，对照屏幕上的爆炸装配图，逐一查看连杆、车轮与箱体怎样连接。">We’re the five students building Recede One. With the prototype on the table, we compared it with the exploded CAD view on screen to see how the links, wheels and housing fit together.</p>
   </div>
+ <div class="label" data-zh="团队影像">Team in the field</div>
  <div class="team-photos">
-         <figure class="still">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge team photo" data-label="放大团队合照">
-            <img width="1440" height="810" decoding="async" loading="lazy" src="assets/conrad/team-prototype.webp" alt="Five team members in matching black shirts stand behind the prototype. A screen shows its CAD model." data-alt="五位身穿黑色队服的成员站在样机后方，背后的屏幕上显示着 CAD 模型。">
-          </button>
-          <figcaption data-zh="学生团队与实物样机">The student team with the physical prototype</figcaption>
-        </figure>
-         <figure class="still discussion">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge design discussion photo" data-label="放大方案讨论照片">
-            <img width="1280" height="720" decoding="async" loading="lazy" src="assets/conrad/assembly-discussion.webp" alt="One of three team members points to a component in the exploded view on screen. The prototype sits on the table." data-alt="三位成员中，一人指向屏幕上爆炸装配图中的零件，桌上摆着样机。">
-          </button>
-          <figcaption data-zh="对照爆炸装配图讨论结构方案">Discussing the design with an exploded assembly view</figcaption>
-        </figure>
+  <figure class="film">
+   <button type="button" data-video="assets/conrad/field-videos/masked/clip-0.mp4" aria-haspopup="dialog" aria-label="Play 5-second video: The team with the prototype outdoors · Field footage" data-label="播放 5 秒短片：队员与样机户外合影 · 现场记录">
+    <img loading="lazy" decoding="async" width="960" height="540" src="assets/conrad/field-videos/masked/clip-0.webp" alt="Five team members pose outdoors with the prototype." data-alt="五名队员在户外与样机合影。">
+    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg><span class="clip-time" aria-hidden="true">0:05</span>
+   </button>
+   <figcaption><span class="clip-caption" data-zh="队员与样机户外合影 · 现场记录">The team with the prototype outdoors · Field footage</span></figcaption>
+  </figure>
+  <figure class="still discussion">
+    <button type="button" aria-haspopup="dialog" aria-label="Enlarge design discussion photo" data-label="放大方案讨论照片">
+      <img width="1280" height="720" decoding="async" loading="lazy" src="assets/conrad/assembly-discussion.webp" alt="One of three team members points to a component in the exploded view on screen. The prototype sits on the table." data-alt="三位成员中，一人指向屏幕上爆炸装配图中的零件，桌上摆着样机。">
+    </button>
+    <figcaption data-zh="对照爆炸装配图讨论结构方案">Discussing the design with an exploded assembly view</figcaption>
+  </figure>
+  <figure class="still">
+   <button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype side view" data-label="放大样机侧视照片">
+    <img width="1440" height="810" loading="lazy" decoding="async" src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with its wheel legs and wide intake." data-alt="蓝白色样机侧面，可见轮腿和宽吸头。">
+   </button>
+   <figcaption data-zh="样机侧视 · 轮腿与宽吸头">Prototype side view · Wheel legs and wide intake</figcaption>
+  </figure>
  </div>
  </section>
  <section class="frame section" id="members" aria-labelledby="members-title">
-  <div class="section-head"><div><div class="label" data-zh="团队成员">Meet the Team</div><h2 id="members-title"><span data-zh="每一个人，">Every member.</span><span class="blue" data-zh="每一份贡献。">Every contribution.</span></h2></div><p class="copy" data-zh="成员姓名、分工、具体贡献与照片将由团队补充。以下为资料版位，不是正式成员介绍。">Names, roles, specific contributions and portraits will be supplied by the team. These are content placeholders, not final member profiles.</p></div>
-  <div class="member-placeholders" aria-label="Member profile placeholders" data-label="成员资料占位"><article><span>01</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article><article><span>02</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article><article><span>03</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article><article><span>04</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article><article><span>05</span><h3 data-zh="成员姓名（待补充）">Member name (to be supplied)</h3><p data-zh="分工 · 具体贡献 · 照片">Role · contribution · portrait</p></article></div>
+  <div class="label" data-zh="退潮一号">Recede One</div>
+  <h2 id="members-title" data-zh="团队成员">Meet the Team</h2>
+  <div class="member-grid">
+   <article class="still">
+    <button type="button" aria-haspopup="dialog" aria-label="Enlarge portrait: Deryck Zhong" data-label="放大队员照片：Deryck Zhong">
+     <img width="400" height="500" loading="lazy" decoding="async" src="assets/conrad/team-members/member-1.webp" alt="Portrait of Deryck Zhong" data-alt="Deryck Zhong 的个人照">
+    </button>
+    <h3 data-zh="Deryck Zhong">Deryck Zhong</h3>
+    <p class="member-role" data-zh="首席执行官（CEO）">CEO</p>
+    <p class="member-school" data-zh="广州外国语学校 · 十一年级">Guangzhou Foreign Language School · Grade 11</p>
+    <p class="member-bio" data-zh="Deryck 关注人工智能与机器人技术，是 USACO 白金组选手和 Kaggle Expert，也曾在广东省运动会铁人三项比赛中获得奖牌。">Deryck is a USACO Platinum competitor and Kaggle Expert with an interest in AI and robotics. Deryck also won a triathlon medal at the Guangdong Provincial Games.</p>
+   </article>
+   <article class="still">
+    <button type="button" aria-haspopup="dialog" aria-label="Enlarge portrait: Wen Yafei" data-label="放大队员照片：Wen Yafei">
+     <img width="400" height="500" loading="lazy" decoding="async" src="assets/conrad/team-members/member-2.webp" alt="Portrait of Wen Yafei" data-alt="Wen Yafei 的个人照">
+    </button>
+    <h3 data-zh="Wen Yafei">Wen Yafei</h3>
+    <p class="member-role" data-zh="算法与数学">Algorithms &amp; Mathematics</p>
+    <p class="member-school" data-zh="深圳国际预科学院 · 十年级">Shenzhen International Foundation College · Grade 10</p>
+    <p class="member-bio" data-zh="Wen Yafei 喜欢数学和机器学习，曾在 AMC 10 中进入前 1%，AIME 得分为 8 分。Wen 也是校羽毛球队成员。">Wen Yafei scored in the top 1% on the AMC 10 and earned an 8 on the AIME. Beyond math, Wen studies machine learning and plays on the school badminton team.</p>
+   </article>
+   <article class="still">
+    <button type="button" aria-haspopup="dialog" aria-label="Enlarge portrait: Yuyao Nie" data-label="放大队员照片：Yuyao Nie">
+     <img width="400" height="500" loading="lazy" decoding="async" src="assets/conrad/team-members/member-3.webp" alt="Portrait of Yuyao Nie" data-alt="Yuyao Nie 的个人照">
+    </button>
+    <h3 data-zh="Yuyao Nie">Yuyao Nie</h3>
+    <p class="member-role" data-zh="科学研究与商业分析">Scientific Research &amp; Business Analysis</p>
+    <p class="member-school" data-zh="学校及年级待确认">School and grade to be confirmed</p>
+    <p class="member-bio" data-zh="Yuyao Nie 参与过生物化学研究、数学建模竞赛和商业分析项目，所在团队曾获 CTB 团队展示全球一等奖。">Yuyao Nie has experience in biochemical research, mathematical modeling and business analysis. Nie’s team won a Global First Prize in the CTB Team Showcase.</p>
+   </article>
+   <article class="still">
+    <button type="button" aria-haspopup="dialog" aria-label="Enlarge portrait: Jimmy" data-label="放大队员照片：Jimmy">
+     <img width="400" height="500" loading="lazy" decoding="async" src="assets/conrad/team-members/member-4.webp" alt="Portrait of Jimmy" data-alt="Jimmy 的个人照">
+    </button>
+    <h3 data-zh="Jimmy">Jimmy</h3>
+    <p class="member-role" data-zh="首席设计官">Chief Design Officer</p>
+    <p class="member-school" data-zh="HFI · 十一年级">HFI · Grade 11</p>
+    <p class="member-bio" data-zh="Jimmy 创办了 RE:FRAME 角色视觉工作坊。在设计退潮一号时，Jimmy 用化学知识挑选材料、比较消杀方案并评估产品安全性。">Jimmy founded the RE:FRAME Character Visual Workshop. At Recede One, Jimmy uses chemistry to select materials, compare disinfection methods and assess product safety.</p>
+   </article>
+   <article class="still">
+    <button type="button" aria-haspopup="dialog" aria-label="Enlarge portrait: Aaliyah Zheng" data-label="放大队员照片：Aaliyah Zheng">
+     <img width="400" height="500" loading="lazy" decoding="async" src="assets/conrad/team-members/member-5.webp" alt="Portrait of Aaliyah Zheng" data-alt="Aaliyah Zheng 的个人照">
+    </button>
+    <h3 data-zh="Aaliyah Zheng">Aaliyah Zheng</h3>
+    <p class="member-role" data-zh="沟通与商业">Communication &amp; Business</p>
+    <p class="member-school" data-zh="广州外国语学校 · 十一年级">Guangzhou Foreign Language School · Grade 11</p>
+    <p class="member-bio" data-zh="Aaliyah Zheng 担任学生会主席，负责校模拟联合国社团，也曾在美国商业专业人士协会（BPA）商赛中获得全球第五名。">Aaliyah Zheng leads the school’s Model United Nations club and serves as student president. Zheng placed fifth worldwide in a Business Professionals of America (BPA) competition.</p>
+   </article>
+  </div>
  </section>
  <section class="frame section" id="brand" aria-labelledby="brand-title">
-  <div class="section-head"><div><div class="label" data-zh="品牌形象">Our Brand</div><h2 id="brand-title"><span data-zh="一个名字，">One name.</span><span class="blue" data-zh="一种表达。">One voice.</span></h2></div><p class="copy" data-zh="品牌名称、标志、色彩、语调与设计说明将由团队补充。以下为资料版位，不是最终品牌手册。">The name, logo, colors, voice and design notes will be supplied by the team. These are content placeholders, not a final brand guide.</p></div>
-  <div class="brand-placeholders"><article><h3 data-zh="名称与标志">Name &amp; logo</h3><p data-zh="名称含义与标志设计说明，待团队补充。">Name meaning and logo rationale, to be supplied.</p></article><article><h3 data-zh="色彩与设计">Color &amp; design</h3><p data-zh="色彩方案、字体与视觉设计说明，待团队补充。">Color palette, typography and visual design notes, to be supplied.</p></article><article><h3 data-zh="语调与表达">Voice &amp; tone</h3><p data-zh="团队希望如何向公众表达，待团队补充。">How the team wants to communicate with the public, to be supplied.</p></article></div>
+  <div class="section-head"><div><div class="label" data-zh="品牌形象">Our Brand</div><h2 id="brand-title"><span data-zh="一个名字，">One name.</span><span class="blue" data-zh="一种表达。">One voice.</span></h2></div><p class="copy" data-zh="退潮一号的标志由黑棕色 R 图形和英文名称 RECEDE ONE 组成。">The Recede One logo pairs a black and brown R with the RECEDE ONE wordmark.</p></div>
+  <img class="brand-full" src="assets/conrad/brand/logo.webp" width="1008" height="446" alt="RECEDE ONE">
  </section>
 </section>
 
 </main>
 <footer><div class="frame row">
- <a class="brand" href="preview.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <a class="brand" href="preview.html"><img class="mark" src="assets/conrad/brand/mark.webp" alt="" width="783" height="351"><span data-zh="退潮一号">Recede One</span></a>
  <small data-zh="学生创新项目 · 康莱德挑战赛 2026–27">Student project · Conrad Challenge 2026–27</small>
  <a class="link" href="#top"><span data-zh="回到顶部">Back to top</span><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
 </div></footer>
@@ -563,14 +630,33 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  if(savedLanguage==='en'||savedLanguage==='zh-CN')applyLanguage(savedLanguage);else applyLanguage(document.documentElement.lang);
 
  // One lightbox implementation for the media actually present on this page.
- const films=$$('.film button');let film=0;videoNav.forEach(button=>button.hidden=true);
+ const films=$$('.film button[data-video]');let film=0;videoNav.forEach(button=>button.hidden=true);
  function openMedia(node,text){if(!viewer||!media)return;const photo=node.tagName==='IMG';media.replaceChildren(node);$('#caption')?.replaceChildren(text);if(retry)retry.hidden=true;videoNav.forEach(button=>button.hidden=photo||films.length<2);if(!viewer.open)viewer.showModal()}
  function setZoom(large){media?.classList.toggle('large',large);media?.querySelector('img')?.setAttribute('aria-pressed',large);if(media){media.scrollLeft=(media.scrollWidth-media.clientWidth)/2;media.scrollTop=(media.scrollHeight-media.clientHeight)/2}}
  function enlarge(image,description){if(!image)return;const detail=new Image();detail.src=image.src;detail.alt=image.alt;detail.tabIndex=0;detail.setAttribute('role','button');detail.setAttribute('aria-label',isChinese()?'缩放图片':'Zoom image');detail.onclick=()=>setZoom(!media.classList.contains('large'));detail.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();detail.click()}};const caption=document.createDocumentFragment();if(description)caption.append(...description.cloneNode(true).childNodes);openMedia(detail,caption);setZoom(false)}
  $$('.still button').forEach(button=>button.onclick=()=>enlarge(button.querySelector('img'),button.nextElementSibling));
  if(product&&heroCaption){$('.tag')?.addEventListener('click',()=>enlarge(product,heroCaption));product.onclick=()=>enlarge(product,heroCaption)}
- function play(index){if(!films.length)return;film=(index+films.length)%films.length;const button=films[film],poster=button.querySelector('img');if(!poster)return;const video=document.createElement('video');video.setAttribute('aria-label',poster.alt);video.controls=true;video.setAttribute('controlslist','nofullscreen');video.playsInline=true;video.muted=true;video.loop=true;video.poster=poster.src;video.src=button.dataset.video;const type=button.parentElement.querySelector('.media-type span')?.textContent||'';openMedia(video,`${type} · ${button.parentElement.querySelector('h3')?.textContent||''}`);if(retry){retry.href=video.src;video.play().catch(()=>{if(video.isConnected)retry.hidden=false})}else video.play().catch(()=>{})}
- films.forEach((button,i)=>button.onclick=()=>play(i));$('#simulation')?.addEventListener('click',()=>play(2));videoNav.forEach((button,i)=>button.onclick=()=>play(film+(i?'1':'-1')));
+ function play(index){
+   if(!films.length)return;
+   film=(index+films.length)%films.length;
+   const button=films[film],poster=button.querySelector('img');
+   const video=document.createElement('video');
+   video.setAttribute('aria-label',poster.alt);
+   video.controls=true;
+   video.setAttribute('controlslist','nofullscreen');
+   video.preload='none';
+   video.muted=true;
+   video.playsInline=true;
+   video.loop=true;
+   video.poster=poster.src;
+   video.src=button.dataset.video;
+   media.querySelector('video')?.pause();
+   openMedia(video,button.closest('figure').querySelector('.clip-caption').textContent);
+   retry.href=video.src;
+   video.play().catch(()=>{if(video.isConnected)retry.hidden=false});
+ }
+ films.forEach((button,i)=>button.onclick=()=>play(i));
+ videoNav.forEach(button=>button.onclick=()=>play(film+(button.classList.contains('prev')?-1:1)));
  if(viewer){$('#dismiss')?.addEventListener('click',()=>viewer.close());viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});viewer.addEventListener('close',()=>{media?.querySelector('video')?.pause();media?.replaceChildren();setZoom(false);heroController?.refresh()})}
 
  const share=$('#share');if(share)share.onclick=async()=>{const status=$('#status'),url=location.href.split('#')[0];try{await navigator.clipboard.writeText(url);if(status)status.textContent=isChinese()?'项目链接已复制':'Project link copied'}catch{if(status)status.textContent=url}};

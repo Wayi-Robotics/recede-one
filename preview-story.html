@@ -194,17 +194,15 @@ html:lang(zh-CN) .mud-risk p{line-height:1.75}
 .field-research figcaption{font-size:clamp(13px,1.08vw,16px);text-wrap:pretty}
 .field-place{display:flex;align-items:center;gap:6px;margin-top:22px;color:var(--blue);font-size:14px;font-weight:550}
 .field-place .icon{width:18px;height:18px}
-.field-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(18px,2vw,34px)}
-.field-gallery strong{display:block;color:var(--ink);font-size:clamp(16px,1.32vw,22px);font-weight:630;line-height:1.35;margin-bottom:4px}
+.field-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.field-gallery .still img{aspect-ratio:16/9;object-fit:cover}
+.field-gallery .film .play{left:10px;bottom:10px;width:21px;height:21px}
 @media(max-width:920px){
  .field-research{grid-template-columns:1fr;gap:28px}
  .field-place{margin-top:14px}
+ .field-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
 }
-@media(max-width:660px){
- .field-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
- .field-gallery strong{font-size:15px}
- .field-research figcaption{margin-top:9px;font-size:14px}
-}
+@media(max-width:660px){.field-research figcaption{margin-top:9px;font-size:14px}}
 .team-photos{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(20px,3vw,56px);align-items:end}
 @media(max-width:740px){
  .hazard{grid-template-columns:26px 1fr;gap:14px}
@@ -263,6 +261,12 @@ html:lang(zh-CN) .mud-risk p{line-height:1.75}
 .film img{height:100%;object-fit:cover}
 .film button:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 70%,#0206144a)}
 .film .play{position:absolute;left:18px;bottom:18px;width:26px;height:26px;color:white;filter:drop-shadow(0 1px 4px #0006);z-index:1;pointer-events:none}
+.clip-time{position:absolute;bottom:10px;right:12px;z-index:1;background:#101318bd;color:#fff;padding:2px 7px;border-radius:5px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.clip-row{display:grid;grid-template-columns:minmax(0,40%) 1fr;gap:clamp(18px,3vw,40px);align-items:center;border-top:1px solid var(--line);margin-top:28px;padding-top:24px}
+.clip-row figcaption{margin:0;font-size:15px;line-height:1.5}
+.clip-row .label{margin-bottom:10px}
+@media(max-width:660px){.clip-row{grid-template-columns:1fr;gap:14px}.clip-row .label{margin-bottom:5px}.clip-row figcaption{font-size:14px}}
+
 .media-type{margin:23px 0 11px;font-size:11px;letter-spacing:.08em;gap:8px}
 .film .copy{margin:12px 0 0;max-width:56ch}
 .next{margin-top:72px;border-top:1px solid var(--line);padding-top:56px}
@@ -361,7 +365,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 }
 @media(max-width:370px){.languages svg{display:none}.actions{gap:12px}.actions .link,.actions .pill,.switches button{font-size:13px}.actions .pill,.switches button{padding-inline:11px}.actions .pill{gap:6px}.switches button{gap:3px}.switches .icon{width:16px}.tag{font-size:10px;padding:9px 10px;gap:4px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-</style>
+.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0}</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -375,7 +379,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <symbol id="play" viewBox="0 0 24 24"><path stroke-width="1" fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
 </svg>
 <header><div class="row frame">
- <a class="brand" href="preview.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <a class="brand" href="preview.html"><img class="mark" src="assets/conrad/brand/mark.webp" alt="" width="783" height="351"><span data-zh="退潮一号">Recede One</span></a>
  <nav id="nav" aria-label="Main navigation" data-label="主导航">
   <a href="preview.html" data-zh="工作原理">How it works</a>
   <a href="preview-tests.html" data-zh="样机试验">Prototype tests</a>
@@ -403,7 +407,16 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    <p class="copy" data-zh="我们从广西贵港开始，也把这次走访放进更大的洪灾背景里。洪水会改变住宅、街道和社区的日常；清淤只是灾后恢复的一部分。">We started in Guigang, Guangxi, and placed what we saw in a wider flood context. Floods reshape homes, streets and everyday life; cleanup is one part of recovery.</p>
   </div>
   <div class="global-grid">
+   <div>
    <figure><div class="story-image"><img width="1280" height="960" src="assets/conrad/warehouse-mud.webp" alt="A flood-damaged warehouse entrance in Guigang, with muddy debris and bent metal blocking the path." data-alt="贵港受灾仓库入口，淤泥和弯曲的金属杂物堵住了通道。"></div><figcaption data-zh="广西 · 贵港：走访记录中的受灾仓库入口，淤泥和受损杂物留下了狭窄的通道。">Guigang, Guangxi: a visited warehouse entrance where mud and damaged goods left only a narrow path. <span>Field research photograph · Recede One team</span></figcaption></figure>
+  <figure class="film clip-row">
+   <button type="button" data-video="assets/conrad/field-videos/clip-88.mp4" aria-haspopup="dialog" aria-label="Play 5-second video: Wall damage after the flood · Field footage" data-label="播放 5 秒短片：洪灾后受损墙面 · 现场记录">
+    <img loading="lazy" decoding="async" width="960" height="540" src="assets/conrad/field-videos/clip-88.webp" alt="A close look at peeling plaster near the floor." data-alt="墙面靠近地面处的灰泥剥落。">
+    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg><span class="clip-time" aria-hidden="true">0:05</span>
+   </button>
+   <figcaption><span class="label" data-zh="广西 · 贵港">Guigang, Guangxi</span><span class="clip-caption" data-zh="洪灾后受损墙面 · 现场记录">Wall damage after the flood · Field footage</span></figcaption>
+  </figure>
+   </div>
    <div class="world-card">
     <div class="world-head"><h3 data-zh="世界各地的洪灾">Floods around the world</h3><div class="world-controls"><button class="prev" type="button" aria-label="Previous flood case" data-label="上一张洪灾案例"><svg class="icon"><use href="#arrow"/></svg></button><button class="world-next" type="button" aria-label="Next flood case" data-label="下一张洪灾案例"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
     <figure class="world-slide"><div class="story-image"><img width="1080" height="607" src="assets/conrad/global-pakistan-2022.webp" alt="A flood-submerged village in Sindh, Pakistan, in 2022." data-alt="2022 年巴基斯坦信德省被洪水淹没的村庄。"></div><figcaption><strong data-zh="2022 · 巴基斯坦信德省：被洪水淹没的村庄">2022 · Sindh, Pakistan: a village submerged by floods</strong><span data-zh="图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。">Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.</span><small><a href="https://commons.wikimedia.org/wiki/File:Flood_in_Sindh_2022.jpg" target="_blank" rel="noopener noreferrer" data-zh="查看 Wikimedia Commons 原图来源">View the Wikimedia Commons source</a></small></figcaption></figure>
@@ -445,40 +458,31 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  </figure>
  <div class="field-gallery">
   <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Along the street" data-label="放大照片：沿街商铺">
-    <img loading="lazy" decoding="async" width="792" height="594" src="assets/conrad/field-street.webp" alt="The group stands by the road in front of several storefronts, some with their shutters down." data-alt="团队站在几家相邻的店铺前，部分店铺的卷帘门落下。">
-   </button>
-   <figcaption><strong data-zh="沿街商铺">Along the street</strong> <span data-zh="团队在沿街的店铺前驻足。">Our team stopped outside a row of shops.</span></figcaption>
-  </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Inside a pharmacy" data-label="放大照片：药店">
-    <img loading="lazy" decoding="async" width="1200" height="900" src="assets/conrad/field-pharmacy.webp" alt="Team members stand between the counter and shelves of medicine, facing the staff." data-alt="队员站在柜台和药品货架之间，面向店内人员。">
-   </button>
-   <figcaption><strong data-zh="药店">Inside a pharmacy</strong> <span data-zh="团队在柜台前与店内人员交流。">We spoke with staff at the counter.</span></figcaption>
-  </figure>
-  <figure class="still">
    <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Lu Village clinic, Shika" data-label="放大照片：石卡镇陆村卫生室">
     <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/field-clinic.webp" alt="Students hold interview notes around a desk. The prototype sits beside them." data-alt="学生手持访谈记录围坐在桌旁，身边放着退潮一号样机。">
    </button>
-   <figcaption><strong data-zh="石卡镇陆村卫生室">Lu Village clinic, Shika</strong> <span data-zh="我们向医务人员了解清淤时的感染风险。">We asked health workers about infection risks during cleanup.</span></figcaption>
+   <figcaption data-zh="石卡镇陆村卫生室交流">Visit to Lu Village clinic</figcaption>
   </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Residential doorway" data-label="放大照片：住宅门口">
-    <img loading="lazy" decoding="async" width="1080" height="810" src="assets/conrad/door-waterline.webp" alt="A dark, uneven line runs across the wooden doors. The wood below it is lighter." data-alt="深色水痕横贯两扇木门，水痕下方的木板颜色较浅。">
+  <figure class="film">
+   <button type="button" data-video="assets/conrad/field-videos/masked/clip-1.mp4" aria-haspopup="dialog" aria-label="Play 5-second video: Underground garage visit" data-label="播放 5 秒短片：地下车库走访">
+    <img loading="lazy" decoding="async" width="960" height="540" src="assets/conrad/field-videos/masked/clip-1.webp" alt="The team visits the entrance to an underground garage." data-alt="队员走访地下车库入口。">
+    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg><span class="clip-time" aria-hidden="true">0:05</span>
    </button>
-   <figcaption><strong data-zh="住宅门口">Residential doorway</strong> <span data-zh="两扇木门上，水位线高过了门把手。">A flood mark crosses both doors above the handles.</span></figcaption>
+   <figcaption><span class="clip-caption" data-zh="地下车库走访">Underground garage visit</span></figcaption>
   </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Warehouse entrance" data-label="放大照片：仓库入口">
-    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/warehouse-mud.webp" alt="Bent metal and muddy goods are piled under a partly open roller shutter." data-alt="半开的卷帘门下堆着弯曲的金属和沾满泥的物品。">
+  <figure class="film">
+   <button type="button" data-video="assets/conrad/field-videos/masked/clip-4.mp4" aria-haspopup="dialog" aria-label="Play 5-second video: Outdoor conversation" data-label="播放 5 秒短片：户外交流">
+    <img loading="lazy" decoding="async" width="960" height="540" src="assets/conrad/field-videos/masked/clip-4.webp" alt="Team members listen to a speaker outside a building." data-alt="队员在楼外与现场人员交流。">
+    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg><span class="clip-time" aria-hidden="true">0:05</span>
    </button>
-   <figcaption><strong data-zh="仓库入口">Warehouse entrance</strong> <span data-zh="杂物之间只剩一条覆着淤泥的窄道。">Mud covers the narrow path between piles of debris.</span></figcaption>
+   <figcaption><span class="clip-caption" data-zh="户外交流">Outdoor conversation</span></figcaption>
   </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo: Damaged wall" data-label="放大照片：受损墙面">
-    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/field-wall.webp" alt="Several team members face a stained wall. One bends down to inspect the lower part." data-alt="几位队员背对镜头，其中一人弯腰查看墙面下方的痕迹。">
+  <figure class="film">
+   <button type="button" data-video="assets/conrad/field-videos/masked/clip-404.mp4" aria-haspopup="dialog" aria-label="Play 5-second video: Team outside Guigang CDC" data-label="播放 5 秒短片：贵港疾控门口合影">
+    <img loading="lazy" decoding="async" width="960" height="540" src="assets/conrad/field-videos/masked/clip-404.webp" alt="Team members pose outside the Guigang Center for Disease Control and Prevention." data-alt="队员在贵港市疾病预防控制中心门口合影。">
+    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg><span class="clip-time" aria-hidden="true">0:05</span>
    </button>
-   <figcaption><strong data-zh="受损墙面">Damaged wall</strong> <span data-zh="队员俯身查看墙面上的污痕和剥落处。">We examined the stains and peeling plaster up close.</span></figcaption>
+   <figcaption><span class="clip-caption" data-zh="贵港疾控门口合影">Team outside Guigang CDC</span></figcaption>
   </figure>
  </div>
 </section>
@@ -487,7 +491,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 
 </main>
 <footer><div class="frame row">
- <a class="brand" href="preview.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <a class="brand" href="preview.html"><img class="mark" src="assets/conrad/brand/mark.webp" alt="" width="783" height="351"><span data-zh="退潮一号">Recede One</span></a>
  <small data-zh="学生创新项目 · 康莱德挑战赛 2026–27">Student project · Conrad Challenge 2026–27</small>
  <a class="link" href="#top"><span data-zh="回到顶部">Back to top</span><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
 </div></footer>
@@ -609,14 +613,33 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  if(savedLanguage==='en'||savedLanguage==='zh-CN')applyLanguage(savedLanguage);else applyLanguage(document.documentElement.lang);
 
  // One lightbox implementation for the media actually present on this page.
- const films=$$('.film button');let film=0;videoNav.forEach(button=>button.hidden=true);
+ const films=$$('.film button[data-video]');let film=0;videoNav.forEach(button=>button.hidden=true);
  function openMedia(node,text){if(!viewer||!media)return;const photo=node.tagName==='IMG';media.replaceChildren(node);$('#caption')?.replaceChildren(text);if(retry)retry.hidden=true;videoNav.forEach(button=>button.hidden=photo||films.length<2);if(!viewer.open)viewer.showModal()}
  function setZoom(large){media?.classList.toggle('large',large);media?.querySelector('img')?.setAttribute('aria-pressed',large);if(media){media.scrollLeft=(media.scrollWidth-media.clientWidth)/2;media.scrollTop=(media.scrollHeight-media.clientHeight)/2}}
  function enlarge(image,description){if(!image)return;const detail=new Image();detail.src=image.src;detail.alt=image.alt;detail.tabIndex=0;detail.setAttribute('role','button');detail.setAttribute('aria-label',isChinese()?'缩放图片':'Zoom image');detail.onclick=()=>setZoom(!media.classList.contains('large'));detail.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();detail.click()}};const caption=document.createDocumentFragment();if(description)caption.append(...description.cloneNode(true).childNodes);openMedia(detail,caption);setZoom(false)}
  $$('.still button').forEach(button=>button.onclick=()=>enlarge(button.querySelector('img'),button.nextElementSibling));
  if(product&&heroCaption){$('.tag')?.addEventListener('click',()=>enlarge(product,heroCaption));product.onclick=()=>enlarge(product,heroCaption)}
- function play(index){if(!films.length)return;film=(index+films.length)%films.length;const button=films[film],poster=button.querySelector('img');if(!poster)return;const video=document.createElement('video');video.setAttribute('aria-label',poster.alt);video.controls=true;video.setAttribute('controlslist','nofullscreen');video.playsInline=true;video.muted=true;video.loop=true;video.poster=poster.src;video.src=button.dataset.video;const type=button.parentElement.querySelector('.media-type span')?.textContent||'';openMedia(video,`${type} · ${button.parentElement.querySelector('h3')?.textContent||''}`);if(retry){retry.href=video.src;video.play().catch(()=>{if(video.isConnected)retry.hidden=false})}else video.play().catch(()=>{})}
- films.forEach((button,i)=>button.onclick=()=>play(i));$('#simulation')?.addEventListener('click',()=>play(2));videoNav.forEach((button,i)=>button.onclick=()=>play(film+(i?'1':'-1')));
+ function play(index){
+   if(!films.length)return;
+   film=(index+films.length)%films.length;
+   const button=films[film],poster=button.querySelector('img');
+   const video=document.createElement('video');
+   video.setAttribute('aria-label',poster.alt);
+   video.controls=true;
+   video.setAttribute('controlslist','nofullscreen');
+   video.preload='none';
+   video.muted=true;
+   video.playsInline=true;
+   video.loop=true;
+   video.poster=poster.src;
+   video.src=button.dataset.video;
+   media.querySelector('video')?.pause();
+   openMedia(video,button.closest('figure').querySelector('.clip-caption').textContent);
+   retry.href=video.src;
+   video.play().catch(()=>{if(video.isConnected)retry.hidden=false});
+ }
+ films.forEach((button,i)=>button.onclick=()=>play(i));
+ videoNav.forEach(button=>button.onclick=()=>play(film+(button.classList.contains('prev')?-1:1)));
  if(viewer){$('#dismiss')?.addEventListener('click',()=>viewer.close());viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});viewer.addEventListener('close',()=>{media?.querySelector('video')?.pause();media?.replaceChildren();setZoom(false);heroController?.refresh()})}
 
  const share=$('#share');if(share)share.onclick=async()=>{const status=$('#status'),url=location.href.split('#')[0];try{await navigator.clipboard.writeText(url);if(status)status.textContent=isChinese()?'项目链接已复制':'Project link copied'}catch{if(status)status.textContent=url}};
