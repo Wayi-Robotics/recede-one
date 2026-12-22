@@ -153,7 +153,7 @@ html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
 .global-grid figure,.world-card{min-width:0}.story-image{border-radius:14px;overflow:hidden;background:var(--wash)}
 .story-image img{aspect-ratio:16/10;object-fit:cover}.story-image figcaption{padding-right:5px}
 .world-card{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,42px)}
-.world-card .story-image img{aspect-ratio:4/3}.world-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.world-head h3{font-size:clamp(20px,1.8vw,28px)}
+.world-card .story-image :is(img,video){aspect-ratio:16/9;object-fit:cover}.world-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.world-head h3{font-size:clamp(20px,1.8vw,28px)}
 .world-controls{display:flex;gap:7px}.world-controls button{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}.world-controls button:hover{color:var(--blue);border-color:var(--blue)}.world-controls svg{width:16px;height:16px}.world-controls .prev svg{transform:rotate(180deg)}
 .world-dots{display:flex;align-items:center;gap:8px;margin-top:18px}.world-dots button{width:8px;height:8px;border-radius:50%;background:#b8c6d5}.world-dots button[aria-current=true]{background:var(--blue);width:22px;border-radius:5px}.world-dots button:focus-visible{outline-offset:4px}
 .world-note{font-size:12px;color:var(--muted);margin-top:12px}
@@ -471,9 +471,16 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   </figure>
    </div>
    <div class="world-card">
-    <div class="world-head"><h3 data-zh="世界各地的洪灾">Floods around the world</h3><div class="world-controls"><button class="prev" type="button" aria-label="Previous flood case" data-label="上一张洪灾案例"><svg class="icon"><use href="#arrow"/></svg></button><button class="world-next" type="button" aria-label="Next flood case" data-label="下一张洪灾案例"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
-    <figure class="world-slide"><div class="story-image"><img width="1080" height="607" src="assets/conrad/global-pakistan-2022.webp" alt="A flood-submerged village in Sindh, Pakistan, in 2022." data-alt="2022 年巴基斯坦信德省被洪水淹没的村庄。"></div><figcaption><strong data-zh="2022 · 巴基斯坦信德省：被洪水淹没的村庄">2022 · Sindh, Pakistan: a village submerged by floods</strong><span data-zh="图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。">Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.</span><small><a href="https://commons.wikimedia.org/wiki/File:Flood_in_Sindh_2022.jpg" target="_blank" rel="noopener noreferrer" data-zh="查看 Wikimedia Commons 原图来源">View the Wikimedia Commons source</a></small></figcaption></figure>
-    <div class="world-dots"><button type="button" aria-current="true" aria-label="Flood case 1" data-label="洪灾案例 1"></button></div><button class="world-pause link" type="button" aria-pressed="false" data-label="暂停轮播"><span data-zh="不自动轮播">No auto-advance</span></button><p class="world-note" data-zh="目前仅使用一张已在本地的案例图；没有来源明确的其他全球照片，因此不虚构或补用无来源图片。">Only one local case is included for now; no other global photos are used without a verified source.</p>
+    <div class="world-head"><h3 data-zh="世界各地的洪灾与清淤">Floods &amp; cleanup around the world</h3><div class="world-controls"><button class="prev" type="button" aria-label="Previous flood case" data-label="上一段洪灾清淤画面"><svg class="icon"><use href="#arrow"/></svg></button><button class="world-next" type="button" aria-label="Next flood case" data-label="下一段洪灾清淤画面"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
+    <figure class="world-slide">
+     <div class="story-image"><video id="world-video" muted playsinline preload="metadata" poster="assets/conrad/flood-carousel/flood-aerial.webp" aria-label="Flood and cleanup documentary clip" data-label="洪灾与清淤资料动态画面"><source src="assets/conrad/flood-carousel/flood-aerial.mp4" type="video/mp4"></video></div>
+     <figcaption><strong id="world-caption" data-zh="全球洪涝 · 聚落与农田被淹没">Global floods · Communities and farmland submerged</strong><span id="world-counter">01 / 06</span></figcaption>
+    </figure>
+    <div class="world-dots" aria-label="Flood clip selector" data-label="洪灾清淤轮播指示器">
+     <button type="button" aria-current="true" aria-label="Flood clip 1" data-label="洪灾清淤画面 1"></button><button type="button" aria-current="false" aria-label="Flood clip 2" data-label="洪灾清淤画面 2"></button><button type="button" aria-current="false" aria-label="Flood clip 3" data-label="洪灾清淤画面 3"></button><button type="button" aria-current="false" aria-label="Flood clip 4" data-label="洪灾清淤画面 4"></button><button type="button" aria-current="false" aria-label="Flood clip 5" data-label="洪灾清淤画面 5"></button><button type="button" aria-current="false" aria-label="Flood clip 6" data-label="洪灾清淤画面 6"></button>
+    </div>
+    <button class="world-pause link" type="button" aria-pressed="false" data-label="暂停自动轮播"><span data-zh="暂停轮播">Pause autoplay</span></button>
+    <p class="world-note" data-zh="团队提供的洪涝与清淤资料剪辑，用于说明灾情与人工清淤场景，非 RECEDE ONE 项目实拍或产品作业演示。">Documentary footage supplied by the team to illustrate floods and manual cleanup; not Recede One field tests or product demonstrations.</p>
    </div>
   </div>
   <div class="death-data"><div class="death-data-head"><h3 data-zh="报告死亡 · 洪灾比较">Reported deaths · flood comparison</h3><span data-zh="CRED / EM-DAT 2024 年度报告 · Human Impact: Total Deaths · Fig. 3">CRED / EM-DAT 2024 Annual Report · Human Impact: Total Deaths · Fig. 3</span></div><div class="death-bars"><div class="death-bar"><strong>5,883</strong><p data-zh="2024 年洪灾报告死亡">Reported flood deaths, 2024</p><div class="bar-track"><div class="bar-fill"></div></div></div><div class="death-bar"><strong>5,570</strong><p data-zh="2004–2023 年洪灾报告死亡年均值">Annual average reported flood deaths, 2004–2023</p><div class="bar-track"><div class="bar-fill"></div></div></div></div><div class="death-source"><a href="https://files.emdat.be/reports/2024_EMDAT_report.pdf" target="_blank" rel="noopener noreferrer" data-zh="来源：CRED / EM-DAT 2024 年度报告（PDF）">Source: CRED / EM-DAT 2024 Annual Report (PDF)</a><span data-zh="报告死亡含确认死亡与推定死亡。">Reported deaths include confirmed and estimated deaths.</span></div><p class="causal-note" data-zh="这些是灾害相关死亡，不是清淤专项死亡。清淤过程中的伤害与感染风险尚缺统一统计。">These are disaster-related deaths, not cleanup-specific deaths. Injuries and infection risks during cleanup do not yet have a unified statistic.</p></di
@@ -643,14 +650,53 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  const spray=$('#spray'),sprayToggle=$('#spray-toggle');
  if(spray&&sprayToggle)sprayToggle.onclick=()=>{const enabled=spray.classList.toggle('on');sprayToggle.setAttribute('aria-pressed',enabled)};
 
- // Story-only global case and risk-pathway controls.
- const worldSlideEl=$('.world-slide');
+ // Story-only flood/cleanup carousel and risk-pathway controls.
+ const worldSlideEl=$('.world-slide'),worldVideo=$('#world-video'),worldPause=$('.world-pause');
  let showWorld=()=>{};
- if(worldSlideEl){
-   const worldSlides=[{en:'2022 · Sindh, Pakistan: a village submerged by floods',zh:'2022 · 巴基斯坦信德省：被洪水淹没的村庄',alt:'A flood-submerged village in Sindh, Pakistan, in 2022.',altzh:'2022 年巴基斯坦信德省被洪水淹没的村庄。',source:'Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.',sourcezh:'图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。',src:'assets/conrad/global-pakistan-2022.webp'}];
-   let worldSlide=0;
-   showWorld=i=>{worldSlide=(i+worldSlides.length)%worldSlides.length;const x=worldSlides[worldSlide],im=$('.world-slide img'),strong=$('.world-slide strong'),source=$('.world-slide figcaption span');im.src=x.src;im.alt=isChinese()?x.altzh:x.alt;strong.textContent=isChinese()?x.zh:x.en;source.textContent=isChinese()?x.sourcezh:x.source;$$('.world-dots button').forEach((b,n)=>b.setAttribute('aria-current',n===worldSlide))};
-   $('.world-controls .prev')?.addEventListener('click',()=>showWorld(worldSlide-1));$('.world-controls .world-next')?.addEventListener('click',()=>showWorld(worldSlide+1));
+ if(worldSlideEl&&worldVideo){
+   const worldSlides=[
+    {src:'flood-aerial',zh:'全球洪涝 · 聚落与农田被淹没',en:'Global floods · Communities and farmland submerged'},
+    {src:'flooded-street',zh:'城市内涝 · 道路被浑浊洪水覆盖',en:'Urban flooding · Streets covered by muddy water'},
+    {src:'indoor-silt',zh:'灾后室内 · 淤泥与漂浮杂物残留',en:'After the flood · Silt and debris remain indoors'},
+    {src:'mud-rescue',zh:'灾后救援 · 在泥沼中转运受困人员',en:'Disaster response · Rescue through deep mud'},
+    {src:'street-rinse',zh:'清淤冲洗 · 人工高压水枪作业',en:'Manual cleanup · High-pressure street rinsing'},
+    {src:'manual-clearing',zh:'集中清淤 · 多人协同铲除淤泥',en:'Coordinated cleanup · Crews shoveling silt by hand'}
+   ];
+   const worldDots=$$('.world-dots button'),worldCaption=$('#world-caption'),worldCounter=$('#world-counter');
+   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+   let worldSlide=0,worldPaused=reducedMotion.matches,worldVisible=true,worldFallback=0;
+   function updateWorldPause(){
+    worldPause?.setAttribute('aria-pressed',worldPaused);
+    const label=worldPause?.querySelector('span');
+    if(label)label.textContent=isChinese()?(worldPaused?'播放轮播':'暂停轮播'):(worldPaused?'Play autoplay':'Pause autoplay');
+   }
+   function playWorld(){
+    clearTimeout(worldFallback);
+    if(worldPaused||document.hidden||!worldVisible){worldVideo.pause();return}
+    worldVideo.play().catch(()=>{worldFallback=setTimeout(()=>showWorld(worldSlide+1),3000)});
+   }
+   showWorld=i=>{
+    worldSlide=(i+worldSlides.length)%worldSlides.length;
+    const x=worldSlides[worldSlide];
+    clearTimeout(worldFallback);worldVideo.pause();
+    worldVideo.poster=`assets/conrad/flood-carousel/${x.src}.webp`;
+    worldVideo.src=`assets/conrad/flood-carousel/${x.src}.mp4`;
+    worldVideo.setAttribute('aria-label',isChinese()?x.zh:x.en);
+    worldCaption.textContent=isChinese()?x.zh:x.en;
+    worldCounter.textContent=`${String(worldSlide+1).padStart(2,'0')} / ${String(worldSlides.length).padStart(2,'0')}`;
+    worldDots.forEach((b,n)=>b.setAttribute('aria-current',n===worldSlide));
+    updateWorldPause();worldVideo.load();playWorld();
+   };
+   worldVideo.addEventListener('ended',()=>showWorld(worldSlide+1));
+   worldVideo.addEventListener('error',()=>{clearTimeout(worldFallback);worldFallback=setTimeout(()=>showWorld(worldSlide+1),3000)});
+   worldDots.forEach((b,n)=>b.addEventListener('click',()=>showWorld(n)));
+   $('.world-controls .prev')?.addEventListener('click',()=>showWorld(worldSlide-1));
+   $('.world-controls .world-next')?.addEventListener('click',()=>showWorld(worldSlide+1));
+   worldPause?.addEventListener('click',()=>{worldPaused=!worldPaused;updateWorldPause();playWorld()});
+   document.addEventListener('visibilitychange',playWorld);
+   if('IntersectionObserver'in window)new IntersectionObserver(entries=>{worldVisible=entries[0].isIntersecting;playWorld()},{threshold:.15}).observe(worldSlideEl);
+   reducedMotion.addEventListener?.('change',event=>{worldPaused=event.matches;updateWorldPause();playWorld()});
+   updateWorldPause();showWorld(0);
  }
  const riskToggle=$('#risk-toggle'),riskDrawing=$('#risk-drawing');
  if(riskToggle&&riskDrawing)riskToggle.onclick=()=>{const on=riskDrawing.classList.toggle('playing');riskToggle.setAttribute('aria-pressed',on);const label=riskToggle.querySelector('span');if(label)label.textContent=isChinese()?(on?'停止风险路径':'播放风险路径'):(on?'Pause pathway':'Play pathway')};
