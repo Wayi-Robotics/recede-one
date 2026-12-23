@@ -1,0 +1,962 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RECEDE ONE · 工作原理动画选稿</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#102540;font:16px/1.55 system-ui,sans-serif}header,main,nav div{width:min(1320px,95%);margin:auto}header{padding:36px 10px 18px}header img{width:62px;vertical-align:middle;margin-right:16px}header b{font-size:13px;letter-spacing:.08em}h1{font-size:clamp(27px,4vw,48px);margin:18px 0 6px;letter-spacing:-.04em}p{margin:0;color:#485f78}nav{position:sticky;top:0;background:#f1f5faf5;z-index:2;border-bottom:1px solid #dce5f0}nav div,.bar{display:flex;gap:6px;align-items:center}nav div{padding:10px 0}button,a{font:inherit;font-weight:600;border:0;cursor:pointer;border-radius:11px;background:white;color:#16406c;padding:10px 15px;text-decoration:none}nav a[aria-current],button.on{background:#05f;color:white}section{scroll-margin-top:92px;padding-bottom:52px}h2{font-size:clamp(23px,3vw,32px);margin:30px 8px 5px}section p{margin:0 8px 18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:white;min-width:0;border-radius:20px;overflow:hidden;box-shadow:0 4px 22px #1333540a;border:1px solid #dee7f2}.bar{padding:12px 14px;border-bottom:1px solid #edf2f9}.bar b{margin-right:auto;color:#05f;font-size:20px}.bar button{background:#eef4fc;font-size:14px}.bar button.on{background:#05f}iframe{width:100%;border:none;display:block}footer{position:sticky;bottom:0;padding:12px 16px;background:#102540;color:white;text-align:center;font-size:14px;z-index:2}footer button{font-size:13px;padding:6px 10px;margin-left:12px} @media(max-width:900px){.pair{grid-template-columns:1fr}nav a{flex:1;font-size:14px;text-align:center;padding:9px 0}header{padding-top:20px}footer{font-size:12px;padding:9px 2px}header b{font-size:11px}}article{container-type:inline-size}iframe{height:calc(100cqw + 180px)}#m4 iframe{height:calc(105cqw + 300px)}#m5 iframe,#m6 iframe{height:calc(80cqw + 240px)}@media(min-width:901px){header,main,nav div{max-width:1080px}}</style>
+<header><img src="assets/conrad/brand/mark.webp" alt=""><b>RECEDE ONE　/　团队选稿</b><h1>工作原理动画对比</h1><p>每组试一试 A、B 两版，选出更容易看懂的一版。所有场景均为原理示意，数值和动作不代表实测结果。</p></header>
+<nav><div></div></nav><main><section id="m3" data-tab="智能感知"><h2>03　智能感知</h2><p>切换正常和预警，比较 A 的芯片脉冲和 B 的 11 项输出指示。</p><div class="pair"><article><div class="bar"><b>03A</b><button data-pick="03A" aria-pressed="false">选 A</button></div><iframe title="智能感知 03A" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;传感器汇流&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#123e70;font:14px system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:14px;--signal:#008bc9;--wash:#e2f6ff}
+main.warn{--signal:#e65324;--wash:#fff0e5}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:7px}
+h2{font-size:20px;margin:0;letter-spacing:1px}
+small{color:#6484a5;font-size:12px}
+output{font-weight:700;color:var(--signal);background:var(--wash);padding:7px 12px;border-radius:20px;transition:.4s}
+svg{display:block;width:100%;margin:8px 0;font:15px system-ui;fill:#174d83;text-anchor:middle}
+.line{fill:none;stroke:#397cb7;stroke-width:1.6;stroke-linejoin:round}
+.flow{fill:none;stroke:#009fe5;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 12;animation:run 1.2s linear infinite}
+.gas{stroke:var(--signal);transition:stroke .5s}
+.ink{fill:var(--signal);transition:fill .5s}
+.wash{fill:var(--wash);transition:fill .5s}
+.warn .gas{animation-duration:.45s}
+@keyframes run{to{stroke-dashoffset:-45}}
+@keyframes pulse{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.7)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s infinite}
+.warn .pulse{animation-duration:.85s}
+#cloud{opacity:0;transition:opacity .6s}
+.warn #cloud{opacity:1}
+button{font:600 14px system-ui;border:1px solid #b5d5ed;background:#fff;color:#185489;border-radius:9px;padding:11px 4px;flex:1;cursor:pointer;transition:.3s}
+button[aria-pressed=true]{color:white;background:var(--signal);border-color:var(--signal)}
+button:last-child{flex:.65}
+button:active{transform:scale(.96)}
+footer{margin-top:12px;font-size:12px;color:#587a99}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;div&gt;&lt;h2&gt;传感器汇流&lt;/h2&gt;&lt;small&gt;室内清淤机器人 · 空气感知&lt;/small&gt;&lt;/div&gt;&lt;output aria-live=&quot;polite&quot;&gt;● 正常采集&lt;/output&gt;&lt;/header&gt;
+&lt;svg viewBox=&quot;0 0 360 365&quot; role=&quot;img&quot; aria-label=&quot;三组传感器将空气数据传给机器人内部的ESP32-S3，处理十一项读数或衍生指标&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;16&quot; height=&quot;16&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M0 16V0H16&quot; fill=&quot;none&quot; stroke=&quot;#e4f1fb&quot;/&gt;&lt;/pattern&gt;
+&lt;g id=&quot;sensor&quot;&gt;
+&lt;rect x=&quot;-27&quot; y=&quot;-17&quot; width=&quot;54&quot; height=&quot;34&quot; rx=&quot;8&quot; fill=&quot;white&quot; stroke=&quot;#4287bf&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;circle r=&quot;12&quot; fill=&quot;#e3f4ff&quot; stroke=&quot;#4287bf&quot;/&gt;
+&lt;path d=&quot;M-6-5H6M-8 0H8M-6 5H6&quot; class=&quot;line&quot;/&gt;
+&lt;circle cx=&quot;20&quot; cy=&quot;-10&quot; r=&quot;2.5&quot; fill=&quot;#009fe5&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;wheel&quot;&gt;
+&lt;rect width=&quot;25&quot; height=&quot;62&quot; rx=&quot;9&quot; fill=&quot;#174b80&quot;/&gt;
+&lt;path d=&quot;M4 9H21M4 20H21M4 31H21M4 42H21M4 53H21&quot; stroke=&quot;#78b7e6&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;/g&gt;
+&lt;/defs&gt;
+&lt;rect y=&quot;3&quot; width=&quot;360&quot; height=&quot;358&quot; rx=&quot;16&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;g fill=&quot;none&quot; stroke=&quot;#cde5f8&quot; stroke-dasharray=&quot;4 5&quot;&gt;
+&lt;circle cx=&quot;180&quot; cy=&quot;218&quot; r=&quot;137&quot;/&gt;
+&lt;circle cx=&quot;180&quot; cy=&quot;218&quot; r=&quot;121&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;cloud&quot; fill=&quot;#ffceb5&quot;&gt;
+&lt;ellipse cx=&quot;290&quot; cy=&quot;54&quot; rx=&quot;53&quot; ry=&quot;21&quot;/&gt;
+&lt;circle cx=&quot;278&quot; cy=&quot;44&quot; r=&quot;19&quot;/&gt;&lt;circle cx=&quot;314&quot; cy=&quot;48&quot; r=&quot;17&quot;/&gt;
+&lt;/g&gt;
+&lt;g font-weight=&quot;600&quot;&gt;
+&lt;text x=&quot;55&quot; y=&quot;25&quot;&gt;温湿度&lt;/text&gt;&lt;text x=&quot;180&quot; y=&quot;25&quot;&gt;氧气&lt;/text&gt;&lt;text x=&quot;305&quot; y=&quot;25&quot; class=&quot;ink&quot;&gt;气体&lt;/text&gt;
+&lt;/g&gt;
+&lt;g class=&quot;flow&quot;&gt;
+&lt;path d=&quot;M27 39Q28 56 55 67M55 36V67M83 39Q82 56 55 67&quot;/&gt;
+&lt;path d=&quot;M152 39Q153 56 180 67M180 36V67M208 39Q207 56 180 67&quot;/&gt;
+&lt;/g&gt;
+&lt;path class=&quot;flow gas&quot; d=&quot;M277 39Q278 56 305 67M305 36V67M333 39Q332 56 305 67&quot;/&gt;
+&lt;use href=&quot;#sensor&quot; x=&quot;55&quot; y=&quot;82&quot;/&gt;&lt;use href=&quot;#sensor&quot; x=&quot;180&quot; y=&quot;82&quot;/&gt;&lt;use href=&quot;#sensor&quot; x=&quot;305&quot; y=&quot;82&quot;/&gt;
+&lt;circle cx=&quot;305&quot; cy=&quot;82&quot; r=&quot;12&quot; class=&quot;gas pulse&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;g class=&quot;line&quot;&gt;
+&lt;path d=&quot;M55 99V119L125 171M180 99V170M305 99V119L235 171&quot; stroke=&quot;#b5daef&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;path d=&quot;M113 139H247L272 166V285L244 313H116L88 285V166Z&quot; fill=&quot;#d6edff&quot;/&gt;
+&lt;path d=&quot;M111 151H249L260 169V280L239 300H121L100 280V169Z&quot; fill=&quot;white&quot;/&gt;
+&lt;/g&gt;
+&lt;use href=&quot;#wheel&quot; x=&quot;74&quot; y=&quot;157&quot;/&gt;&lt;use href=&quot;#wheel&quot; x=&quot;261&quot; y=&quot;157&quot;/&gt;
+&lt;use href=&quot;#wheel&quot; x=&quot;74&quot; y=&quot;232&quot;/&gt;&lt;use href=&quot;#wheel&quot; x=&quot;261&quot; y=&quot;232&quot;/&gt;
+&lt;path class=&quot;flow&quot; d=&quot;M55 99V119L128 175V195H145M180 99V192&quot;/&gt;
+&lt;path class=&quot;flow gas&quot; d=&quot;M305 99V119L232 175V195H215&quot;/&gt;
+&lt;g transform=&quot;translate(180 219)&quot;&gt;
+&lt;circle r=&quot;62&quot; class=&quot;wash&quot;/&gt;
+&lt;g id=&quot;ticks&quot;&gt;&lt;/g&gt;
+&lt;rect x=&quot;-44&quot; y=&quot;-27&quot; width=&quot;88&quot; height=&quot;54&quot; rx=&quot;7&quot; fill=&quot;#123f76&quot;/&gt;
+&lt;text y=&quot;-4&quot; fill=&quot;white&quot; font-size=&quot;14&quot; font-weight=&quot;700&quot;&gt;ESP32-S3&lt;/text&gt;
+&lt;text y=&quot;16&quot; fill=&quot;#bfeaff&quot; font-size=&quot;13&quot;&gt;11 项处理&lt;/text&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M180 247V289&quot; class=&quot;flow gas&quot;/&gt;
+&lt;rect x=&quot;146&quot; y=&quot;284&quot; width=&quot;68&quot; height=&quot;12&quot; rx=&quot;6&quot; class=&quot;ink&quot;/&gt;
+&lt;g class=&quot;line&quot;&gt;
+&lt;path d=&quot;M130 313V330H230V313&quot; fill=&quot;#c8e5fc&quot;/&gt;
+&lt;path d=&quot;M94 321L117 312V326H243V312L266 321V342H94Z&quot; fill=&quot;#edf8ff&quot;/&gt;
+&lt;path d=&quot;M105 335H255&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M36 351Q55 343 77 351T119 351T161 351T203 351T245 351T287 351T329 351&quot; class=&quot;flow&quot; opacity=&quot;.6&quot;/&gt;
+&lt;/svg&gt;
+&lt;nav&gt;&lt;button aria-pressed=&quot;true&quot;&gt;正常采集&lt;/button&gt;&lt;button aria-pressed=&quot;false&quot;&gt;气体预警&lt;/button&gt;&lt;button&gt;↻ 重置&lt;/button&gt;&lt;/nav&gt;
+&lt;footer&gt;&lt;span&gt;三组采集 → 11 项读数或衍生指标&lt;/span&gt;&lt;span&gt;原理示意&lt;/span&gt;&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=s=&gt;document.querySelector(s),b=document.querySelectorAll(&#x27;button&#x27;);
+for(let i=0;i&lt;11;i++){
+let a=i*360/11;
+$(&#x27;#ticks&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,`&lt;rect transform=&quot;rotate(${a})&quot; x=&quot;-4&quot; y=&quot;-61&quot; width=&quot;8&quot; height=&quot;12&quot; rx=&quot;4&quot; class=&quot;ink&quot;&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;.18;1;.18&quot; dur=&quot;1.65s&quot; begin=&quot;${i*.15-1.65}s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/rect&gt;`)
+}
+function scene(w){
+$(&#x27;main&#x27;).classList.toggle(&#x27;warn&#x27;,w);
+$(&#x27;output&#x27;).textContent=w?&#x27;⚠ 气体预警&#x27;:&#x27;● 正常采集&#x27;;
+b[0].setAttribute(&#x27;aria-pressed&#x27;,!w);
+b[1].setAttribute(&#x27;aria-pressed&#x27;,w);
+$(&#x27;#ticks&#x27;).animate([{transform:&#x27;rotate(0deg)&#x27;},{transform:&#x27;rotate(360deg)&#x27;}],{duration:900,easing:&#x27;ease-out&#x27;})
+}
+b[0].onclick=()=&gt;scene(false);
+b[1].onclick=()=&gt;scene(true);
+b[2].onclick=()=&gt;{scene(false);$(&#x27;svg&#x27;).setCurrentTime(0);document.querySelectorAll(&#x27;.flow,.pulse&#x27;).forEach(e=&gt;e.getAnimations().forEach(a=&gt;a.currentTime=0))}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article><article><div class="bar"><b>03B</b><button data-pick="03B" aria-pressed="false">选 B</button></div><iframe title="智能感知 03B" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;指标面板&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#123e70;font-family:system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:14px;--signal:#008dcc;--mist:#dff5ff}
+main.warn{--signal:#e56428;--mist:#fff0de}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:7px}
+h2{font-size:21px;margin:0;letter-spacing:1px}
+small{font-size:11px;color:#6081a1}
+#status{font-size:13px;font-weight:700;color:var(--signal);background:var(--mist);padding:7px 11px;border-radius:20px;transition:.4s}
+svg{width:100%;display:block;margin:8px 0}
+text{font-family:inherit;fill:#174d82;text-anchor:middle;font-size:14px}
+.line{fill:none;stroke:#2366a4;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.flow{fill:none;stroke:var(--signal);stroke-width:3;stroke-dasharray:3 15;stroke-linecap:round;animation:flow 1.4s linear infinite;transition:stroke .5s}
+@keyframes flow{to{stroke-dashoffset:-72}}
+.signal{fill:var(--signal);transition:fill .5s}
+.mist{fill:var(--mist);transition:fill .6s}
+.warn .flow{animation-duration:.65s}
+#alarm{opacity:0;transition:opacity .5s}
+.warn #alarm{opacity:1}
+button{font:600 14px system-ui;flex:1;padding:11px 0;border:1px solid #b7d5ef;border-radius:9px;color:#175c99;background:#f4faff;cursor:pointer;transition:.25s}
+button[aria-pressed=true]{background:#116bc0;color:white;border-color:#116bc0}
+.warn button[aria-pressed=true]{background:#cc501b;border-color:#cc501b}
+button:last-child{flex:.7;background:white}
+button:active{transform:scale(.95)}
+p{text-align:center;font-size:11px;color:#6985a0;margin:10px 0 0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main id=&quot;panel&quot;&gt;
+&lt;header&gt;&lt;div&gt;&lt;h2&gt;指标面板&lt;/h2&gt;&lt;small&gt;室内清淤机器人 · 空气监测&lt;/small&gt;&lt;/div&gt;&lt;span id=&quot;status&quot; role=&quot;status&quot;&gt;● 正常监测&lt;/span&gt;&lt;/header&gt;
+&lt;svg viewBox=&quot;0 0 400 420&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; role=&quot;img&quot; aria-label=&quot;三组空气传感器采集数据，经ESP32-S3处理，输出十一项读数或衍生指标&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;20&quot; height=&quot;20&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M20 0H0V20&quot; fill=&quot;none&quot; stroke=&quot;#eaf3fb&quot;/&gt;&lt;/pattern&gt;
+&lt;g id=&quot;sensor&quot; class=&quot;line&quot;&gt;
+&lt;rect x=&quot;-35&quot; y=&quot;-17&quot; width=&quot;70&quot; height=&quot;34&quot; rx=&quot;8&quot; fill=&quot;#fff&quot;/&gt;
+&lt;rect x=&quot;-27&quot; y=&quot;-10&quot; width=&quot;35&quot; height=&quot;20&quot; rx=&quot;4&quot; fill=&quot;#d9edff&quot;/&gt;
+&lt;path d=&quot;M-20-5V5M-13-5V5M-6-5V5M1-5V5&quot;/&gt;
+&lt;circle cx=&quot;21&quot; r=&quot;5&quot; class=&quot;signal&quot; stroke=&quot;none&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;wheel&quot; class=&quot;line&quot;&gt;
+&lt;rect x=&quot;-13&quot; y=&quot;-28&quot; width=&quot;26&quot; height=&quot;56&quot; rx=&quot;9&quot; fill=&quot;#164c80&quot;/&gt;
+&lt;path d=&quot;M-9-18L9-12M-9-6L9 0M-9 6L9 12M-9 18L7 23&quot; stroke=&quot;#83bde9&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;/g&gt;
+&lt;path id=&quot;route&quot; d=&quot;M62 95V126Q62 144 80 144H151L180 173M200 95V173M338 95V126Q338 144 320 144H249L220 173&quot;/&gt;
+&lt;/defs&gt;
+&lt;rect width=&quot;400&quot; height=&quot;420&quot; rx=&quot;16&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;path class=&quot;mist&quot; d=&quot;M0 27Q60 0 118 25T238 24T400 20V62Q320 47 260 61T120 60T0 65Z&quot;/&gt;
+&lt;g id=&quot;air&quot;&gt;&lt;/g&gt;
+&lt;g font-weight=&quot;600&quot;&gt;
+&lt;text x=&quot;62&quot; y=&quot;25&quot;&gt;氧气&lt;/text&gt;
+&lt;text x=&quot;200&quot; y=&quot;25&quot;&gt;气体感知&lt;/text&gt;
+&lt;text x=&quot;338&quot; y=&quot;25&quot;&gt;温湿度&lt;/text&gt;
+&lt;/g&gt;
+&lt;g class=&quot;line&quot; stroke=&quot;#95c6ed&quot; stroke-dasharray=&quot;4 5&quot;&gt;
+&lt;path d=&quot;M62 36V60M200 36V60M338 36V60&quot;/&gt;
+&lt;/g&gt;
+&lt;use href=&quot;#sensor&quot; x=&quot;62&quot; y=&quot;78&quot;/&gt;
+&lt;use href=&quot;#sensor&quot; x=&quot;200&quot; y=&quot;78&quot;/&gt;
+&lt;use href=&quot;#sensor&quot; x=&quot;338&quot; y=&quot;78&quot;/&gt;
+&lt;g transform=&quot;translate(200 211)&quot;&gt;
+&lt;ellipse rx=&quot;139&quot; ry=&quot;107&quot; fill=&quot;#e8f4ff&quot; opacity=&quot;.65&quot;/&gt;
+&lt;use href=&quot;#wheel&quot; x=&quot;-108&quot; y=&quot;-27&quot;/&gt;
+&lt;use href=&quot;#wheel&quot; x=&quot;108&quot; y=&quot;-27&quot;/&gt;
+&lt;use href=&quot;#wheel&quot; x=&quot;-108&quot; y=&quot;43&quot;/&gt;
+&lt;use href=&quot;#wheel&quot; x=&quot;108&quot; y=&quot;43&quot;/&gt;
+&lt;g class=&quot;line&quot;&gt;
+&lt;path d=&quot;M-98-58L-66-83H66L98-58V59L66 86H-66L-98 59Z&quot; fill=&quot;#bddfff&quot;/&gt;
+&lt;path d=&quot;M-88-55L-61-74H61L88-55V52L62 74H-62L-88 52Z&quot; fill=&quot;#f6fbff&quot;/&gt;
+&lt;path d=&quot;M-76-29V43L-57 58H57L76 43V-29&quot; stroke=&quot;#9cc6e9&quot;/&gt;
+&lt;path d=&quot;M-51 74V89H-80V104H80V89H51V74&quot; fill=&quot;#cce8ff&quot;/&gt;
+&lt;path d=&quot;M-71 97H71&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;/g&gt;
+&lt;/g&gt;
+&lt;use href=&quot;#route&quot; fill=&quot;none&quot; stroke=&quot;#badcf5&quot; stroke-width=&quot;7&quot;/&gt;
+&lt;use href=&quot;#route&quot; class=&quot;flow&quot;/&gt;
+&lt;g class=&quot;line&quot;&gt;
+&lt;rect x=&quot;140&quot; y=&quot;168&quot; width=&quot;120&quot; height=&quot;84&quot; rx=&quot;13&quot; fill=&quot;#d2eaff&quot;/&gt;
+&lt;path d=&quot;M151 178H249V242H151Z&quot; fill=&quot;#155c9f&quot;/&gt;
+&lt;path d=&quot;M132 182H140M132 196H140M132 210H140M132 224H140M132 238H140M260 182H268M260 196H268M260 210H268M260 224H268M260 238H268&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;/g&gt;
+&lt;text x=&quot;200&quot; y=&quot;205&quot; style=&quot;fill:white;font-weight:700;font-size:17px&quot;&gt;ESP32-S3&lt;/text&gt;
+&lt;text x=&quot;200&quot; y=&quot;227&quot; style=&quot;fill:#d3f1ff&quot;&gt;融合处理&lt;/text&gt;
+&lt;g id=&quot;alarm&quot; class=&quot;line&quot; style=&quot;stroke:var(--signal)&quot; stroke-width=&quot;3&quot;&gt;
+&lt;path d=&quot;M105 120Q84 99 105 78M94 129Q63 99 94 69&quot; transform=&quot;translate(34 100)&quot;/&gt;
+&lt;path d=&quot;M295 120Q316 99 295 78M306 129Q337 99 306 69&quot; transform=&quot;translate(-34 100)&quot;/&gt;
+&lt;animate attributeName=&quot;stroke-opacity&quot; values=&quot;.25;1;.25&quot; dur=&quot;.85s&quot; repeatCount=&quot;indefinite&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M200 252V334&quot; stroke=&quot;white&quot; stroke-width=&quot;9&quot;/&gt;
+&lt;path d=&quot;M200 252V334&quot; class=&quot;flow&quot;/&gt;
+&lt;rect x=&quot;13&quot; y=&quot;330&quot; width=&quot;374&quot; height=&quot;81&quot; rx=&quot;13&quot; fill=&quot;white&quot; stroke=&quot;#b4d5ee&quot;/&gt;
+&lt;text x=&quot;200&quot; y=&quot;353&quot; font-weight=&quot;600&quot;&gt;11 项读数或衍生指标&lt;/text&gt;
+&lt;g id=&quot;outputs&quot;&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;footer&gt;
+&lt;button aria-pressed=&quot;true&quot;&gt;正常空气&lt;/button&gt;
+&lt;button aria-pressed=&quot;false&quot;&gt;气体预警&lt;/button&gt;
+&lt;button&gt;↻ 重置&lt;/button&gt;
+&lt;/footer&gt;
+&lt;p&gt;原理示意 · 光点表示数据流，不代表浓度&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),buttons=document.querySelectorAll(&#x27;button&#x27;);
+for(let i=0;i&lt;18;i++){
+let x=62+i%3*138,a=(i%6-2.5)*10;
+$(&#x27;air&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,`&lt;circle r=&quot;${2+i%3*.6}&quot; class=&quot;signal&quot;&gt;&lt;animateMotion path=&quot;M${x+a} 31 Q${x-a} 46 ${x} 60&quot; dur=&quot;1.7s&quot; begin=&quot;-${i*.29}s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;animate attributeName=&quot;opacity&quot; values=&quot;0;1;0&quot; dur=&quot;1.7s&quot; begin=&quot;-${i*.29}s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;`)
+}
+for(let i=0;i&lt;11;i++){
+$(&#x27;outputs&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,`&lt;g transform=&quot;translate(${40+i*32} 381)&quot;&gt;&lt;rect x=&quot;-12&quot; y=&quot;-15&quot; width=&quot;24&quot; height=&quot;30&quot; rx=&quot;6&quot; fill=&quot;#e7f4ff&quot;/&gt;&lt;circle r=&quot;6&quot; class=&quot;signal&quot;&gt;&lt;animate attributeName=&quot;r&quot; values=&quot;4;8;4&quot; dur=&quot;2.2s&quot; begin=&quot;${i*.13}s&quot; repeatCount=&quot;indefinite&quot;/&gt;&lt;/circle&gt;&lt;/g&gt;`)
+}
+function scene(w){
+$(&#x27;panel&#x27;).classList.toggle(&#x27;warn&#x27;,w);
+$(&#x27;status&#x27;).textContent=w?&#x27;▲ 气体预警&#x27;:&#x27;● 正常监测&#x27;;
+buttons[0].setAttribute(&#x27;aria-pressed&#x27;,!w);
+buttons[1].setAttribute(&#x27;aria-pressed&#x27;,w);
+[...$(&#x27;outputs&#x27;).children].forEach((g,i)=&gt;g.animate([{opacity:.12},{opacity:1}],{duration:550,delay:i*65,fill:&#x27;backwards&#x27;}));
+$(&#x27;air&#x27;).animate([{opacity:.1},{opacity:1}],600)
+}
+buttons[0].onclick=()=&gt;scene(false);
+buttons[1].onclick=()=&gt;scene(true);
+buttons[2].onclick=()=&gt;{document.querySelector(&#x27;svg&#x27;).setCurrentTime(0);scene(false)}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article></div></section><section id="m4" data-tab="五级净化"><h2>04　五级净化</h2><p>A 从底部进气，B 从顶部进气。启动抽吸，或逐级查看污染物去向。</p><div class="pair"><article><div class="bar"><b>04A</b><button data-pick="04A" aria-pressed="false">选 A</button></div><iframe title="五级净化 04A" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;五级排气净化塔&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;background:white;font:14px system-ui,sans-serif;color:#123e68}main{max-width:600px;margin:auto;padding:14px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}h2{font-size:20px;margin:0}small{color:#527795;font-size:12px}svg{display:block;width:100%;margin:8px 0}svg text{fill:#174974;font-family:inherit}.stage{cursor:pointer}.shell{fill:#f1f8ff;stroke:#91bce1;stroke-width:1.2;transition:.3s}.active .shell{fill:#d6f3ff;stroke:#0076db;stroke-width:2}.active .badge{fill:#0076db}.active .label{fill:#0076db}.badge{fill:#709abd}.line{fill:none;stroke:#397eaf;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.flow{stroke:#39b8e8;stroke-width:2;stroke-dasharray:5 9;fill:none;opacity:.65}button{font:600 14px inherit;font-family:inherit;font-size:14px;border:1px solid #b6d5ed;color:#116ab4;background:white;border-radius:9px;padding:11px 0;flex:1;cursor:pointer}button:first-child{background:#056ecb;color:white;border-color:#056ecb;flex:1.6}button:active{transform:scale(.97)}output{display:block;background:#eff7ff;min-height:58px;padding:10px 12px;border-left:3px solid #1584df;border-radius:5px;margin-bottom:12px;line-height:1.55;font-size:13px}footer{text-align:center;color:#607d96;font-size:11px;margin-top:12px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h2&gt;五级排气净化塔&lt;/h2&gt;&lt;small&gt;清淤机器人 · 气路剖面&lt;/small&gt;&lt;/header&gt;
+&lt;svg viewBox=&quot;0 0 360 414&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-label=&quot;抽吸排气从下向上依次穿过五级处理模块&quot;&gt;
+&lt;defs&gt;
+&lt;linearGradient id=&quot;tube&quot;&gt;&lt;stop stop-color=&quot;#cce7fc&quot;/&gt;&lt;stop offset=&quot;.45&quot; stop-color=&quot;white&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#d4ecff&quot;/&gt;&lt;/linearGradient&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;12&quot; height=&quot;12&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M12 0H0V12&quot; fill=&quot;none&quot; stroke=&quot;#eaf4fc&quot;/&gt;&lt;/pattern&gt;
+&lt;/defs&gt;
+&lt;rect width=&quot;360&quot; height=&quot;414&quot; rx=&quot;14&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;g class=&quot;line&quot;&gt;
+&lt;path d=&quot;M44 362V43Q44 30 57 30H78V12H116V30H136Q150 30 150 43V362Z&quot; fill=&quot;url(#tube)&quot;/&gt;
+&lt;path d=&quot;M63 362V384H128V362&quot; fill=&quot;#e4f3ff&quot;/&gt;
+&lt;path d=&quot;M87 24V4M81 10L87 4L93 10M106 24V4M100 10L106 4L112 10&quot; stroke=&quot;#0d91da&quot;/&gt;
+&lt;path d=&quot;M121 14H169&quot; stroke-dasharray=&quot;3 3&quot;/&gt;
+&lt;/g&gt;
+&lt;text x=&quot;176&quot; y=&quot;19&quot; font-size=&quot;13&quot;&gt;处理后排气&lt;/text&gt;
+&lt;g id=&quot;layers&quot;&gt;&lt;/g&gt;
+&lt;path class=&quot;flow&quot; id=&quot;stream&quot; d=&quot;M57 354V38M137 354V38&quot;/&gt;
+&lt;g id=&quot;dots&quot; pointer-events=&quot;none&quot;&gt;&lt;/g&gt;
+&lt;g class=&quot;line&quot;&gt;
+&lt;rect x=&quot;25&quot; y=&quot;373&quot; width=&quot;144&quot; height=&quot;32&quot; rx=&quot;12&quot; fill=&quot;#e4f3ff&quot;/&gt;
+&lt;path d=&quot;M15 397H25M15 397L5 405H26M73 390H157M150 385L157 390L150 395&quot;/&gt;
+&lt;circle cx=&quot;50&quot; cy=&quot;389&quot; r=&quot;12&quot; fill=&quot;white&quot;/&gt;
+&lt;g id=&quot;fan&quot; fill=&quot;#3596de&quot; stroke=&quot;none&quot;&gt;&lt;path id=&quot;blade&quot; d=&quot;M50 389Q38 384 47 379Q54 379 50 389&quot;/&gt;&lt;use href=&quot;#blade&quot; transform=&quot;rotate(120 50 389)&quot;/&gt;&lt;use href=&quot;#blade&quot; transform=&quot;rotate(240 50 389)&quot;/&gt;&lt;/g&gt;
+&lt;/g&gt;
+&lt;text x=&quot;181&quot; y=&quot;394&quot; font-size=&quot;14&quot; font-weight=&quot;bold&quot;&gt;抽吸风机排气&lt;/text&gt;
+&lt;/svg&gt;
+&lt;output id=&quot;info&quot; aria-live=&quot;polite&quot;&gt;从底部送入混合气流，观察不同污染物的去向。也可点选任一级查看。&lt;/output&gt;
+&lt;nav&gt;&lt;button id=&quot;play&quot;&gt;▶ 启动气流&lt;/button&gt;&lt;button id=&quot;next&quot;&gt;逐级看&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;重置&lt;/button&gt;&lt;/nav&gt;
+&lt;footer&gt;原理示意 · 仅降低部分污染物浓度，不代表完全净化&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),data=[
+[&#x27;气液除雾&#x27;,&#x27;液滴碰撞 · 汇流&#x27;,&#x27;雾滴撞上折流板，聚成较大的水滴后排出。&#x27;,&#x27;#00a9d4&#x27;],
+[&#x27;H13 颗粒过滤&#x27;,&#x27;纤维滤材 · 捕集&#x27;,&#x27;褶皱滤材捕集细小颗粒，气态分子仍可通过。&#x27;,&#x27;#315789&#x27;],
+[&#x27;硫化氢化学吸附&#x27;,&#x27;H₂S · 专用反应介质&#x27;,&#x27;硫化氢与专用介质发生化学反应，被固定在床层中。&#x27;,&#x27;#d69219&#x27;],
+[&#x27;氨气化学吸附&#x27;,&#x27;NH₃ · 酸性介质&#x27;,&#x27;氨气与酸性浸渍介质反应，形成较稳定的铵盐。&#x27;,&#x27;#8760c9&#x27;],
+[&#x27;VOC 物理吸附&#x27;,&#x27;有机蒸气 · 微孔炭&#x27;,&#x27;部分挥发性有机物附着在活性炭孔壁上，吸附容量有限。&#x27;,&#x27;#008e80&#x27;]];
+let t=0,run=false,last=0,sel=-1;
+const rep=(n,f)=&gt;Array.from({length:n},(_,i)=&gt;f(i)).join(&#x27;&#x27;);
+$(&#x27;layers&#x27;).innerHTML=data.map(([a,b,c,k],i)=&gt;{
+let y=325-i*63;
+let art=i===0?rep(3,j=&gt;`&lt;path d=&quot;M65 ${j*11-16}l15 7 16-7 16 7 16-7&quot;/&gt;`):i===1?`&lt;path d=&quot;M63 15${&#x27;l5-30 5 30&#x27;.repeat(7)}&quot; fill=&quot;#c3e4ff&quot;/&gt;`:rep(18,j=&gt;`&lt;circle cx=&quot;${68+j%6*11}&quot; cy=&quot;${Math.floor(j/6)*12-12}&quot; r=&quot;5&quot; fill=&quot;${i===4?&#x27;#477aa2&#x27;:&#x27;white&#x27;}&quot; stroke=&quot;${k}&quot;/&gt;&lt;circle cx=&quot;${68+j%6*11}&quot; cy=&quot;${Math.floor(j/6)*12-12}&quot; r=&quot;1.7&quot; fill=&quot;${i===4?&#x27;white&#x27;:k}&quot; stroke=&quot;none&quot;/&gt;`);
+return `&lt;g class=&quot;stage&quot; transform=&quot;translate(0 ${y})&quot;&gt;&lt;rect class=&quot;shell&quot; x=&quot;35&quot; y=&quot;-24&quot; width=&quot;124&quot; height=&quot;48&quot; rx=&quot;7&quot;/&gt;&lt;g class=&quot;line&quot;&gt;${art}&lt;path d=&quot;M159 0H174&quot;/&gt;&lt;/g&gt;&lt;circle class=&quot;badge&quot; cx=&quot;22&quot; r=&quot;12&quot;/&gt;&lt;text x=&quot;22&quot; y=&quot;5&quot; text-anchor=&quot;middle&quot; style=&quot;fill:white&quot; font-size=&quot;14&quot;&gt;${i+1}&lt;/text&gt;&lt;text class=&quot;label&quot; x=&quot;181&quot; y=&quot;-4&quot; font-size=&quot;15&quot; font-weight=&quot;bold&quot;&gt;${a}&lt;/text&gt;&lt;circle cx=&quot;185&quot; cy=&quot;13&quot; r=&quot;4&quot; fill=&quot;${k}&quot;/&gt;&lt;text x=&quot;195&quot; y=&quot;17&quot; font-size=&quot;12&quot;&gt;${b}&lt;/text&gt;&lt;rect width=&quot;350&quot; height=&quot;54&quot; y=&quot;-27&quot; fill=&quot;transparent&quot;/&gt;&lt;/g&gt;`
+}).join(&#x27;&#x27;);
+const stages=document.querySelectorAll(&#x27;.stage&#x27;);
+function select(i){sel=i;stages.forEach((g,j)=&gt;g.classList.toggle(&#x27;active&#x27;,i===j));$(&#x27;info&#x27;).textContent=i&lt;0?&#x27;点击启动，或点选任一级查看处理原理。&#x27;:`${i+1} / 5　${data[i][2]}`}
+stages.forEach((g,i)=&gt;g.onclick=()=&gt;{select(i);t=i*63+35;draw()});
+function draw(){
+$(&#x27;fan&#x27;).setAttribute(&#x27;transform&#x27;,`rotate(${t*5} 50 389)`);
+$(&#x27;stream&#x27;).style.strokeDashoffset=t;
+$(&#x27;dots&#x27;).innerHTML=rep(30,j=&gt;{
+let i=j%5,d=(t+j*37)%390,h=39+i*63,p=Math.min(1,Math.max(0,(d-h)/18)),x=70+j%7*9+4*Math.sin(d/11+j),y=364-d;
+if(j&lt;25&amp;&amp;d&gt;h){y=364-h+(i?0:p*19);x+=(i?-6:-24)*p;if(d&gt;h+29)return &#x27;&#x27;}
+return `&lt;circle cx=&quot;${x}&quot; cy=&quot;${y}&quot; r=&quot;${j&gt;=25?2:3.6}&quot; fill=&quot;${data[i][3]}&quot; stroke=&quot;white&quot; stroke-width=&quot;.7&quot; opacity=&quot;${j&gt;=25?.6:1}&quot;/&gt;`})
+}
+function tick(now){if(run){t+=Math.min(40,now-last)*.065;select(Math.min(4,Math.floor(t%390/63)));draw()}last=now;requestAnimationFrame(tick)}
+function toggle(v){run=v;$(&#x27;play&#x27;).textContent=v?&#x27;Ⅱ 暂停&#x27;:&#x27;▶ 启动气流&#x27;}
+$(&#x27;play&#x27;).onclick=()=&gt;toggle(!run);
+$(&#x27;next&#x27;).onclick=()=&gt;{toggle(false);stages[(sel+1)%5].onclick()};
+$(&#x27;reset&#x27;).onclick=()=&gt;{toggle(false);t=0;select(-1);draw()};
+draw();requestAnimationFrame(tick)
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article><article><div class="bar"><b>04B</b><button data-pick="04B" aria-pressed="false">选 B</button></div><iframe title="五级净化 04B" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;五级顺流过滤&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#123e69;font:14px system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:14px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:21px;margin:0}
+small{color:#537b9c;font-size:12px}
+svg{display:block;width:100%;margin:8px 0}
+text{fill:#154b7b;font-family:system-ui,sans-serif}
+button{border:1px solid #a9cee9;background:white;color:#1262a6;border-radius:8px;padding:10px 14px;font:600 14px system-ui;cursor:pointer}
+button:first-child{background:#086bc2;color:white;border-color:#086bc2;flex:1}
+button:active{transform:scale(.97)}
+p{font-size:12px;color:#53718b;margin:10px 0 0;line-height:1.6}
+.row{cursor:pointer}
+.row rect{transition:fill .3s,stroke .3s}
+.active rect.frame{fill:#e2f4ff;stroke:#1889df;stroke-width:1.8}
+.active .num{fill:#0067c5}
+#tip{background:#f0f8ff;border-left:3px solid #2889d9;padding:9px 10px;margin:0 0 10px;line-height:1.6;min-height:44px;font-size:13px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h2&gt;五级顺流过滤&lt;/h2&gt;&lt;small&gt;清淤机器人 · 排气剖面&lt;/small&gt;&lt;/header&gt;
+&lt;svg viewBox=&quot;0 0 360 442&quot; role=&quot;img&quot; aria-label=&quot;抽吸排气从上向下通过五级处理，点击各级查看原理&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;12&quot; height=&quot;12&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M12 0H0V12&quot; fill=&quot;none&quot; stroke=&quot;#e6f2fc&quot;/&gt;&lt;/pattern&gt;
+&lt;linearGradient id=&quot;pipe&quot;&gt;&lt;stop stop-color=&quot;#cce8fa&quot;/&gt;&lt;stop offset=&quot;.5&quot; stop-color=&quot;#fff&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#cce8fa&quot;/&gt;&lt;/linearGradient&gt;
+&lt;g id=&quot;fan&quot; fill=&quot;#318bd0&quot;&gt;&lt;path id=&quot;blade&quot; d=&quot;M0 0Q-14-4-8-14Q2-18 0 0&quot;/&gt;&lt;use href=&quot;#blade&quot; transform=&quot;rotate(120)&quot;/&gt;&lt;use href=&quot;#blade&quot; transform=&quot;rotate(240)&quot;/&gt;&lt;circle r=&quot;3&quot;/&gt;&lt;/g&gt;
+&lt;/defs&gt;
+&lt;rect width=&quot;360&quot; height=&quot;442&quot; rx=&quot;12&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;path d=&quot;M40 21H94Q119 21 119 46V414&quot; stroke=&quot;#81b5dc&quot; stroke-width=&quot;49&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M40 21H94Q119 21 119 46V414&quot; stroke=&quot;#e8f6ff&quot; stroke-width=&quot;46&quot; fill=&quot;none&quot;/&gt;
+&lt;circle cx=&quot;37&quot; cy=&quot;22&quot; r=&quot;20&quot; fill=&quot;white&quot; stroke=&quot;#2477b6&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;use id=&quot;rotor&quot; href=&quot;#fan&quot; transform=&quot;translate(37 22)&quot;/&gt;
+&lt;text x=&quot;159&quot; y=&quot;25&quot; font-size=&quot;14&quot; font-weight=&quot;bold&quot;&gt;抽吸风机排气 ↓&lt;/text&gt;
+&lt;g id=&quot;rows&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;motion&quot; pointer-events=&quot;none&quot;&gt;&lt;/g&gt;
+&lt;path d=&quot;M100 414H138L119 435Z&quot; fill=&quot;#a5d7fa&quot;/&gt;
+&lt;text x=&quot;157&quot; y=&quot;426&quot; font-size=&quot;13&quot;&gt;排出 · 仍可能有残留&lt;/text&gt;
+&lt;/svg&gt;
+&lt;div id=&quot;tip&quot; aria-live=&quot;polite&quot;&gt;点击启动，跟随不同形状的物质穿过五级滤芯。&lt;/div&gt;
+&lt;nav&gt;&lt;button id=&quot;play&quot;&gt;启动抽吸&lt;/button&gt;&lt;button id=&quot;next&quot;&gt;下一级&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;重置&lt;/button&gt;&lt;/nav&gt;
+&lt;p&gt;原理示意，非去除率实测。滤材会饱和，处理后仍需通风与监测。&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),data=[
+[&#x27;气液除雾&#x27;,&#x27;雾滴&#x27;,&#x27;折流碰撞 · 聚滴排液&#x27;,&#x27;雾滴撞上折流板，汇成大液滴，沿侧槽排走。&#x27;],
+[&#x27;H13 颗粒过滤&#x27;,&#x27;颗粒&#x27;,&#x27;纤维滤层 · 捕集微粒&#x27;,&#x27;细颗粒被纤维捕集，气体分子仍能穿过滤层。&#x27;],
+[&#x27;硫化氢化学吸附&#x27;,&#x27;H₂S&#x27;,&#x27;专用介质 · 反应固定&#x27;,&#x27;硫化氢与专用活性组分反应，形成较稳定的产物。&#x27;],
+[&#x27;氨气化学吸附&#x27;,&#x27;NH₃&#x27;,&#x27;酸性介质 · 酸碱反应&#x27;,&#x27;氨气与酸性位点反应，以铵盐形式固定。&#x27;],
+[&#x27;VOC 物理吸附&#x27;,&#x27;VOC&#x27;,&#x27;活性炭 · 微孔吸附&#x27;,&#x27;部分挥发性有机物进入炭孔，被孔壁吸引并留在表面。&#x27;]
+],colors=[&#x27;#009ec6&#x27;,&#x27;#244d82&#x27;,&#x27;#7656c7&#x27;,&#x27;#008c80&#x27;,&#x27;#2879ea&#x27;],
+shapes=[&#x27;M0-6Q-9 5 0 6Q9 5 0-6&#x27;,&#x27;M-4-4H4V4H-4Z&#x27;,&#x27;M0-5L5 4H-5Z&#x27;,&#x27;M0-6L5 0 0 6-5 0Z&#x27;,&#x27;M-5 0L-2-5H3L6 0 3 5H-2Z&#x27;];
+function mark(i,x,y){return `&lt;path transform=&quot;translate(${x} ${y})&quot; d=&quot;${shapes[i]}&quot; fill=&quot;${colors[i]}&quot; stroke=&quot;white&quot; stroke-width=&quot;.8&quot;/&gt;`}
+data.forEach(([title,name,sub],i)=&gt;{
+let y=77+i*71,art=&#x27;&#x27;;
+for(let j=0;j&lt;6;j++){
+let x=78+j*15;
+art+=i&lt;2?`&lt;path d=&quot;M${x} -13l${i?7:10} 13- ${i?7:10} 13&quot;.replace/&gt;`.replace(&#x27;- &#x27;,&#x27;-&#x27;).replace(&#x27;&quot;.replace&#x27;,&#x27;&quot; fill=&quot;none&quot; stroke=&quot;#448fc5&quot; stroke-width=&quot;2&quot;&#x27;):`&lt;circle cx=&quot;${x+4}&quot; cy=&quot;${j%2?5:-5}&quot; r=&quot;8&quot; fill=&quot;${i==4?&#x27;#4778a6&#x27;:&#x27;#c7e6fb&#x27;}&quot; stroke=&quot;#528dbe&quot;/&gt;&lt;text x=&quot;${x+4}&quot; y=&quot;${j%2?9:-1}&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; style=&quot;fill:${i==4?&#x27;white&#x27;:colors[i]}&quot;&gt;${[&#x27;&#x27;,&#x27;&#x27;,&#x27;+&#x27;,&#x27;−&#x27;,&#x27;∘&#x27;][i]}&lt;/text&gt;`
+}
+$(&#x27;rows&#x27;).innerHTML+=`&lt;g class=&quot;row&quot; transform=&quot;translate(0 ${y})&quot;&gt;
+&lt;rect class=&quot;frame&quot; x=&quot;4&quot; y=&quot;-31&quot; width=&quot;352&quot; height=&quot;62&quot; rx=&quot;9&quot; fill=&quot;white&quot; fill-opacity=&quot;.93&quot; stroke=&quot;#d1e6f6&quot;/&gt;
+&lt;text class=&quot;num&quot; x=&quot;16&quot; y=&quot;-8&quot; font-size=&quot;13&quot; font-weight=&quot;bold&quot;&gt;0${i+1}&lt;/text&gt;
+${mark(i,21,11)}&lt;text x=&quot;30&quot; y=&quot;15&quot; font-size=&quot;11&quot;&gt;${name}&lt;/text&gt;
+&lt;rect x=&quot;68&quot; y=&quot;-20&quot; width=&quot;102&quot; height=&quot;40&quot; rx=&quot;7&quot; fill=&quot;url(#pipe)&quot; stroke=&quot;#408bc5&quot;/&gt;
+${art}&lt;path d=&quot;M68-15H170M68 15H170&quot; stroke=&quot;#76add6&quot;/&gt;
+&lt;text x=&quot;181&quot; y=&quot;-4&quot; font-size=&quot;15&quot; font-weight=&quot;bold&quot;&gt;${title}&lt;/text&gt;
+&lt;text x=&quot;181&quot; y=&quot;16&quot; font-size=&quot;12&quot; style=&quot;fill:#537b9c&quot;&gt;${sub}&lt;/text&gt;&lt;/g&gt;`
+})
+let t=0,running=false,last=0,index=-1;
+const rows=[...document.querySelectorAll(&#x27;.row&#x27;)];
+function draw(){
+let k=Math.min(5,Math.floor(t/71)),s=&#x27;&#x27;;
+if(k!=index){
+index=k;rows.forEach((r,i)=&gt;r.classList.toggle(&#x27;active&#x27;,i==k));
+$(&#x27;tip&#x27;).textContent=k==5?&#x27;五级处理结束，部分污染物仍可能随气流排出。&#x27;:data[k][3]
+}
+$(&#x27;rotor&#x27;).setAttribute(&#x27;transform&#x27;,`translate(37 22) rotate(${t*8})`);
+for(let i=0;i&lt;5;i++)for(let j=0;j&lt;3;j++){
+let d=t-j*9,y=42+d,stop=77+i*71,x=99+i*10+3*Math.sin(d/9+j);
+if(d&lt;0)continue;
+if(y&gt;stop){
+let a=Math.min(1,(y-stop)/24);
+x+=(78+j*14-x)*a;y=stop+(i?j*6-6:19)*a;
+}
+s+=mark(i,x,y)
+}
+for(let j=0;j&lt;9;j++){
+let y=42+(t*1.2+j*44)%395;
+if(y&lt;42+t*1.2)s+=`&lt;path d=&quot;M134 ${y}l4 4 4-4&quot; stroke=&quot;#1688d7&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/&gt;`
+}
+$(&#x27;motion&#x27;).innerHTML=s
+}
+function tick(now){
+if(!running)return;
+t=Math.min(380,t+(now-last)*.05);last=now;draw();
+if(t&gt;=380){running=false;$(&#x27;play&#x27;).textContent=&#x27;重新播放&#x27;}
+else requestAnimationFrame(tick)
+}
+function pause(){running=false;$(&#x27;play&#x27;).textContent=&#x27;继续抽吸&#x27;}
+function jump(i){pause();t=i*71+50;draw()}
+rows.forEach((r,i)=&gt;r.onclick=()=&gt;jump(i));
+$(&#x27;next&#x27;).onclick=()=&gt;jump((index+1)%5);
+$(&#x27;play&#x27;).onclick=()=&gt;{
+if(running)return pause();
+if(t&gt;=380)t=0;
+running=true;last=performance.now();$(&#x27;play&#x27;).textContent=&#x27;暂停&#x27;;requestAnimationFrame(tick)
+};
+$(&#x27;reset&#x27;).onclick=()=&gt;{
+pause();t=0;index=-1;$(&#x27;motion&#x27;).innerHTML=&#x27;&#x27;;
+rows.forEach(r=&gt;r.classList.remove(&#x27;active&#x27;));
+$(&#x27;rotor&#x27;).setAttribute(&#x27;transform&#x27;,&#x27;translate(37 22)&#x27;);
+$(&#x27;play&#x27;).textContent=&#x27;启动抽吸&#x27;;
+$(&#x27;tip&#x27;).textContent=&#x27;点击启动，或直接点选任一级查看分离原理。&#x27;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article></div></section><section id="m5" data-tab="离线控制"><h2>05　离线控制</h2><p>依次点失联、重连和确认。观察 A 的双轮和 B 的联锁步骤。</p><div class="pair"><article><div class="bar"><b>05A</b><button data-pick="05A" aria-pressed="false">选 A</button></div><iframe title="离线控制 05A" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;双轮急停&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#103d69;font:14px system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:15px;--ink:#0969cf;--light:#eaf5ff}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:22px;margin:0;letter-spacing:2px}
+small{font-size:12px;color:#52728e}
+p{margin:6px 0 12px;font-size:13px}
+svg{display:block;width:100%;border:1px solid #d2e5f7;border-radius:16px}
+text{font-family:system-ui,sans-serif;fill:#194e80;text-anchor:middle;font-size:15px}
+.flow{animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.tire{animation:roll .42s linear infinite}
+@keyframes roll{to{stroke-dashoffset:16}}
+.ground{animation:move 1.6s linear infinite}
+@keyframes move{to{transform:translateY(40px)}}
+.wave{transform-origin:310px 125px;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.35);opacity:1}to{transform:scale(1.25);opacity:0}}
+.stop .tire,.stop .ground{animation-play-state:paused}
+.off .flow,.off .wave,.off #wifi{visibility:hidden}
+#cross,#lock{opacity:0;transition:opacity .2s}
+.off #cross,.stop #lock{opacity:1}
+.stop{--ink:#b4600b;--light:#fff5e7}
+.off{--ink:#c83e35;--light:#fff0ec}
+footer{background:var(--light);color:var(--ink);padding:12px 10px;border-radius:10px;margin:12px 0;transition:background .3s}
+b{font-size:14px}
+footer span{font-size:12px}
+button{border:1px solid #b9d5ef;background:white;color:#125898;border-radius:10px;min-height:44px;font:600 14px system-ui;cursor:pointer;flex:1;padding:0 5px;touch-action:manipulation}
+button:first-child{flex:2;background:#0867ce;color:white;border-color:transparent}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #69bbff}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h2&gt;双轮急停&lt;/h2&gt;&lt;small&gt;室内清淤机器人 · 模拟&lt;/small&gt;&lt;/header&gt;
+&lt;p&gt;手机浏览器直连机器人 Wi-Fi 热点，无需互联网。&lt;/p&gt;
+&lt;svg viewBox=&quot;0 0 440 332&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-label=&quot;手机与俯视清淤机器人之间的本地通信和双轮制动示意图&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;40&quot; height=&quot;40&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;path d=&quot;M40 0H0V40&quot; fill=&quot;none&quot; stroke=&quot;#d4e7fa&quot;/&gt;
+&lt;/pattern&gt;
+&lt;clipPath id=&quot;room&quot;&gt;&lt;rect x=&quot;202&quot; y=&quot;14&quot; width=&quot;224&quot; height=&quot;266&quot; rx=&quot;12&quot;/&gt;&lt;/clipPath&gt;
+&lt;g id=&quot;wheel&quot;&gt;
+&lt;rect x=&quot;-13&quot; y=&quot;-40&quot; width=&quot;26&quot; height=&quot;80&quot; rx=&quot;8&quot; fill=&quot;#123f70&quot;/&gt;
+&lt;path class=&quot;tire&quot; d=&quot;M0-35V35&quot; stroke=&quot;#79baff&quot; stroke-width=&quot;19&quot; stroke-dasharray=&quot;4 12&quot;/&gt;
+&lt;/g&gt;
+&lt;/defs&gt;
+&lt;g clip-path=&quot;url(#room)&quot;&gt;
+&lt;rect x=&quot;202&quot; y=&quot;14&quot; width=&quot;224&quot; height=&quot;266&quot; fill=&quot;#f3f9ff&quot;/&gt;
+&lt;g class=&quot;ground&quot;&gt;
+&lt;rect x=&quot;202&quot; y=&quot;-40&quot; width=&quot;224&quot; height=&quot;340&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;path d=&quot;M220-40V300M400-40V300&quot; stroke=&quot;#b5d6f4&quot; stroke-width=&quot;3&quot; stroke-dasharray=&quot;16 24&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M244 80Q260 44 286 58T330 45T381 78V91H244Z&quot; fill=&quot;#d0e4f5&quot;/&gt;
+&lt;path d=&quot;M257 69l10-5m17 10 7-4m53-10 9 5m9 8 4 2&quot; stroke=&quot;#7fa9ce&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M260 213V280M360 213V280&quot; stroke=&quot;#dceeff&quot; stroke-width=&quot;24&quot;/&gt;
+&lt;/g&gt;
+&lt;g stroke=&quot;#155d9e&quot; stroke-width=&quot;2.5&quot; stroke-linejoin=&quot;round&quot;&gt;
+&lt;rect x=&quot;22&quot; y=&quot;70&quot; width=&quot;110&quot; height=&quot;186&quot; rx=&quot;19&quot; fill=&quot;#e3f1ff&quot;/&gt;
+&lt;rect x=&quot;29&quot; y=&quot;79&quot; width=&quot;96&quot; height=&quot;163&quot; rx=&quot;13&quot; fill=&quot;white&quot;/&gt;
+&lt;path d=&quot;M64 86H90M66 249H88&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;rect x=&quot;36&quot; y=&quot;96&quot; width=&quot;82&quot; height=&quot;22&quot; rx=&quot;6&quot; fill=&quot;#edf6ff&quot; stroke=&quot;none&quot;/&gt;
+&lt;path d=&quot;M44 108h5m-2-3 3 3-3 3&quot; fill=&quot;none&quot;/&gt;
+&lt;circle cx=&quot;77&quot; cy=&quot;164&quot; r=&quot;31&quot; fill=&quot;var(--light)&quot; stroke=&quot;var(--ink)&quot;/&gt;
+&lt;path id=&quot;wifi&quot; d=&quot;M57 158Q77 139 97 158M64 165Q77 153 90 165M71 172Q77 167 83 172M77 179h.1&quot; fill=&quot;none&quot; stroke=&quot;#0874db&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path class=&quot;flow&quot; d=&quot;M133 160C183 160 180 125 245 125&quot; fill=&quot;none&quot; stroke=&quot;#1284ea&quot; stroke-width=&quot;4&quot; stroke-dasharray=&quot;10 10&quot;/&gt;
+&lt;g id=&quot;cross&quot; stroke=&quot;#c83e35&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;&gt;
+&lt;path d=&quot;M65 152l24 24m0-24-24 24M171 133l20 20m0-20-20 20&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M261 103V89H359V103&quot; fill=&quot;#c5e2ff&quot;/&gt;
+&lt;path d=&quot;M239 76H381L372 96H248Z&quot; fill=&quot;#83bff7&quot;/&gt;
+&lt;path d=&quot;M246 83H374&quot; stroke=&quot;white&quot; stroke-dasharray=&quot;6 4&quot;/&gt;
+&lt;use href=&quot;#wheel&quot; x=&quot;242&quot; y=&quot;170&quot;/&gt;
+&lt;use href=&quot;#wheel&quot; x=&quot;378&quot; y=&quot;170&quot;/&gt;
+&lt;rect x=&quot;254&quot; y=&quot;101&quot; width=&quot;112&quot; height=&quot;135&quot; rx=&quot;25&quot; fill=&quot;#cce7ff&quot;/&gt;
+&lt;rect x=&quot;261&quot; y=&quot;107&quot; width=&quot;98&quot; height=&quot;119&quot; rx=&quot;20&quot; fill=&quot;white&quot;/&gt;
+&lt;circle class=&quot;wave&quot; cx=&quot;310&quot; cy=&quot;125&quot; r=&quot;38&quot; fill=&quot;none&quot; stroke=&quot;#339bfa&quot;/&gt;
+&lt;circle cx=&quot;310&quot; cy=&quot;125&quot; r=&quot;7&quot; fill=&quot;var(--ink)&quot; stroke=&quot;white&quot;/&gt;
+&lt;path d=&quot;M280 145H340L348 195H272Z&quot; fill=&quot;#e7f4ff&quot;/&gt;
+&lt;path d=&quot;M290 157H330M288 168H332M286 179H334&quot; stroke=&quot;#76afe3&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;path d=&quot;M288 211H332&quot; stroke=&quot;var(--ink)&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;g id=&quot;lock&quot; stroke=&quot;var(--ink)&quot;&gt;
+&lt;rect x=&quot;284&quot; y=&quot;151&quot; width=&quot;52&quot; height=&quot;42&quot; rx=&quot;9&quot; fill=&quot;var(--light)&quot;/&gt;
+&lt;path d=&quot;M297 151V143a13 13 0 0126 0v8M310 168v9&quot; fill=&quot;none&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;/g&gt;
+&lt;/g&gt;
+&lt;text x=&quot;77&quot; y=&quot;51&quot;&gt;手机浏览器&lt;/text&gt;
+&lt;text x=&quot;83&quot; y=&quot;111&quot; style=&quot;font-size:11px&quot;&gt;本地连接&lt;/text&gt;
+&lt;text id=&quot;phone&quot; x=&quot;77&quot; y=&quot;221&quot; style=&quot;fill:var(--ink)&quot;&gt;已连接&lt;/text&gt;
+&lt;text x=&quot;310&quot; y=&quot;35&quot;&gt;清淤吸口 ↑&lt;/text&gt;
+&lt;text x=&quot;310&quot; y=&quot;260&quot;&gt;机器人热点&lt;/text&gt;
+&lt;path d=&quot;M242 214V287M378 214V287&quot; stroke=&quot;#79a9d4&quot; stroke-dasharray=&quot;3 4&quot;/&gt;
+&lt;text x=&quot;77&quot; y=&quot;308&quot;&gt;本地直连&lt;/text&gt;
+&lt;g style=&quot;font-weight:600&quot;&gt;&lt;text id=&quot;left&quot; x=&quot;242&quot; y=&quot;308&quot;&gt;左轮 运行&lt;/text&gt;&lt;text id=&quot;right&quot; x=&quot;378&quot; y=&quot;308&quot;&gt;右轮 运行&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;footer aria-live=&quot;polite&quot;&gt;&lt;b id=&quot;state&quot;&gt;通信正常 · 清淤中&lt;/b&gt;&lt;span id=&quot;hint&quot;&gt;双轮同步运行&lt;/span&gt;&lt;/footer&gt;
+&lt;nav&gt;&lt;button id=&quot;next&quot;&gt;模拟失联&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;重置&lt;/button&gt;&lt;/nav&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),box=document.querySelector(&#x27;main&#x27;);
+let n=0;
+function show(i){
+ n=i;
+ box.className=[&#x27;&#x27;,&#x27;stop off&#x27;,&#x27;stop&#x27;][i];
+ $(&#x27;phone&#x27;).textContent=[&#x27;已连接&#x27;,&#x27;通信中断&#x27;,&#x27;已重连&#x27;][i];
+ $(&#x27;state&#x27;).textContent=[&#x27;通信正常 · 清淤中&#x27;,&#x27;失联 · 双轮立即停止&#x27;,&#x27;重连 · 仍然锁止&#x27;][i];
+ $(&#x27;hint&#x27;).textContent=[&#x27;双轮同步运行&#x27;,&#x27;等待恢复通信&#x27;,&#x27;需人工确认&#x27;][i];
+ $(&#x27;next&#x27;).textContent=[&#x27;模拟失联&#x27;,&#x27;重新连接&#x27;,&#x27;人工确认启动&#x27;][i];
+ for(const [id,label] of [[&#x27;left&#x27;,&#x27;左轮&#x27;],[&#x27;right&#x27;,&#x27;右轮&#x27;]]){
+ $(id).textContent=label+(i?&#x27; 停止&#x27;:&#x27; 运行&#x27;);
+ $(id).style.fill=&#x27;var(--ink)&#x27;;
+ }
+ $(&#x27;state&#x27;).animate([{opacity:.2,transform:&#x27;translateX(6px)&#x27;},{opacity:1,transform:&#x27;none&#x27;}],{duration:320});
+}
+$(&#x27;next&#x27;).onclick=()=&gt;show((n+1)%3);
+$(&#x27;reset&#x27;).onclick=()=&gt;{show(0);box.querySelectorAll(&#x27;svg *&#x27;).forEach(e=&gt;e.getAnimations().forEach(a=&gt;a.currentTime=0))};
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article><article><div class="bar"><b>05B</b><button data-pick="05B" aria-pressed="false">选 B</button></div><iframe title="离线控制 05B" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;重连联锁&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#123e6b;font:14px system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:16px;--blue:#0869d5;--ink:#124b86;--signal:#008eda}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:23px;margin:0;letter-spacing:2px}
+small{font-size:12px;color:#52749a}
+p{margin:8px 0 12px;font-size:13px}
+svg{display:block;width:100%;background:#f8fcff;border:1px solid #d7e8fa;border-radius:15px}
+svg text{fill:var(--ink);font:15px system-ui;text-anchor:middle;stroke:none}
+.line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.flow{stroke:var(--signal);stroke-dasharray:6 10;animation:send .6s linear infinite}
+@keyframes send{to{stroke-dashoffset:-32}}
+.roll{animation:roll .65s linear infinite}
+@keyframes roll{to{transform:translateY(-16px)}}
+.floor{animation:floor 2s linear infinite}
+@keyframes floor{to{transform:translateY(48px)}}
+.stop .roll,.stop .floor{animation-play-state:paused}
+.off{--signal:#d34a2f}
+.off .flow{opacity:0}
+#cross,#lock{opacity:0;transition:opacity .2s}
+.off #cross,.stop #lock{opacity:1}
+.stop #arrow{opacity:0}
+#arrow{animation:lift 1s ease-in-out infinite alternate}
+@keyframes lift{to{transform:translateY(-7px)}}
+#halo{transform-origin:282px 151px;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.45);opacity:1}to{transform:scale(1.3);opacity:0}}
+.off #halo{display:none}
+.bar{margin:12px 0;padding:12px;background:#edf6ff;border-radius:10px;color:var(--blue)}
+.bar b{font-size:15px}
+.off .bar{background:#fff2ec;color:#ba4029}
+#speed{font:600 13px monospace}
+button{border:0;border-radius:10px;font:600 15px system-ui;cursor:pointer;height:46px;touch-action:manipulation;background:#eaf3ff;color:var(--blue);padding:0 16px}
+#act{flex:1;background:var(--blue);color:white}
+button:active{transform:scale(.97)}
+footer{margin-top:13px;font-size:12px;color:#6583a2}
+footer i{flex:1;height:2px;background:#d8e8f8}
+.now{color:var(--blue);font-weight:700}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main id=&quot;demo&quot;&gt;
+&lt;header&gt;&lt;h2&gt;重连联锁&lt;/h2&gt;&lt;small&gt;清淤机器人 · 安全联锁&lt;/small&gt;&lt;/header&gt;
+&lt;p&gt;手机浏览器直连机器人 Wi-Fi 热点，无需互联网&lt;/p&gt;
+&lt;svg viewBox=&quot;0 0 400 320&quot; role=&quot;img&quot; aria-label=&quot;手机向俯视清淤机器人发送控制信号，双轮同步运行或锁止&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;48&quot; height=&quot;48&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;path d=&quot;M48 0H0V48&quot; fill=&quot;none&quot; stroke=&quot;#d5e7f7&quot;/&gt;
+&lt;path d=&quot;M0 4V0H4&quot; fill=&quot;none&quot; stroke=&quot;#a4c8eb&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;/pattern&gt;
+&lt;pattern id=&quot;tread&quot; width=&quot;24&quot; height=&quot;16&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;path d=&quot;M0 2L12 8 24 2&quot; fill=&quot;none&quot; stroke=&quot;#8fc9ff&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;/pattern&gt;
+&lt;clipPath id=&quot;wheel&quot;&gt;&lt;rect width=&quot;24&quot; height=&quot;82&quot; rx=&quot;7&quot;/&gt;&lt;/clipPath&gt;
+&lt;g id=&quot;tire&quot;&gt;
+&lt;rect width=&quot;24&quot; height=&quot;82&quot; rx=&quot;7&quot; fill=&quot;#124b86&quot;/&gt;
+&lt;g clip-path=&quot;url(#wheel)&quot;&gt;&lt;rect class=&quot;roll&quot; y=&quot;-16&quot; width=&quot;24&quot; height=&quot;114&quot; fill=&quot;url(#tread)&quot;/&gt;&lt;/g&gt;
+&lt;/g&gt;
+&lt;/defs&gt;
+&lt;g class=&quot;floor&quot;&gt;
+&lt;rect x=&quot;174&quot; y=&quot;-48&quot; width=&quot;226&quot; height=&quot;370&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;path d=&quot;M235-48V320M329-48V320&quot; stroke=&quot;#bfdbf5&quot; stroke-dasharray=&quot;4 8&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M174 0V320&quot; stroke=&quot;#b6d4ef&quot; stroke-dasharray=&quot;3 5&quot;/&gt;
+&lt;g class=&quot;line&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;85&quot; width=&quot;100&quot; height=&quot;163&quot; rx=&quot;16&quot; fill=&quot;#d6ecff&quot;/&gt;
+&lt;rect x=&quot;26&quot; y=&quot;92&quot; width=&quot;88&quot; height=&quot;148&quot; rx=&quot;11&quot; fill=&quot;white&quot;/&gt;
+&lt;path d=&quot;M27 119H113M57 233H83&quot;/&gt;
+&lt;rect x=&quot;33&quot; y=&quot;99&quot; width=&quot;73&quot; height=&quot;13&quot; rx=&quot;6&quot; fill=&quot;#e4f2ff&quot; stroke=&quot;none&quot;/&gt;
+&lt;circle cx=&quot;41&quot; cy=&quot;105&quot; r=&quot;2&quot; fill=&quot;#0869d5&quot;/&gt;
+&lt;path d=&quot;M49 105H92&quot; stroke=&quot;#8bb8e5&quot;/&gt;
+&lt;circle cx=&quot;70&quot; cy=&quot;170&quot; r=&quot;31&quot; fill=&quot;#edf7ff&quot; stroke=&quot;#b6d9ff&quot;/&gt;
+&lt;g stroke=&quot;var(--signal)&quot; stroke-width=&quot;3&quot;&gt;
+&lt;path d=&quot;M50 163Q70 144 90 163M57 170Q70 158 83 170M64 177Q70 171 76 177&quot;/&gt;
+&lt;circle cx=&quot;70&quot; cy=&quot;183&quot; r=&quot;2&quot; fill=&quot;var(--signal)&quot;/&gt;
+&lt;/g&gt;
+&lt;text x=&quot;70&quot; y=&quot;218&quot; id=&quot;net&quot;&gt;已连接&lt;/text&gt;
+&lt;text x=&quot;70&quot; y=&quot;273&quot;&gt;手机浏览器&lt;/text&gt;
+&lt;path d=&quot;M120 151H282&quot; stroke=&quot;#a7ccec&quot; stroke-dasharray=&quot;2 6&quot;/&gt;
+&lt;path class=&quot;flow&quot; d=&quot;M120 151H282&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;g id=&quot;cross&quot; stroke=&quot;#d34a2f&quot; stroke-width=&quot;4&quot;&gt;
+&lt;circle cx=&quot;164&quot; cy=&quot;151&quot; r=&quot;15&quot; fill=&quot;white&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;path d=&quot;M158 145L170 157M170 145L158 157&quot;/&gt;
+&lt;/g&gt;
+&lt;text x=&quot;150&quot; y=&quot;125&quot; style=&quot;font-size:13px&quot;&gt;Wi-Fi&lt;/text&gt;
+&lt;path d=&quot;M230 104L218 66H346L334 104&quot; fill=&quot;#cbe7ff&quot;/&gt;
+&lt;path d=&quot;M211 60Q282 72 353 60L350 74Q282 86 214 74Z&quot; fill=&quot;#72baff&quot;/&gt;
+&lt;path d=&quot;M224 49Q233 38 244 45T268 42T303 44T339 46&quot; stroke=&quot;#8db9d8&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;path d=&quot;M235 35l8-5m75 3 7 2m-50-8 12 2&quot; stroke=&quot;#8db9d8&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;rect x=&quot;215&quot; y=&quot;112&quot; width=&quot;134&quot; height=&quot;106&quot; rx=&quot;19&quot; fill=&quot;#acd5fa&quot;/&gt;
+&lt;rect x=&quot;230&quot; y=&quot;89&quot; width=&quot;104&quot; height=&quot;154&quot; rx=&quot;20&quot; fill=&quot;white&quot;/&gt;
+&lt;path d=&quot;M243 109H321M243 220H321&quot; stroke=&quot;#a4caef&quot;/&gt;
+&lt;use href=&quot;#tire&quot; x=&quot;197&quot; y=&quot;127&quot;/&gt;
+&lt;use href=&quot;#tire&quot; x=&quot;343&quot; y=&quot;127&quot;/&gt;
+&lt;circle cx=&quot;282&quot; cy=&quot;151&quot; r=&quot;29&quot; fill=&quot;#e5f4ff&quot;/&gt;
+&lt;circle id=&quot;halo&quot; cx=&quot;282&quot; cy=&quot;151&quot; r=&quot;26&quot; stroke=&quot;var(--signal)&quot;/&gt;
+&lt;circle cx=&quot;282&quot; cy=&quot;151&quot; r=&quot;7&quot; fill=&quot;var(--signal)&quot; stroke=&quot;white&quot;/&gt;
+&lt;path id=&quot;arrow&quot; d=&quot;M282 210V185M271 196L282 185 293 196&quot; stroke=&quot;#0869d5&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;g id=&quot;lock&quot;&gt;
+&lt;rect x=&quot;269&quot; y=&quot;192&quot; width=&quot;26&quot; height=&quot;19&quot; rx=&quot;4&quot; fill=&quot;#124b86&quot;/&gt;
+&lt;path d=&quot;M274 192V186A8 8 0 0 1 290 186V192&quot;/&gt;
+&lt;path d=&quot;M282 199V204&quot; stroke=&quot;white&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M209 216V263H235M355 216V263H329&quot; stroke=&quot;#7ca9d5&quot;/&gt;
+&lt;text x=&quot;282&quot; y=&quot;268&quot; id=&quot;wheels&quot;&gt;双轮驱动&lt;/text&gt;
+&lt;text x=&quot;282&quot; y=&quot;299&quot; style=&quot;font-size:14px&quot;&gt;清淤机器人 · 热点端&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;bar&quot; role=&quot;status&quot;&gt;&lt;b id=&quot;state&quot;&gt;直连正常 · 正在清淤&lt;/b&gt;&lt;span id=&quot;speed&quot;&gt;双轮运行&lt;/span&gt;&lt;/div&gt;
+&lt;header&gt;&lt;button id=&quot;act&quot;&gt;模拟失联&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;重置&lt;/button&gt;&lt;/header&gt;
+&lt;footer&gt;&lt;span&gt;直连行驶&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;失联急停&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;重连锁止&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;人工确认&lt;/span&gt;&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id);
+let n=0;
+function show(s){
+ n=s;
+ $(&#x27;demo&#x27;).className=[&#x27;&#x27;,&#x27;stop off&#x27;,&#x27;stop&#x27;][s];
+ $(&#x27;net&#x27;).textContent=[&#x27;已连接&#x27;,&#x27;已失联&#x27;,&#x27;已重连&#x27;][s];
+ $(&#x27;state&#x27;).textContent=[&#x27;直连正常 · 正在清淤&#x27;,&#x27;通信中断 · 双轮立即停止&#x27;,&#x27;已重连 · 等待人工确认&#x27;][s];
+ $(&#x27;speed&#x27;).textContent=s?&#x27;双轮停止&#x27;:&#x27;双轮运行&#x27;;
+ $(&#x27;wheels&#x27;).textContent=s?&#x27;双轮锁止&#x27;:&#x27;双轮驱动&#x27;;
+ $(&#x27;act&#x27;).textContent=[&#x27;模拟失联&#x27;,&#x27;重新连接&#x27;,&#x27;确认恢复行驶&#x27;][s];
+ document.querySelectorAll(&#x27;footer span&#x27;).forEach((e,i)=&gt;e.className=i===s?&#x27;now&#x27;:&#x27;&#x27;);
+}
+$(&#x27;act&#x27;).onclick=()=&gt;show((n+1)%3);
+$(&#x27;reset&#x27;).onclick=()=&gt;{
+ show(0);
+ document.querySelectorAll(&#x27;svg *&#x27;).forEach(e=&gt;e.getAnimations().forEach(a=&gt;a.currentTime=0));
+};
+show(0);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article></div></section><section id="m6" data-tab="路径优化"><h2>06　路径优化</h2><p>播放建图、绕障、复扫全过程。A 采用连续轨迹，B 采用网格分区。</p><div class="pair"><article><div class="bar"><b>06A</b><button data-pick="06A" aria-pressed="false">选 A</button></div><iframe title="路径优化 06A" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;蓝潮巡扫&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#123d69;font:14px system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:16px 12px}
+header,nav,footer,.info{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:21px;margin:0;letter-spacing:2px}
+small{font-size:11px;color:#52799d}
+.info{margin:14px 0 5px;font-size:12px}
+#phase{color:#0765ce;font-weight:bold}
+svg{width:100%;display:block}
+.track{height:4px;background:#e5f1fc;border-radius:4px;overflow:hidden}
+#bar{height:100%;background:#0785ed;width:0}
+footer{font-size:11px;color:#537698;margin:13px 0 18px}
+i{display:inline-block;width:12px;height:9px;margin-right:4px;border-radius:2px}
+button{flex:1;border:1px solid #c4dff7;background:#f4faff;color:#145eaa;border-radius:9px;font:bold 14px system-ui;padding:11px 0;cursor:pointer}
+button:first-child{background:#086bdc;color:white;border-color:#086bdc;flex:1.5}
+button:active{transform:scale(.96)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h2&gt;蓝潮巡扫&lt;/h2&gt;&lt;small&gt;自主路径优化 · 设计示意&lt;/small&gt;&lt;/header&gt;
+&lt;div class=&quot;info&quot;&gt;&lt;span id=&quot;phase&quot;&gt;01　室内建图&lt;/span&gt;&lt;span id=&quot;percent&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;track&quot;&gt;&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;svg viewBox=&quot;0 0 404 300&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-label=&quot;双区室内清淤机器人路径规划动画&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;24&quot; height=&quot;24&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;path d=&quot;M24 0H0V24&quot; fill=&quot;none&quot; stroke=&quot;#cbe2f5&quot;/&gt;
+&lt;circle r=&quot;1.5&quot; fill=&quot;#91c4ec&quot;/&gt;
+&lt;/pattern&gt;
+&lt;pattern id=&quot;hatch&quot; width=&quot;7&quot; height=&quot;7&quot; patternUnits=&quot;userSpaceOnUse&quot; patternTransform=&quot;rotate(45)&quot;&gt;
+&lt;rect width=&quot;7&quot; height=&quot;7&quot; fill=&quot;#d1e6f9&quot;/&gt;
+&lt;path d=&quot;M0 0V7&quot; stroke=&quot;#82add6&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;/pattern&gt;
+&lt;linearGradient id=&quot;beam&quot;&gt;
+&lt;stop stop-color=&quot;#00c7ff&quot; stop-opacity=&quot;0&quot;/&gt;
+&lt;stop offset=&quot;1&quot; stop-color=&quot;#00c7ff&quot; stop-opacity=&quot;.35&quot;/&gt;
+&lt;/linearGradient&gt;
+&lt;clipPath id=&quot;reveal&quot;&gt;&lt;rect id=&quot;mask&quot; width=&quot;0&quot; height=&quot;240&quot;/&gt;&lt;/clipPath&gt;
+&lt;g id=&quot;room&quot;&gt;
+&lt;rect width=&quot;360&quot; height=&quot;240&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;path d=&quot;M168 0H192V192H168Z&quot; fill=&quot;#356796&quot;/&gt;
+&lt;path d=&quot;M48 72H120V144H48ZM288 96H360V144H288Z&quot; fill=&quot;url(#hatch)&quot; stroke=&quot;#487ba9&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;path d=&quot;M48 144H120M288 144H360M168 192H192&quot; stroke=&quot;#28527e&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;/g&gt;
+&lt;/defs&gt;
+&lt;g fill=&quot;#608cb4&quot; font-size=&quot;11&quot; letter-spacing=&quot;1&quot;&gt;
+&lt;text x=&quot;22&quot; y=&quot;18&quot;&gt;A / 主作业区&lt;/text&gt;
+&lt;text x=&quot;214&quot; y=&quot;18&quot;&gt;B / 积泥区&lt;/text&gt;
+&lt;text x=&quot;202&quot; y=&quot;292&quot; text-anchor=&quot;middle&quot;&gt;↑　连通通道　↑&lt;/text&gt;
+&lt;/g&gt;
+&lt;g transform=&quot;translate(22 29)&quot;&gt;
+&lt;rect y=&quot;5&quot; width=&quot;360&quot; height=&quot;240&quot; rx=&quot;3&quot; fill=&quot;#c2d9ef&quot;/&gt;
+&lt;rect width=&quot;360&quot; height=&quot;240&quot; fill=&quot;#f7fbff&quot;/&gt;
+&lt;use href=&quot;#room&quot; opacity=&quot;.25&quot;/&gt;
+&lt;g clip-path=&quot;url(#reveal)&quot;&gt;&lt;use href=&quot;#room&quot;/&gt;&lt;/g&gt;
+&lt;g id=&quot;mud&quot; fill=&quot;#5387b7&quot;&gt;
+&lt;path d=&quot;M271 22Q278 5 300 15T337 14Q355 24 338 39T305 49Q286 58 275 42Z&quot; opacity=&quot;.32&quot;/&gt;
+&lt;ellipse cx=&quot;303&quot; cy=&quot;30&quot; rx=&quot;19&quot; ry=&quot;12&quot; opacity=&quot;.52&quot;/&gt;
+&lt;circle cx=&quot;329&quot; cy=&quot;33&quot; r=&quot;5&quot;/&gt;&lt;circle cx=&quot;281&quot; cy=&quot;25&quot; r=&quot;4&quot;/&gt;
+&lt;/g&gt;
+&lt;g fill=&quot;none&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;&gt;
+&lt;path id=&quot;plan&quot; stroke=&quot;#87b7e8&quot; stroke-width=&quot;1.5&quot; stroke-dasharray=&quot;3 5&quot;/&gt;
+&lt;path id=&quot;wash&quot; stroke=&quot;#8de0fa&quot; stroke-opacity=&quot;.48&quot; stroke-width=&quot;22&quot;/&gt;
+&lt;path id=&quot;route&quot; stroke=&quot;#0873dc&quot; stroke-width=&quot;2.4&quot;/&gt;
+&lt;path id=&quot;again&quot; stroke=&quot;#00aab7&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;/g&gt;
+&lt;rect width=&quot;360&quot; height=&quot;240&quot; fill=&quot;none&quot; stroke=&quot;#234f7d&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;g id=&quot;scan&quot;&gt;
+&lt;rect x=&quot;-55&quot; width=&quot;55&quot; height=&quot;240&quot; fill=&quot;url(#beam)&quot;/&gt;
+&lt;path d=&quot;M0 0V240&quot; stroke=&quot;#00b8ed&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;bot&quot;&gt;
+&lt;circle r=&quot;11&quot; fill=&quot;white&quot; stroke=&quot;#0655ab&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;rect x=&quot;-7&quot; y=&quot;-8&quot; width=&quot;14&quot; height=&quot;16&quot; rx=&quot;4&quot; fill=&quot;#126ed7&quot;/&gt;
+&lt;path d=&quot;M-5-8H4M-5 8H4&quot; stroke=&quot;#123e69&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;circle cx=&quot;-2&quot; r=&quot;3.5&quot; fill=&quot;white&quot;/&gt;
+&lt;path d=&quot;M3-4L7 0 3 4&quot; stroke=&quot;#83faff&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/&gt;
+&lt;/g&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;footer&gt;
+&lt;span&gt;&lt;i style=&quot;background:#a4e6fa&quot;&gt;&lt;/i&gt;已清扫&lt;/span&gt;
+&lt;span&gt;&lt;i style=&quot;background:#126ed7;height:3px&quot;&gt;&lt;/i&gt;行进轨迹&lt;/span&gt;
+&lt;span&gt;&lt;i style=&quot;background:#527faa&quot;&gt;&lt;/i&gt;积泥&lt;/span&gt;
+&lt;span&gt;&lt;i style=&quot;background:#00aab7&quot;&gt;&lt;/i&gt;复扫&lt;/span&gt;
+&lt;/footer&gt;
+&lt;nav&gt;&lt;button id=&quot;play&quot;&gt;开始巡扫&lt;/button&gt;&lt;button id=&quot;speed&quot;&gt;常速 ×1&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;重置&lt;/button&gt;&lt;/nav&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),p=[];
+function go(x,y){p.push([12+x*24,12+y*24])}
+go(0,0);go(6,0);go(6,1);go(0,1);go(0,2);go(6,2);
+go(6,3);go(5,3);go(5,4);go(6,4);go(6,5);go(5,5);
+go(5,6);go(1,6);go(1,3);go(0,3);go(0,6);go(6,6);
+go(6,7);go(0,7);go(0,8);go(7,8);go(7,9);go(0,9);go(14,9);
+go(14,8);go(8,8);go(8,7);go(14,7);go(14,6);go(8,6);
+go(8,5);go(11,5);go(11,4);go(8,4);go(8,3);go(14,3);
+go(14,2);go(8,2);go(8,1);go(14,1);go(14,0);go(8,0);
+go(11,0);
+for(let id of [&#x27;plan&#x27;,&#x27;wash&#x27;,&#x27;route&#x27;])$(id).setAttribute(&#x27;d&#x27;,&#x27;M&#x27;+p.join(&#x27;L&#x27;));
+$(&#x27;again&#x27;).setAttribute(&#x27;d&#x27;,&#x27;M276 12V48H294V12H312V48H330V12H348V48H276V12&#x27;);
+let L=$(&#x27;route&#x27;).getTotalLength(),R=$(&#x27;again&#x27;).getTotalLength(),end=2+L/165+R/75,t=0,run=false,v=1,last=0;
+function draw(){
+let a=Math.min(t/2,1),b=Math.min(L,Math.max(0,t-2)*165),c=Math.min(R,Math.max(0,t-2-L/165)*75);
+$(&#x27;mask&#x27;).setAttribute(&#x27;width&#x27;,360*a);
+$(&#x27;scan&#x27;).setAttribute(&#x27;transform&#x27;,`translate(${360*a} 0)`);
+$(&#x27;scan&#x27;).style.opacity=a===1?0:1;
+$(&#x27;plan&#x27;).style.opacity=a;
+for(let id of [&#x27;wash&#x27;,&#x27;route&#x27;,&#x27;again&#x27;]){
+let d=id===&#x27;again&#x27;?c:b;
+$(id).style.strokeDasharray=d+&#x27; 9999&#x27;;
+$(id).style.visibility=d?&#x27;visible&#x27;:&#x27;hidden&#x27;
+}
+$(&#x27;mud&#x27;).style.opacity=1-c/R;
+let path=$(c?&#x27;again&#x27;:&#x27;route&#x27;),d=c||b,q=path.getPointAtLength(d),r=path.getPointAtLength(Math.max(0,d-1));
+$(&#x27;bot&#x27;).setAttribute(&#x27;transform&#x27;,`translate(${q.x} ${q.y}) rotate(${Math.atan2(q.y-r.y,q.x-r.x)*180/Math.PI})`);
+$(&#x27;phase&#x27;).textContent=t&gt;=end?&#x27;✓　巡扫完成&#x27;:a&lt;1?&#x27;01　室内建图&#x27;:c?&#x27;03　积泥局部复扫&#x27;:&#x27;02　绕障往返覆盖&#x27;;
+$(&#x27;percent&#x27;).textContent=$(&#x27;bar&#x27;).style.width=Math.floor(t/end*100)+&#x27;%&#x27;;
+$(&#x27;play&#x27;).textContent=run?&#x27;暂停&#x27;:t&gt;=end?&#x27;再来一次&#x27;:t?&#x27;继续巡扫&#x27;:&#x27;开始巡扫&#x27;
+}
+function tick(now){
+if(run){t=Math.min(end,t+Math.min(.05,(now-last)/1000)*v);if(t&gt;=end)run=false;draw()}
+last=now;requestAnimationFrame(tick)
+}
+$(&#x27;play&#x27;).onclick=()=&gt;{if(t&gt;=end)t=0;run=!run;draw()};
+$(&#x27;speed&#x27;).onclick=()=&gt;{v=3-v;$(&#x27;speed&#x27;).textContent=v===1?&#x27;常速 ×1&#x27;:&#x27;加速 ×2&#x27;};
+$(&#x27;reset&#x27;).onclick=()=&gt;{run=false;t=0;draw()};
+draw();requestAnimationFrame(tick)
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article><article><div class="bar"><b>06B</b><button data-pick="06B" aria-pressed="false">选 B</button></div><iframe title="路径优化 06B" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;分区回扫&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;background:white;color:#123f70;font:14px system-ui,sans-serif}main{max-width:600px;margin:auto;padding:14px}header,footer,nav,.info{display:flex;align-items:center;justify-content:space-between}h2{font-size:23px;margin:0;letter-spacing:2px}small{color:#517da7;font-size:12px}.sub{margin:5px 0 16px;color:#527695}.info{font-size:12px;color:#7895af}.active{color:#0769df;font-weight:bold}.line{height:1px;background:#cdddEF;flex:1;margin:0 8px}svg{display:block;width:100%;margin:6px 0}footer{font-size:12px;gap:5px}i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}nav{gap:8px;margin-top:16px}button{cursor:pointer;border:1px solid #c9def4;background:#f2f8ff;color:#175b9f;border-radius:9px;font:600 14px system-ui;height:42px;flex:1}button:first-child{background:#0969da;color:white;border:none;flex:1.5}button:active{transform:scale(.96)}.meter{height:4px;background:#e4effb;border-radius:4px;margin:12px 0}.meter div{height:100%;background:#0784ec;border-radius:4px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h2&gt;分区回扫&lt;/h2&gt;&lt;small&gt;自主路径优化 · 设计示意&lt;/small&gt;&lt;/header&gt;
+&lt;div class=&quot;sub&quot;&gt;室内清淤机器人 / 俯视作业图&lt;/div&gt;
+&lt;div class=&quot;info&quot;&gt;&lt;span&gt;01 室内建图&lt;/span&gt;&lt;b class=&quot;line&quot;&gt;&lt;/b&gt;&lt;span&gt;02 避障覆盖&lt;/span&gt;&lt;b class=&quot;line&quot;&gt;&lt;/b&gt;&lt;span&gt;03 积泥复扫&lt;/span&gt;&lt;/div&gt;
+&lt;svg viewBox=&quot;0 0 460 350&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-label=&quot;机器人绕过隔墙和障碍，往返清扫并复扫积泥区&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;28&quot; height=&quot;28&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M28 0H0V28&quot; fill=&quot;none&quot; stroke=&quot;#d5e7f7&quot;/&gt;&lt;/pattern&gt;
+&lt;pattern id=&quot;hatch&quot; width=&quot;7&quot; height=&quot;7&quot; patternUnits=&quot;userSpaceOnUse&quot; patternTransform=&quot;rotate(45)&quot;&gt;&lt;rect width=&quot;7&quot; height=&quot;7&quot; fill=&quot;#d5e7fa&quot;/&gt;&lt;path d=&quot;M0 0V7&quot; stroke=&quot;#83acd6&quot; stroke-width=&quot;3&quot;/&gt;&lt;/pattern&gt;
+&lt;linearGradient id=&quot;beam&quot;&gt;&lt;stop stop-color=&quot;#00baff&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#00baff&quot; stop-opacity=&quot;.35&quot;/&gt;&lt;/linearGradient&gt;
+&lt;clipPath id=&quot;clip&quot;&gt;&lt;rect id=&quot;reveal&quot; width=&quot;392&quot; height=&quot;280&quot;/&gt;&lt;/clipPath&gt;
+&lt;/defs&gt;
+&lt;g fill=&quot;none&quot; stroke=&quot;#89afd4&quot;&gt;&lt;path d=&quot;M34 22V10M426 22V10M34 16H180M280 16H426M19 35H7M19 315H7M13 35V315&quot;/&gt;&lt;path d=&quot;M436 35h12v12M436 315h12v-12&quot;/&gt;&lt;/g&gt;
+&lt;text x=&quot;230&quot; y=&quot;21&quot; text-anchor=&quot;middle&quot; fill=&quot;#587fa6&quot; font-size=&quot;13&quot; letter-spacing=&quot;3&quot;&gt;室内平面&lt;/text&gt;
+&lt;g transform=&quot;translate(34 35)&quot;&gt;
+&lt;rect x=&quot;-4&quot; y=&quot;3&quot; width=&quot;400&quot; height=&quot;284&quot; rx=&quot;4&quot; fill=&quot;#c2d9f1&quot;/&gt;
+&lt;rect width=&quot;392&quot; height=&quot;280&quot; fill=&quot;#f7fbff&quot; stroke=&quot;#174e88&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;g clip-path=&quot;url(#clip)&quot;&gt;
+&lt;rect width=&quot;392&quot; height=&quot;280&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;g id=&quot;swept&quot; fill=&quot;#bde7ff&quot;/&gt;
+&lt;g id=&quot;blocks&quot; stroke=&quot;#28639d&quot; stroke-width=&quot;2&quot; fill=&quot;url(#hatch)&quot;&gt;
+&lt;rect x=&quot;84&quot; y=&quot;56&quot; width=&quot;56&quot; height=&quot;84&quot; rx=&quot;4&quot;/&gt;
+&lt;rect x=&quot;280&quot; y=&quot;196&quot; width=&quot;56&quot; height=&quot;56&quot; rx=&quot;4&quot;/&gt;
+&lt;path d=&quot;M224 0V168H252V0&quot; fill=&quot;#28639d&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M230 0V161H246&quot; stroke=&quot;#659aca&quot; stroke-width=&quot;3&quot; fill=&quot;none&quot;/&gt;
+&lt;g id=&quot;mud&quot; transform=&quot;translate(168 224)&quot; fill=&quot;#e49b43&quot;&gt;
+&lt;path d=&quot;M-24-9Q-17-28 2-20T23-4Q32 14 10 20T-17 13Q-31 9-24-9&quot; opacity=&quot;.4&quot;/&gt;
+&lt;circle cx=&quot;-10&quot; cy=&quot;-9&quot; r=&quot;7&quot;/&gt;&lt;circle cx=&quot;9&quot; cy=&quot;8&quot; r=&quot;9&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;-11&quot; r=&quot;4&quot;/&gt;&lt;circle cx=&quot;-11&quot; cy=&quot;12&quot; r=&quot;4&quot;/&gt;
+&lt;circle r=&quot;32&quot; fill=&quot;none&quot; stroke=&quot;#d88b30&quot; stroke-dasharray=&quot;4 4&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;/g&gt;
+&lt;g fill=&quot;none&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;&gt;
+&lt;path id=&quot;plan&quot; stroke=&quot;#659dce&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;4 5&quot;/&gt;
+&lt;path id=&quot;trail&quot; stroke=&quot;#0976df&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;path id=&quot;again&quot; stroke=&quot;#00a69d&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;scan&quot;&gt;&lt;rect x=&quot;-65&quot; width=&quot;65&quot; height=&quot;280&quot; fill=&quot;url(#beam)&quot;/&gt;&lt;path d=&quot;M0 0V280&quot; stroke=&quot;#00baff&quot; stroke-width=&quot;3&quot;/&gt;&lt;/g&gt;
+&lt;/g&gt;
+&lt;g id=&quot;bot&quot;&gt;
+&lt;circle r=&quot;13&quot; fill=&quot;white&quot; stroke=&quot;#0864c7&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;rect x=&quot;-9&quot; y=&quot;-10&quot; width=&quot;16&quot; height=&quot;20&quot; rx=&quot;5&quot; fill=&quot;#0864c7&quot;/&gt;
+&lt;path d=&quot;M9-9V9&quot; stroke=&quot;#00b9da&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;circle cx=&quot;-2&quot; r=&quot;5&quot; fill=&quot;white&quot;/&gt;&lt;circle cx=&quot;-2&quot; r=&quot;2.5&quot; fill=&quot;#1863ad&quot;/&gt;
+&lt;/g&gt;
+&lt;/g&gt;
+&lt;text id=&quot;status&quot; x=&quot;230&quot; y=&quot;343&quot; text-anchor=&quot;middle&quot; font-size=&quot;15&quot; font-weight=&quot;600&quot; fill=&quot;#1764ad&quot;/&gt;
+&lt;/svg&gt;
+&lt;footer&gt;&lt;span&gt;&lt;i style=&quot;background:#28639d&quot;&gt;&lt;/i&gt;墙体 / 障碍&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:#bde7ff&quot;&gt;&lt;/i&gt;已覆盖&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:#e49b43&quot;&gt;&lt;/i&gt;积泥&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:#00a69d&quot;&gt;&lt;/i&gt;复扫&lt;/span&gt;&lt;/footer&gt;
+&lt;div class=&quot;meter&quot;&gt;&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;nav&gt;&lt;button id=&quot;go&quot;&gt;开始演示&lt;/button&gt;&lt;button id=&quot;speed&quot;&gt;速度 ×1&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;重置&lt;/button&gt;&lt;/nav&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=s=&gt;document.getElementById(s),X=n=&gt;n%14,Y=n=&gt;n/14|0,P=n=&gt;[X(n)*28+14,Y(n)*28+14],free=n=&gt;{
+let x=X(n),y=Y(n);
+return n&gt;=0&amp;&amp;n&lt;140&amp;&amp;!(x==8&amp;&amp;y&lt;6||x&gt;=3&amp;&amp;x&lt;=4&amp;&amp;y&gt;=2&amp;&amp;y&lt;=4||x&gt;=10&amp;&amp;x&lt;=11&amp;&amp;y&gt;=7&amp;&amp;y&lt;=8)
+};
+let route=[0],seen=new Set(route);
+function reach(n){
+let q=[[route.at(-1)]],v=new Set(q[0]);
+for(let a of q){
+let k=a.at(-1);
+if(k==n){for(let j of a.slice(1)){route.push(j);seen.add(j)}return}
+for(let j of [k+1,k-1,k+14,k-14])
+if(free(j)&amp;&amp;Math.abs(X(j)-X(k))&lt;=1&amp;&amp;!v.has(j)){v.add(j);q.push([...a,j])}
+}}
+for(let [l,r,b] of [[0,7,6],[9,13,6],[0,13,10]])
+for(let y=b==10?6:0;y&lt;b;y++)
+for(let i=l;i&lt;=r;i++){
+let n=y*14+(y%2?r+l-i:i);
+if(free(n)&amp;&amp;!seen.has(n))reach(n)
+}
+reach(103);
+let cut=route.length-1;
+for(let n of [104,118,117,103,117,118,104,103])reach(n);
+let end=route.length-1,t=0,run=false,rate=1,last=0;
+const path=a=&gt;a.length?&#x27;M&#x27;+a.map(P).join(&#x27;L&#x27;):&#x27;&#x27;;
+$(&#x27;plan&#x27;).setAttribute(&#x27;d&#x27;,path(route.slice(0,cut+1)));
+function draw(){
+let z=Math.max(0,t-15),i=Math.min(end-1,Math.floor(z)),f=z-i,[x,y]=P(route[i]),[u,v]=P(route[i+1]),p=[x+(u-x)*f,y+(v-y)*f],stage=t&lt;15?0:z&lt;cut?1:2;
+$(&#x27;bot&#x27;).setAttribute(&#x27;transform&#x27;,`translate(${p}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI})`);
+$(&#x27;reveal&#x27;).setAttribute(&#x27;width&#x27;,t?Math.min(392,t/15*392):392);
+$(&#x27;scan&#x27;).setAttribute(&#x27;transform&#x27;,`translate(${t&amp;&amp;t&lt;15?t/15*392:-100})`);
+$(&#x27;plan&#x27;).style.opacity=stage==0&amp;&amp;t?0:.75;
+$(&#x27;trail&#x27;).setAttribute(&#x27;d&#x27;,z?path(route.slice(0,Math.min(i,cut)+1))+(z&lt;cut?&#x27;L&#x27;+p:&#x27;&#x27;):&#x27;&#x27;);
+$(&#x27;again&#x27;).setAttribute(&#x27;d&#x27;,z&gt;=cut?path(route.slice(cut,i+1))+&#x27;L&#x27;+p:&#x27;&#x27;);
+$(&#x27;mud&#x27;).style.opacity=Math.min(1,(end-z)/8);
+let visited=new Set(route.slice(0,z?Math.floor(z)+1:0));
+$(&#x27;swept&#x27;).innerHTML=[...visited].map(n=&gt;`&lt;rect x=&quot;${X(n)*28+1}&quot; y=&quot;${Y(n)*28+1}&quot; width=&quot;26&quot; height=&quot;26&quot; rx=&quot;3&quot;/&gt;`).join(&#x27;&#x27;);
+document.querySelectorAll(&#x27;.info span&#x27;).forEach((e,j)=&gt;e.className=j==stage?&#x27;active&#x27;:&#x27;&#x27;);
+$(&#x27;status&#x27;).textContent=!t?&#x27;待启动 · 虚线为规划路线&#x27;:z&gt;=end?&#x27;覆盖完成 · 积泥区已复扫&#x27;:stage==0?&#x27;扫描边界 · 标记障碍&#x27;:stage==1?&#x27;往返清淤 · 覆盖 &#x27;+Math.floor(visited.size/seen.size*100)+&#x27;%&#x27;:&#x27;积泥区 · 交叉往返复扫&#x27;;
+$(&#x27;bar&#x27;).style.width=t/(end+15)*100+&#x27;%&#x27;;
+$(&#x27;go&#x27;).textContent=run?&#x27;暂停&#x27;:!t?&#x27;开始演示&#x27;:z&gt;=end?&#x27;再演一次&#x27;:&#x27;继续&#x27;
+}
+function tick(now){
+if(run){t=Math.min(end+15,t+Math.min(60,now-last)*rate*.008);if(t&gt;=end+15)run=false;draw()}
+last=now;requestAnimationFrame(tick)
+}
+$(&#x27;go&#x27;).onclick=()=&gt;{if(t&gt;=end+15)t=0;run=!run;draw()};
+$(&#x27;speed&#x27;).onclick=()=&gt;{rate=rate==1?2:rate==2?4:1;$(&#x27;speed&#x27;).textContent=&#x27;速度 ×&#x27;+rate};
+$(&#x27;reset&#x27;).onclick=()=&gt;{t=0;run=false;draw()};
+draw();requestAnimationFrame(tick)
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article></div></section></main><footer><span>选择后可复制编号，回群里讨论</span><button>复制选择</button></footer>
+<script>const choices={},sections=[...document.querySelectorAll('section')],summary=document.querySelector('footer span');for(const s of sections){const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.tab;document.querySelector('nav div').append(a);for(const b of s.querySelectorAll('.bar button'))b.onclick=()=>{choices[s.id]=b.dataset.pick;for(const c of s.querySelectorAll('[data-pick]')){c.classList.toggle('on',b===c);c.setAttribute('aria-pressed',b===c)}summary.textContent=Object.keys(choices).sort().map(k=>choices[k]).join(' · ')}}
+function sync(){let i=Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<160));document.querySelectorAll('nav a').forEach((a,j)=>a.toggleAttribute('aria-current',j===i))}onscroll=sync;sync();document.querySelector('footer button').onclick=async function(){if(!Object.keys(choices).length)return;try{await navigator.clipboard.writeText(summary.textContent);this.textContent='已复制'}catch{this.textContent='请长按编号复制'}setTimeout(()=>this.textContent='复制选择',1600)};</script></html>
