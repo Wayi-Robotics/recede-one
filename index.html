@@ -79,6 +79,11 @@ h1 span:last-child,.blue{color:var(--blue)}
 .slide-bar{position:absolute;inset:auto var(--pad) clamp(24px,2.5vw,42px);pointer-events:none}
 .slide-tools,.tag{pointer-events:auto}
 .slide-tools{gap:10px}
+.hero-dots{display:flex;align-items:center;gap:7px;margin-left:2px}
+.hero-dots button{width:24px;height:24px;display:grid;place-items:center;position:relative}
+.hero-dots button:after{content:'';width:7px;height:7px;border-radius:50%;background:#13233955;transition:width .28s,background .28s}
+.hero-dots button[aria-current=true]:after{width:24px;border-radius:5px;background:var(--blue)}
+@media(prefers-reduced-motion:reduce){.hero-dots button:after{transition:none}}
 .round{border:1px solid #102b4940}
 .round:hover{background:var(--ink);border-color:var(--ink);color:white}
 .prev svg{transform:rotate(180deg)}
@@ -104,6 +109,36 @@ h2+.copy{margin-top:26px}
 .copy+.copy{margin-top:14px}
 html:lang(zh-CN) :is(h2,h3){letter-spacing:-.04em;line-height:1.23}
 html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
+
+/* Our Story: one continuous, evidence-led chapter */
+.story-nav{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin-bottom:clamp(48px,6vw,92px);font-size:13px;color:var(--muted)}
+.story-nav a{position:relative;padding:3px 0}.story-nav a:before{content:attr(data-index);color:var(--blue);font-variant-numeric:tabular-nums;margin-right:7px;font-weight:650}.story-nav a:hover{color:var(--blue)}
+.story-part{scroll-margin-top:calc(var(--header) + 18px)}.story-principles{margin-top:clamp(34px,4vw,60px);padding:clamp(22px,3vw,38px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px)}.principle-index{display:block;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:12px}.story-principles h3{font-size:clamp(20px,1.7vw,28px);margin-bottom:8px}.story-principles p{color:var(--muted);font-size:15px;line-height:1.65}.principles-note{grid-column:1/-1;margin-top:-4px;color:var(--muted);font-size:12px}.principles-note a{color:#004fce;text-decoration:underline;text-underline-offset:3px}
+
+.story-part+.story-part{margin-top:clamp(88px,10vw,168px);padding-top:clamp(54px,6vw,96px);border-top:1px solid var(--line)}
+.story-kicker{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:650;margin-bottom:12px}
+.story-kicker strong{color:var(--blue);font-weight:700}
+.story-part-head{display:grid;grid-template-columns:1.12fr .88fr;gap:8%;align-items:end;margin-bottom:clamp(28px,4vw,60px)}
+.story-part-head .copy{max-width:34em}
+.global-grid{display:grid;grid-template-columns:2fr 1fr;gap:clamp(20px,3vw,52px);align-items:start}
+.global-grid figure,.world-card{min-width:0}.story-image{border-radius:14px;overflow:hidden;background:var(--wash)}
+.story-image img{aspect-ratio:16/10;object-fit:cover}.story-image figcaption{padding-right:5px}
+.world-card{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,42px)}
+.world-card .story-image img{aspect-ratio:4/3}.world-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.world-head h3{font-size:clamp(20px,1.8vw,28px)}
+.world-controls{display:flex;gap:7px}.world-controls button{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}.world-controls button:hover{color:var(--blue);border-color:var(--blue)}.world-controls svg{width:16px;height:16px}.world-controls .prev svg{transform:rotate(180deg)}
+.world-dots{display:flex;align-items:center;gap:8px;margin-top:18px}.world-dots button{width:8px;height:8px;border-radius:50%;background:#b8c6d5}.world-dots button[aria-current=true]{background:var(--blue);width:22px;border-radius:5px}.world-dots button:focus-visible{outline-offset:4px}
+.world-note{font-size:12px;color:var(--muted);margin-top:12px}
+.death-data{margin-top:clamp(28px,4vw,58px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.death-data-head{display:flex;justify-content:space-between;gap:24px;align-items:baseline;margin-bottom:20px}.death-data h3{font-size:clamp(20px,2vw,30px)}.death-data-head span{font-size:13px;color:var(--muted)}
+.death-bars{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}.death-bar strong{display:block;font-size:clamp(34px,4vw,62px);letter-spacing:-.055em;line-height:1;color:var(--blue)}.death-bar p{margin-top:8px;color:var(--muted);font-size:14px}.bar-track{height:9px;background:#e2eaf3;margin-top:17px;position:relative;border-radius:6px;overflow:hidden}.bar-fill{height:100%;background:var(--blue);border-radius:6px}.death-bar:first-child .bar-fill{width:100%}.death-bar:last-child .bar-fill{width:94.7%}.death-source{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:18px;color:var(--muted);font-size:12px}.death-source a{color:#004fce;text-decoration:underline;text-underline-offset:3px}.causal-note{margin-top:17px;padding:14px 16px;border-left:3px solid var(--blue);background:var(--wash);color:var(--muted);font-size:13px;line-height:1.6}
+.sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}.source-list{display:grid;gap:18px}.source-item{border-top:1px solid var(--line);padding-top:18px}.source-item h3{font-size:clamp(20px,1.7vw,28px);margin-bottom:7px}.source-item p{color:var(--muted);font-size:clamp(15px,1.1vw,18px);line-height:1.65}
+.hazard-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}.hazard-strip div{min-width:0;color:var(--muted);font-size:11px;text-align:center}.hazard-strip .icon{display:block;width:30px;height:30px;margin:0 auto 6px;color:var(--blue);stroke-width:1.5}.field-finding{grid-column:1/-1;margin-top:24px;padding:15px 18px;border-left:3px solid var(--blue);background:var(--wash);color:var(--muted);font-size:14px;line-height:1.65}.world-card figcaption small{display:block;margin-top:8px;font-size:11px}.world-card figcaption a{color:#004fce;text-decoration:underline;text-underline-offset:3px}.world-slide figcaption strong,.world-slide figcaption span{display:block}.world-slide figcaption small{display:block}
+
+.risk-pathway{margin-top:clamp(46px,6vw,90px);background:var(--wash);border-radius:18px;padding:clamp(24px,4vw,58px);display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center}.risk-pathway-copy h3{font-size:clamp(26px,2.7vw,44px);margin-bottom:14px}.risk-pathway-copy p{color:var(--muted);font-size:15px;line-height:1.7}.risk-toggle{margin-top:22px}.risk-drawing{width:100%;height:auto}.risk-drawing .route{stroke-dasharray:7 9;stroke-dashoffset:0}.risk-drawing .route,.risk-drawing .node{transition:opacity .3s}.risk-drawing .node{opacity:.38}.risk-drawing.playing .node{opacity:1}.risk-drawing.playing .route{animation:riskflow 1.2s linear infinite}.risk-drawing .organ{opacity:.28;transition:opacity .3s}.risk-drawing.playing .organ{opacity:.8}@keyframes riskflow{to{stroke-dashoffset:-32}}
+.prototype-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}.prototype-grid .still img{aspect-ratio:16/10;object-fit:cover}.evidence-note{padding:22px 24px;background:var(--wash);border-left:3px solid var(--blue);color:var(--muted);font-size:15px;line-height:1.7}.evidence-note strong{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}.prototype-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.prototype-photos figcaption{font-size:12px}
+.plan-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:7%;align-items:center}.plan-grid .still img{aspect-ratio:16/10;object-fit:cover}.plan-list{display:grid;gap:16px}.plan-item{display:grid;grid-template-columns:16px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px}.plan-item:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px}.plan-item strong{display:block;font-size:17px}.plan-item p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.55}.runtime-note{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 14px;background:var(--wash);font-size:13px;color:var(--muted)}.runtime-note strong{color:var(--ink);font-size:20px}
+@media(max-width:920px){.story-part-head,.global-grid,.sources-grid,.risk-pathway,.prototype-grid,.plan-grid,.story-principles{grid-template-columns:1fr;gap:28px}.world-card{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.story-part+.story-part{margin-top:82px}.prototype-photos{gap:12px}}
+@media(max-width:740px){.story-nav{gap:8px 15px;font-size:12px}.story-nav a{flex:0 0 calc(50% - 8px)}.death-data-head{display:block}.death-data-head span{display:block;margin-top:6px}.death-bars{gap:16px}.death-bar strong{font-size:34px}.death-bar p{font-size:12px}.risk-pathway{padding:22px 18px;border-radius:14px}.prototype-photos{grid-template-columns:1fr 1fr}.plan-list{gap:13px}}
 .problem-intro{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
 .problem-intro em{font-family:Story,Georgia,serif;font-weight:400;letter-spacing:-.045em}
 html:lang(zh-CN) .problem-intro em{font:inherit}
@@ -160,13 +195,15 @@ html:lang(zh-CN) .mud-risk p{line-height:1.75}
 .field-research figcaption{font-size:clamp(13px,1.08vw,16px);text-wrap:pretty}
 .field-place{display:flex;align-items:center;gap:6px;margin-top:22px;color:var(--blue);font-size:14px;font-weight:550}
 .field-place .icon{width:18px;height:18px}
-.field-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,34px)}
+.field-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(18px,2vw,34px)}
+.field-gallery strong{display:block;color:var(--ink);font-size:clamp(16px,1.32vw,22px);font-weight:630;line-height:1.35;margin-bottom:4px}
 @media(max-width:920px){
  .field-research{grid-template-columns:1fr;gap:28px}
  .field-place{margin-top:14px}
 }
 @media(max-width:660px){
- .field-gallery{grid-template-columns:1fr;gap:26px}
+ .field-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .field-gallery strong{font-size:15px}
  .field-research figcaption{margin-top:9px;font-size:14px}
 }
 .team-photos{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(20px,3vw,56px);align-items:end}
@@ -245,6 +282,8 @@ ol{list-style:none;padding:0}
 .process li .icon{width:34px;height:34px;stroke-width:1.4}
 .process .copy{margin-top:10px;font-size:clamp(15px,1.2vw,19px)}
 footer .row{padding-block:42px;gap:20px}
+.brand-placeholders{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:48px}.brand-placeholders article{border:1px solid var(--line);padding:28px;min-height:160px}.brand-placeholders h3{font-size:24px;margin-bottom:16px}.brand-placeholders p{font-size:14px;color:var(--muted);line-height:1.7}@media(max-width:740px){.brand-placeholders{grid-template-columns:1fr}.brand-placeholders article{min-height:0;padding:22px}}
+.member-placeholders{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:48px}.member-placeholders article{border-top:2px solid var(--line);padding-top:20px}.member-placeholders span{font-size:13px;color:var(--blue)}.member-placeholders h3{font-size:20px;margin:24px 0 12px}.member-placeholders p{font-size:14px;color:var(--muted);line-height:1.6}@media(max-width:920px){.member-placeholders{grid-template-columns:repeat(2,1fr);gap:28px 16px}.member-placeholders h3{font-size:17px;margin-top:18px}}
 footer small{color:var(--muted)}
 /* Shared media viewer */
 html:has(dialog[open]){overflow:hidden}
@@ -323,7 +362,15 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 }
 @media(max-width:370px){.languages svg{display:none}.actions{gap:12px}.actions .link,.actions .pill,.switches button{font-size:13px}.actions .pill,.switches button{padding-inline:11px}.actions .pill{gap:6px}.switches button{gap:3px}.switches .icon{width:16px}.tag{font-size:10px;padding:9px 10px;gap:4px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-</style>
+.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0} .demo .system,.ip-block{margin-top:clamp(44px,6vw,96px);padding-top:clamp(36px,5vw,76px);border-top:1px solid #cbd6e3}
+ .system ol{list-style:none;padding:20px clamp(18px,3vw,42px);background:#eff5fc;border-radius:20px;counter-reset:stage}
+ .system li{counter-increment:stage;display:flex;align-items:center;gap:16px;padding:15px 0;font-weight:600;line-height:1.4}
+ .system li+li{border-top:1px solid #d3e1f1}
+ .system li:before{content:counter(stage,decimal-leading-zero);color:var(--blue);font-variant-numeric:tabular-nums}
+ .system details{margin-top:20px;line-height:1.55;color:var(--muted)}.system summary{cursor:pointer;color:var(--blue);font-weight:600}.system details p{margin-top:12px}
+ .ip-block h2{font-size:clamp(28px,3vw,46px);margin:14px 0 26px}.ip-block p{line-height:1.6;margin:12px 0;overflow-wrap:anywhere}
+ @media(min-width:921px){.system:nth-of-type(odd) ol{grid-area:1/1}.system:nth-of-type(odd)>div{grid-area:1/2}}
+.route-demo{grid-column:1/-1;width:100%;margin-top:36px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}.route-demo{width:100%;height:1420px;border:0;display:block}@media(max-width:600px){.route-demo iframe{height:970px}}</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -337,13 +384,12 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <symbol id="play" viewBox="0 0 24 24"><path stroke-width="1" fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
 </svg>
 <header><div class="row frame">
- <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <a class="brand" href="index.html"><img class="mark" src="assets/conrad/brand/mark.webp" alt="" width="783" height="351"><span data-zh="退潮一号">Recede One</span></a>
  <nav id="nav" aria-label="Main navigation" data-label="主导航">
-  <a href="#story" data-zh="灾情与风险">The Problem</a>
-  <a href="#field-research" data-zh="实地调研">Field Research</a>
-  <a href="#demo" data-zh="工作原理">How it works</a>
-  <a href="#tests" data-zh="样机试验">Prototype tests</a>
-  <a href="#community" data-zh="社区与团队">Community &amp; Team</a>
+  <a href="index.html" aria-current="page" data-zh="工作原理">How it works</a>
+  <a href="tests.html" data-zh="样机试验">Prototype tests</a>
+  <a href="team.html" data-zh="社区与团队">Community &amp; Team</a>
+  <a href="story.html" data-zh="我们的故事">Our Story</a>
  </nav>
  <div class="languages" role="group" aria-label="Language" data-label="语言">
   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
@@ -370,116 +416,28 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   <p data-zh="我们正在研制一台遥控机器人，帮受灾家庭吸走屋里的湿泥，少弯腰，少碰脏水。">We’re building a remote-controlled robot to help families clear wet mud from their homes after a flood.</p>
   <div class="actions">
    <a class="pill" href="#demo"><span data-zh="看工作原理">How it works</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-   <button class="link" id="watch" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke-width="1" d="M10 8.4v7.2l5.8-3.6Z"/></svg><span data-zh="看试验实拍">Watch tests</span></button>
+   <a class="link" href="tests.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke-width="1" d="M10 8.4v7.2l5.8-3.6Z"/></svg><span data-zh="看试验实拍">Watch tests</span></a>
   </div>
  </div></div>
  <div class="slide-bar row">
   <div class="slide-tools">
    <button class="round prev" aria-label="Previous image" data-label="上一张图片"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
    <button class="round forward" aria-label="Next image" data-label="下一张图片"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+   <div class="hero-dots" role="group" aria-label="Product slides" data-label="产品轮播">
+    <button type="button" data-slide="0" aria-current="true" aria-label="Product slide 1: design render" data-label="产品图 1：设计渲染图"></button>
+    <button type="button" data-slide="1" aria-current="false" aria-label="Product slide 2: physical side view" data-label="产品图 2：实物侧视图"></button>
+    <button type="button" data-slide="2" aria-current="false" aria-label="Product slide 3: design discussion" data-label="产品图 3：设计讨论"></button>
+   </div>
    <div class="index" aria-hidden="true"><span>01</span><div class="rail"></div><span>03</span></div>
   </div>
-  <button class="tag" aria-haspopup="dialog" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="06R 轮腿版 · 设计渲染图">06R wheel-leg design · Render</span></button>
+  <button class="tag" aria-haspopup="dialog" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号轮腿版 · 设计渲染图">Recede One wheel-leg design · Render</span></button>
  </div>
 </section>
-<section id="story" class="frame section" aria-labelledby="problem-title">
- <div class="problem-intro">
-  <div>
-   <div class="label" data-zh="灾情与风险 · 2026 年广西洪灾">The Problem / Guangxi floods, 2026</div>
-   <h2 id="problem-title"><span data-zh="洪水退去，">The water recedes.</span> <span class="blue"><em data-zh="淤泥还在屋里。">The mud stays.</em></span></h2>
-   <p class="copy" data-zh="2026 年广西洪灾过后，受灾住宅里留下了大量受污染的淤泥。街上的大型清淤车开不进狭窄的房间，居民往往只能弯下腰，一铲一铲地清理。">After the 2026 floods in Guangxi, families faced rooms full of contaminated mud. The machines that clear streets can’t fit through narrow doorways, so residents often have to shovel it out by hand.</p>
-  </div>
-  <div>
-   <div class="hazard">
-    <svg class="icon symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 5q2-3 4 0l12 21q1 2-2 2H4q-3 0-2-2Z"/><path d="M16 12v7m0 4v.5" stroke-width="2.4"/></svg>
-    <div><h3 data-zh="物理威胁">Physical hazards</h3>
-     <p class="copy" data-zh="淤泥遮住了脚下的危险。尖锐杂物可能划伤手脚，受损电线可能导致触电，藏在泥水中的蛇也可能咬伤清淤人员。">Mud can hide sharp debris that cuts hands and feet, damaged wiring that poses a shock hazard, and even snakes that may bite.</p>
-    </div>
-   </div>
-   <div class="hazard">
-    <svg class="icon symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C13 8 6 15 6 20a10 10 0 0 0 20 0C26 15 19 8 16 3Z"/><path d="M11 20a5 5 0 0 0 5 5"/></svg>
-    <div><h3 data-zh="感染风险">Infection risk</h3>
-     <p class="copy" data-zh="哪怕只是一道小划痕，也可能让污染泥水中的病原体进入人体。钩端螺旋体就是其中一种。">Even a small cut can give bacteria in contaminated water or mud a way into the body. Leptospira are one example.</p>
-  <a class="link" href="https://www.cdc.gov/leptospirosis/about/index.html" target="_blank" rel="noopener noreferrer"><span data-zh="美国疾控中心谈洪水与钩端螺旋体病">CDC on floods and leptospirosis</span><svg class="icon" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
-   </div>
-  </div>
- </div>
- <section class="mud-risk" id="leptospirosis" aria-labelledby="risk-title">
-  <h3 id="risk-title"><span data-zh="藏在淤泥里的">The hidden risk </span><span class="blue" data-zh="感染风险">in the mud</span></h3>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge the CDC micrograph of Leptospira" data-label="放大 CDC 钩端螺旋体显微图">
-    <img loading="lazy" decoding="async" width="700" height="463" src="assets/conrad/leptospira-cdc.webp" alt="Scanning electron micrograph showing two slender, spiral-shaped Leptospira interrogans bacteria on a filter" data-alt="扫描电镜图：滤膜上有两条细长、呈螺旋状的问号钩端螺旋体。">
-   </button>
-   <figcaption>
-    <a href="https://wwwn.cdc.gov/phil/Details.aspx?pid=1220" target="_blank" rel="noopener noreferrer" data-zh="图片来源：美国 CDC 公共卫生图像库">Source: CDC Public Health Image Library (PHIL)</a>
-    <span data-zh="摄影：Janice Haney Carr · PHIL 1220">Photo: Janice Haney Carr · PHIL 1220</span>
-    <span data-zh="CDC 扫描电镜资料图，非本项目采样结果。">CDC electron micrograph, not a sample from our project.</span>
-   </figcaption>
-  </figure>
-  <ol class="illness" aria-label="How leptospirosis can develop" data-label="钩端螺旋体病可能的病程">
-   <li>
-    <strong data-zh="泥水中的病菌">Contaminated mud</strong>
-    <p data-zh="钩端螺旋体是能引起钩端螺旋体病的螺旋状细菌。受感染动物的尿液可将病菌带入洪水和淤泥。">Leptospira are spiral-shaped bacteria that can cause leptospirosis. Urine from infected animals can carry them into floodwater and mud.</p>
-   </li>
-   <li>
-    <strong data-zh="病菌从伤口进入">Entry through a cut</strong>
-    <p data-zh="清淤时，病菌可经细小的皮肤破口，或眼、鼻、口的黏膜进入人体。">During cleanup, bacteria can enter through even a small cut or through the lining of the eyes, nose or mouth.</p>
-   </li>
-   <li>
-    <strong data-zh="病菌可随血液扩散至全身">Bacteria can spread through the blood</strong>
-    <p data-zh="许多感染者没有症状。若发病，通常在接触后 5–14 天出现发热、头痛或肌肉酸痛。">Many infections cause no symptoms. Those who fall ill often develop fever, headache or muscle aches 5–14 days after exposure.</p>
-   </li>
-   <li>
-    <strong data-zh="重症可能损伤器官">Organ damage in severe cases</strong>
-    <p data-zh="少数患者会发展为重症，可能出现肾衰竭、肝衰竭或肺出血。">A minority of patients develop severe leptospirosis, which can cause kidney or liver failure or bleeding in the lungs.</p>
-   </li>
-  </ol>
-  <div class="risk-figures">
-   <p><strong>5%–10%</strong><span data-zh="有症状患者中的重症比例">of patients with symptoms develop severe disease.</span></p>
-   <p><strong>5%–15%</strong><span data-zh="重症患者的病死率">of patients with severe disease die.</span></p>
-   <small><a href="https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html" target="_blank" rel="noopener noreferrer" data-zh="来源：美国 CDC 黄皮书">Source: CDC Yellow Book</a><span data-zh="公共卫生科学资料，非本项目实测数据。">Public health reference data, not measurements from this project.</span></small>
-  </div>
- </section>
-</section>
-<section class="field-research frame section" id="field-research" aria-labelledby="field-title">
- <div>
-  <div class="label" data-zh="一线求证">Field Research</div>
-  <h2 id="field-title"><span data-zh="把样机">From the lab </span><span class="blue" data-zh="带到一线">to the field</span></h2>
-  <p class="copy" data-zh="在广西贵港，我们走访了石卡镇陆村卫生室和受灾街区，还带着样机到贵港市高级中学，和一线人员交流清淤需求，查看样机通行的空间。">In Guigang, we visited the clinic in Lu Village and walked through flood-damaged streets. We took our prototype to Guigang Senior High School to discuss cleanup needs and check where it could fit.</p>
-  <p class="copy" data-zh="我们希望操作员能站在干燥处遥控清淤，少接触泥水。吸头要贴地吸泥，又该怎样越过门槛？">Remote control would let operators stay on dry ground, away from the mud. How could the intake stay low enough to collect mud and still clear a door sill?</p>
-  <div class="field-place">
-   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
-   <span data-zh="广西 · 贵港">Guigang, Guangxi, China</span>
-  </div>
- </div>
- <figure class="still">
-  <button type="button" aria-haspopup="dialog" aria-label="Enlarge the interview at Lu Village clinic" data-label="放大陆村卫生室访谈照片">
-   <img loading="lazy" decoding="async" width="1600" height="900" src="assets/conrad/clinic-interview.webp" alt="Students take notes around a desk with clinic staff. The Recede One prototype sits beside the desk." data-alt="师生与医务人员围桌交谈，学生手持访谈记录，退潮一号样机放在桌旁。">
-  </button>
-  <figcaption data-zh="在石卡镇陆村卫生室，我们与医务人员交流灾后清淤中的感染风险。">At the Lu Village clinic in Shika, we asked health workers about infection risks during flood cleanup.</figcaption>
- </figure>
- <div class="field-gallery">
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge the flood mark on the door" data-label="放大木门上的洪水水位线">
-    <img loading="lazy" decoding="async" width="1080" height="810" src="assets/conrad/door-waterline.webp" alt="A dark, uneven line runs across both wooden doors above the handles." data-alt="一道深色水痕横贯两扇木门，位置高于门把手。">
-   </button>
-   <figcaption data-zh="洪水退去，木门上留下的水位线仍清晰可见。">The waterline left on the door shows how high the flood reached.</figcaption>
-  </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge the flood-damaged warehouse photo" data-label="放大受灾仓库照片">
-    <img loading="lazy" decoding="async" width="1280" height="960" src="assets/conrad/warehouse-mud.webp" alt="Mud covers the floor under a half-open shutter. Bent metal and damaged goods fill the warehouse entrance." data-alt="半开的卷帘门下，地面覆盖泥浆，弯曲的金属和受损物品堆在仓库入口。">
-   </button>
-   <figcaption data-zh="仓库入口堆满受损物品，淤泥覆盖了剩下的通道。">Damaged goods crowd the warehouse entrance. Mud covers the narrow path left between them.</figcaption>
-  </figure>
-  <figure class="still">
-   <button type="button" aria-haspopup="dialog" aria-label="Enlarge the field research photo at Guigang Senior High School" data-label="放大贵港市高级中学实地调研合影">
-    <img loading="lazy" decoding="async" width="1600" height="1200" src="assets/conrad/field-research.webp" alt="Students and teachers stand by the stone sign at Guigang Senior High School, with the blue and white Recede One prototype in front of them." data-alt="团队师生站在刻有“贵港市高级中学”校名的石碑前，蓝白色的退潮一号样机摆在大家身前。">
-   </button>
-   <figcaption data-zh="团队师生与退潮一号样机在贵港市高级中学校门口合影。">Students and teachers with Recede One at the entrance to Guigang Senior High School.</figcaption>
-  </figure>
- </div>
-</section>
+<div class="hero-slide-sources" hidden aria-hidden="true">
+ <figure class="next"><img src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with its wheel legs and wide intake" data-alt="蓝白色样机侧视图，可见轮腿和宽吸头"><figcaption data-zh="样机侧视 · 实拍">Prototype · Side view</figcaption></figure>
+ <figure class="discussion"><img src="assets/conrad/assembly-discussion.webp" alt="Team members discuss the prototype against an exploded assembly view" data-alt="队员对照爆炸装配图讨论样机结构"><figcaption data-zh="方案讨论 · 实拍">Design discussion</figcaption></figure>
+</div>
+
 <section class="demo section" id="demo" aria-label="How it works" data-label="工作原理">
  <section class="frame split mechanism" id="wheel-legs" aria-labelledby="wheel-question">
       <figure class="diagram">
@@ -544,13 +502,13 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
           <p><strong data-zh="车身降下时，">With the body lowered,</strong> <span data-zh="吸头贴近泥面，前沿却比门槛低。试着抬起车身，看看吸头能不能高过虚线。">the intake sits close to the mud, below the top of the sill. Try lifting the body and watch the intake move past the dashed line.</span></p>
           <p hidden><strong data-zh="车身抬起时，">As the body rises,</strong> <span data-zh="车轮仍然着地，连杆把吸头抬到门槛上方。这样能避开门槛，吸头也暂时离开了泥面。">the wheel stays on the floor. The linkage lifts the intake above the sill, but that also takes it away from the mud.</span></p>
         </div>
-   <button class="link" id="simulation" aria-haspopup="dialog"><span data-zh="看 06R 运动仿真">Watch the 06R simulation</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+   <button class="link" id="simulation" aria-haspopup="dialog"><span data-zh="看退潮一号运动仿真">Watch the Recede One simulation</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
  </section>
  <section class="frame split mechanism" id="spray" aria-labelledby="spray-question">
   <div>
    <div class="label" data-zh="工作原理 02 / 喷淋消杀">How it works 02 / Disinfection spray</div>
-   <h2 id="spray-question"><span data-zh="清淤后如何">How is the floor disinfected</span><span class="blue" data-zh="同步消杀？">after mud clearance?</span></h2>
+   <h2 id="spray-question"><span data-zh="清淤后如何">How is the floor disinfected</span><span class="blue" data-zh="定向消杀？">after mud clearance?</span></h2>
    <p class="copy"><strong data-zh="后置低压喷淋消杀。">Rear low-pressure disinfectant spray.</strong> <span data-zh="前端刮吸湿泥后，常规小型隔膜水泵将消毒液加压，经管路送到尾部喷头。液滴随车身前进在地面铺成覆盖带。该方案采用水泵喷洒，不使用超声波雾化。">After the front intake clears the mud, a small diaphragm pump pushes disinfectant through a tube to the rear nozzle. As the robot moves, droplets leave a wet strip on the floor. The design uses pump pressure, not ultrasonic atomization.</span></p>
    <button class="pill" id="spray-toggle" aria-controls="spray-drawing" aria-pressed="false">
     <svg class="icon start" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0C19 11 14 6 12 2Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
@@ -627,109 +585,270 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    <figcaption data-zh="喷淋原理示意 · 消杀效果尚未验证">Spray concept only · Disinfection efficacy has not been verified</figcaption>
   </figure>
  </section>
-</section>
-<section class="section frame" id="tests">
- <div class="section-head">
+ <section class="frame split mechanism system" id="sensing" aria-labelledby="sensing-question">
   <div>
-   <div class="label" data-zh="样机试验">Prototype tests</div>
-   <h2><span data-zh="从仿真到">From CAD to</span><span class="blue" data-zh="工作台。">the workbench.</span></h2>
+   <div class="label" data-zh="工作原理 03 / 智能感知（气体）">How it works 03 / Gas sensing</div>
+   <h2 id="sensing-question"><span data-zh="空气中有哪些风险？">What’s in the air?</span></h2>
+   <p class="copy"><span data-zh="三个数字传感器模块把数据传给 ESP32-S3。系统提供 11 项读数或衍生指标，帮助操作员在进入前了解现场情况。危险气体报警不能替代专业安全评估。">Three sensor modules send data to an ESP32-S3. Eleven readings and derived indicators help operators assess conditions before entry. Gas alerts cannot replace a professional safety assessment.</span></p>
+   <details><summary><span data-zh="查看 11 项指标">Explore all 11 indicators</span></summary><p><span data-zh="氧气、硫化氢、一氧化碳、甲烷、氨气、总挥发性有机物、等效二氧化碳、甲醛、温度、湿度和空气质量等级。">Oxygen, hydrogen sulfide, carbon monoxide, methane, ammonia, total volatile organic compounds, equivalent CO₂, formaldehyde, temperature, humidity and air quality grade.</span></p></details>
   </div>
-  <p class="copy" data-zh="我们分别测试了铝合金轮腿和手持吸头。两段实拍只展示部件的表现，另两段是 06R 设计的 CAD 仿真。整机入户作业的效果还有待验证。">We tested the aluminium wheel legs and the suction head separately. Two clips show those tests, and two show the 06R design in CAD. We still need to test the complete robot inside a home.</p>
- </div>
- <div class="films">
-  <article class="film">
-   <button data-video="assets/conrad/wheel-leg-test.mp4" aria-haspopup="dialog" aria-label="Play video · Wheel-leg prototype lifting and lowering the chassis" data-label="播放视频 · 轮腿样机带动底盘升降实拍">
-    <img loading="lazy" src="assets/conrad/wheel-leg-test.webp" alt="Wheel-leg prototype lifting and lowering the chassis" data-alt="轮腿样机带动底盘升降实拍">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span data-zh="部件实拍 · 铝合金轮腿升降">Component test · Wheel legs</span></div>
-          <h3 data-zh="从五连杆到四连杆">From five bars to four</h3>
-          <p class="copy" data-zh="为了让抬升机构更紧凑，我们把早期的五连杆改成了四连杆。注意看车轮上方的两根连杆。它们转动时，底盘随之升降，车轮始终贴着地面。">We switched from a five-bar linkage to a four-bar design to make the lift more compact. Watch the two links above the wheel. As they rotate, the chassis rises and falls while the wheel stays on the ground.</p>
-  </article>
-  <article class="film">
-   <button data-video="assets/conrad/wet-suction.mp4" aria-haspopup="dialog" aria-label="Play video · Handheld suction head drawing up wet mud from concrete" data-label="播放视频 · 用手持吸头抽走水泥地上的湿泥">
-    <img loading="lazy" src="assets/conrad/wet-suction.webp" alt="Handheld suction head drawing up wet mud from concrete" data-alt="用手持吸头抽走水泥地上的湿泥">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span data-zh="部件实拍 · 手持吸头试吸湿泥">Component test · Handheld suction</span></div>
-          <h3 data-zh="吸头经过后，地面露了出来">A patch of concrete comes into view</h3>
-          <p class="copy" data-zh="我们手持吸头，沿着地面慢慢移动。泥水被吸走后，露出了一小块湿润的水泥地。这次只试了吸头，没有测量整机的清淤率。">We guided the suction head by hand. As it drew up the muddy water, a small patch of damp concrete came into view. We tested only the head, so we can’t say how much mud the complete robot would remove.</p>
-  </article>
-  <article class="film">
-   <button data-video="assets/conrad/06r-motion.mp4" aria-haspopup="dialog" aria-label="Play video · 06R CAD simulation of the body rising and lowering" data-label="播放视频 · 06R 车身升降仿真">
-    <img loading="lazy" src="assets/conrad/06r-motion.webp" alt="06R CAD simulation of the body rising and lowering" data-alt="06R 车身升降仿真">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="06R · CAD 运动仿真">06R · CAD simulation</span></div>
-   <h3 data-zh="连杆如何抬起车身">How the links lift the body</h3>
-   <p class="copy" data-zh="从斜后方看，轮腿连杆转动，车身随之升降。这段画面来自 06R 的 CAD 运动仿真，并非实机试验。">Watch the body rise and fall as the links rotate. This rear view shows the motion of the 06R model in CAD. It is a simulation, not footage of a physical test.</p>
-  </article>
-  <article class="film">
-   <button data-video="assets/conrad/06r-step.mp4" aria-haspopup="dialog" aria-label="Play video · 06R CAD simulation of a 20 mm sill crossing" data-label="播放视频 · 06R 跨越 20 毫米门槛仿真">
-    <img loading="lazy" src="assets/conrad/06r-step.webp" alt="06R CAD simulation of a 20 mm sill crossing" data-alt="06R 跨越 20 毫米门槛仿真">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="06R · CAD 越障仿真">06R · CAD simulation</span></div>
-   <h3 data-zh="模拟跨越 20 毫米门槛">A 20 mm sill in CAD</h3>
-   <p class="copy" data-zh="从侧面观察吸头怎样越过门槛。20 毫米只是设计和仿真目标，整机能否通过还需实测。">Follow the intake over the sill from the side. The 20 mm height is a design target in the simulation. We have yet to verify it with the complete robot.</p>
-  </article>
- </div>
- <div class="next split">
-        <figure class="still">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge prototype side view" data-label="放大样机侧视照片">
-            <img width="1440" height="810" decoding="async" loading="lazy" src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with aluminium links above the wheel and a wide suction head resting on the tiled floor." data-alt="蓝白色样机侧面，车轮上方可见铝合金连杆，宽吸头平放在地砖上。">
-          </button>
-          <figcaption data-zh="整机侧面实拍 · 轮腿、箱体与吸头">Prototype side view · Wheel legs, housing and suction head</figcaption>
-        </figure>
-  <div><div class="label" data-zh="下一步试什么">Our next test</div>
-   <h3 data-zh="空载和带载，跨同一道门槛">One sill, two loads</h3>
-   <p class="copy" data-zh="我们计划在模拟室内环境中，让整机分别在空载和带载时跨越同一道 20 毫米高的门槛。我们会记录吸头有没有碰到门槛，以及车身降下后能否接着吸泥。">We plan to test the same 20 mm sill in a mock room with the robot empty and then loaded. We’ll record whether the intake catches on the sill and whether it picks up mud again once the body comes down.</p></div>
- </div>
-</section>
-<section id="community" aria-label="Community &amp; Team" data-label="社区与团队">
- <div class="community section">
- <div class="frame">
+  <ol><li><span data-zh="采集气体和温湿度数据">Sample gases, temperature and humidity</span></li><li><span data-zh="计算空气质量等级">Estimate air quality</span></li><li><span data-zh="提示危险气体风险">Alert the operator to gas hazards</span></li></ol>
+ </section>
+ <section class="frame split mechanism system" id="filtration" aria-labelledby="filtration-question">
   <div>
-   <div class="label" data-zh="社区与团队">Community &amp; Team</div>
-          <h2><span data-zh="一个社区，">One community.</span> <span data-zh="多户共用。">Many homes.</span></h2>
-          <p class="copy" data-zh="为了偶尔一次的清淤，家家户户都买台机器人并不划算。我们设想由社区协调，让有需要的住户轮流用上同一台设备。这个方案还没有投入运行。">It’s hard to justify buying a robot for an occasional flood. We’d like neighbours to share one through a local service. This is still a proposal.</p>
-          <button type="button" class="pill" id="share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6m-6 1-2 2a4 4 0 0 0 6 6l3-3m-2-1 3-3a4 4 0 0 0-6-6L8 8"/></svg><span data-zh="复制项目链接">Copy project link</span></button>
-   <div id="status" role="status"></div>
+   <div class="label" data-zh="工作原理 04 / 气体净化">How it works 04 / Exhaust filtration</div>
+   <h2 id="filtration-question"><span data-zh="吸走湿泥后，排气去哪儿？">Where does the exhaust go?</span></h2>
+   <p class="copy"><span data-zh="负压抽吸带出的气流依次通过五级净化装置。监测气体浓度和滤芯两侧压差，有助于判断净化效果并提醒更换滤盒。">Air from the suction system passes through five treatment stages. Gas readings and pressure differences across the filters help operators check performance and decide when to replace cartridges.</span></p>
+   <details><summary><span data-zh="查看净化设计目标">View filtration targets</span></summary><p><span data-zh="规定测试条件下，硫化氢和氨气去除率各大于 90%，指定 VOC 去除率大于 80%，抽吸风量保持率至少 85%。">Under specified test conditions, the design targets over 90% removal for each of hydrogen sulfide and ammonia, over 80% for selected VOCs and at least 85% airflow retention.</span></p></details>
   </div>
-        <ol class="process">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg><div><h3 data-zh="应急部门统一采购">Emergency agencies buy the robots</h3><p class="copy" data-zh="设备由当地应急部门采购，交给就近的站点保管和维护。">Local emergency agencies would buy the robots and entrust their storage and upkeep to a nearby depot.</p></div></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/></svg><div><h3 data-zh="社区协调入户">Communities coordinate visits</h3><p class="copy" data-zh="居民向社区提出清淤需求，社区再联系站点，安排操作员带设备上门。">Residents would request help through their community. A coordinator would arrange for the depot to send an operator with a robot.</p></div></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14q3 0 3 4v5q0 4-4 2l-3-3H9l-3 3q-4 2-4-2v-5q0-4 3-4ZM6 13h4m-2-2v4m8-2h.2m2.6 2h.2M8 5q4-4 8 0"/></svg><div><h3 data-zh="操作员遥控清淤">Operators steer remotely</h3><p class="copy" data-zh="操作员站在干燥处遥控机器人吸泥，让住户少接触泥水。每清完一户，设备就送回站点清洗、检查。">Operators would steer from a dry spot to limit residents’ contact with muddy water. The robot would return to the depot for cleaning and inspection after each visit.</p></div></li>
-        </ol>
- </div>
- </div>
- <section class="frame section team" id="team" aria-labelledby="team-title">
-  <div class="section-head">
-   <div>
-    <div class="label" data-zh="学生团队">Our team</div>
-    <h2 id="team-title"><span data-zh="退潮一号">The team behind </span><span class="blue" data-zh="背后的我们">Recede One</span></h2>
-   </div>
-   <p class="copy" data-zh="我们是研制退潮一号的五人学生团队。讨论轮腿结构时，我们把样机摆在桌上，对照屏幕上的爆炸装配图，逐一查看连杆、车轮与箱体怎样连接。">We’re the five students building Recede One. With the prototype on the table, we compared it with the exploded CAD view on screen to see how the links, wheels and housing fit together.</p>
+  <ol><li><span data-zh="气液除雾">Separate liquid droplets</span></li><li><span data-zh="H13 级颗粒过滤">Filter particles through an H13 filter</span></li><li><span data-zh="化学吸附硫化氢">Chemically adsorb hydrogen sulfide</span></li><li><span data-zh="化学吸附氨气">Chemically adsorb ammonia</span></li><li><span data-zh="物理吸附挥发性有机物">Physically adsorb VOCs</span></li></ol>
+ </section>
+ <section class="frame split mechanism system" id="offline" aria-labelledby="offline-question">
+  <div>
+   <div class="label" data-zh="工作原理 05 / 离线控制">How it works 05 / Offline control</div>
+   <h2 id="offline-question"><span data-zh="断网后怎样遥控？">How does control work without internet?</span></h2>
+   <p class="copy"><span data-zh="机器人自建 Wi-Fi 热点。操作员连接热点后，用手机浏览器发送指令，无需外网。台架试验确认，通信中断时双轮驱动停止，重新连接后须由操作员确认才能恢复。">The robot creates a local Wi-Fi hotspot. Operators connect a phone and drive from its browser without internet access. Bench tests confirmed that both wheel drives stop on signal loss and require manual confirmation after reconnection.</span></p>
+   <details><summary><span data-zh="查看通信设计参数">View communication specifications</span></summary><p><span data-zh="机载总线速率为 1 Mbps。室内遥控设计距离为 15 m，增强版目标为 50 m。">The onboard bus runs at 1 Mbps. The indoor control range is designed for 15 m, with a 50 m target for the enhanced version.</span></p></details>
   </div>
- <div class="team-photos">
-         <figure class="still">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge team photo" data-label="放大团队合照">
-            <img width="1440" height="810" decoding="async" loading="lazy" src="assets/conrad/team-prototype.webp" alt="Five team members in matching black shirts stand behind the prototype. A screen shows its CAD model." data-alt="五位身穿黑色队服的成员站在样机后方，背后的屏幕上显示着 CAD 模型。">
-          </button>
-          <figcaption data-zh="学生团队与实物样机">The student team with the physical prototype</figcaption>
-        </figure>
-         <figure class="still discussion">
-          <button type="button" aria-haspopup="dialog" aria-label="Enlarge design discussion photo" data-label="放大方案讨论照片">
-            <img width="1280" height="720" decoding="async" loading="lazy" src="assets/conrad/assembly-discussion.webp" alt="One of three team members points to a component in the exploded view on screen. The prototype sits on the table." data-alt="三位成员中，一人指向屏幕上爆炸装配图中的零件，桌上摆着样机。">
-          </button>
-          <figcaption data-zh="对照爆炸装配图讨论结构方案">Discussing the design with an exploded assembly view</figcaption>
-        </figure>
- </div>
+  <ol><li><span data-zh="手机连接本地热点">Connect to the robot’s hotspot</span></li><li><span data-zh="浏览器每秒更新 20 次指令">Update commands 20 times per second</span></li><li><span data-zh="失联停车，重连后人工确认">Stop on signal loss and confirm before restarting</span></li></ol>
+ </section>
+ <section class="frame split mechanism system" id="routing" aria-labelledby="routing-question">
+  <div>
+   <div class="label" data-zh="工作原理 06 / 路径优化">How it works 06 / Route optimization</div>
+   <h2 id="routing-question"><span data-zh="怎样减少漏扫和重复行驶？">How can the robot avoid missed spots?</span></h2>
+   <p class="copy"><span data-zh="下方对比为自主作业方案的原理演示，使用同一示例房间计算路径，并非实测性能。自主作业方案结合激光雷达、惯性测量单元、轮毂电机反馈和视觉信息建图。系统按房间形状、障碍物和吸头宽度规划路线，再根据泥层分布调整速度、吸力和复扫次数。">The comparison below illustrates route planning in one example room, not measured performance. The proposed navigation system combines lidar, inertial sensing, wheel feedback and vision. It plans passes around obstacles using room geometry and intake width. Mud distribution guides speed, suction and repeat passes.</span></p>
+   <details><summary><span data-zh="查看验证方案与目标">View validation plan and targets</span></summary><p><span data-zh="计划在标准化场地与人工遥控对照，目标为覆盖至少 95% 的可作业区域，单位面积清淤时间缩短至少 20%。">Planned trials on a standardized course will compare autonomous and manual remote control. Targets are at least 95% coverage of accessible areas and at least 20% less cleanup time per unit area.</span></p></details>
+  </div>
+  <ol><li><span data-zh="同步定位与建图（SLAM）">Locate the robot and map the room (SLAM)</span></li><li><span data-zh="按吸头宽度规划覆盖路线">Space passes by intake width</span></li><li><span data-zh="结合视觉和抽吸负载识别积泥">Estimate mud buildup from vision and suction load</span></li><li><span data-zh="结合余量安排转运与消杀">Schedule unloading and disinfection around tank capacity</span></li></ol>
+<iframe class="route-demo" title="Path planning concept: before and after" data-title="路径优化前后原理对比" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;自适应清淤路径优化&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#15365a;font:14px/1.6 system-ui,&quot;Microsoft YaHei&quot;,sans-serif}
+main{max-width:600px;margin:auto;padding:18px 14px}
+h2{font-size:23px;line-height:1.3;margin:4px 0 7px;letter-spacing:1px}
+p{margin:0;color:#617b96;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tag{font-size:11px;color:#1269ca;background:#edf6ff;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.tabs{display:flex;background:#edf3f9;padding:4px;border-radius:10px;margin:17px 0 12px;gap:4px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:7px;min-height:40px;flex:1;color:#426384;background:transparent;touch-action:manipulation}
+button[aria-pressed=true],#play{background:#0969d8;color:white;box-shadow:0 2px 5px #1267b526}
+button:focus-visible{outline:3px solid #76c7ff;outline-offset:2px}
+.panel{border:1px solid #d6e4f2;border-radius:13px;overflow:hidden}
+.status{padding:12px 13px 5px;font-size:13px}
+#stage{color:#0764c7;font-weight:650}
+#percent{font-variant-numeric:tabular-nums;color:#58728d}
+svg{width:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 13px;font-size:11px;color:#496784;padding:4px 5px 12px}
+i{display:inline-block;width:12px;height:10px;vertical-align:middle;margin-right:4px;border-radius:2px}
+.line{height:3px;background:#126ee5}
+.controls{display:flex;gap:8px;margin:12px 0}
+#reset{background:#edf4fc;color:#1762ad;flex:.55}
+.track{height:3px;background:#e6eff8}
+#progress{height:100%;background:#1680ee;width:0}
+#explain{background:#f3f8fe;border-left:3px solid #3988df;padding:10px 12px;min-height:62px;color:#345a80}
+h3{font-size:15px;margin:19px 0 8px}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{padding:9px 4px;border-bottom:1px solid #e3edf6}
+th{font-weight:500;color:#627d99;background:#f6f9fc}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+td:last-child{color:#0969d8;font-weight:700}
+.active{background:#eaf4ff}
+small{display:block;font-size:11px;color:#7288a0;margin-top:10px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;自适应清淤路径&lt;/h2&gt;&lt;span class=&quot;tag&quot;&gt;原理示意&lt;/span&gt;&lt;/div&gt;
+&lt;p&gt;识别积泥分布，绕开障碍，把重复作业留给重泥区。&lt;/p&gt;
+&lt;div class=&quot;tabs&quot;&gt;
+&lt;button id=&quot;before&quot; aria-pressed=&quot;true&quot;&gt;优化前 · 等距扫线&lt;/button&gt;
+&lt;button id=&quot;after&quot; aria-pressed=&quot;false&quot;&gt;优化后 · 智能寻路&lt;/button&gt;
+&lt;/div&gt;
+&lt;section class=&quot;panel&quot;&gt;
+&lt;div class=&quot;row status&quot;&gt;&lt;span id=&quot;stage&quot;&gt;地图就绪&lt;/span&gt;&lt;span id=&quot;percent&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;
+&lt;svg viewBox=&quot;0 0 380 280&quot; role=&quot;img&quot; aria-label=&quot;室内俯视图，展示障碍物、积泥和机器人动态清淤轨迹&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;20&quot; height=&quot;20&quot; x=&quot;10&quot; y=&quot;10&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;path d=&quot;M20 0H0V20&quot; fill=&quot;none&quot; stroke=&quot;#dceaf6&quot; stroke-width=&quot;1&quot;/&gt;
+&lt;/pattern&gt;
+&lt;pattern id=&quot;hatch&quot; width=&quot;7&quot; height=&quot;7&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;rect width=&quot;7&quot; height=&quot;7&quot; fill=&quot;#cbdced&quot;/&gt;
+&lt;path d=&quot;M0 7L7 0&quot; stroke=&quot;#99b4d1&quot; stroke-width=&quot;1.3&quot;/&gt;
+&lt;/pattern&gt;
+&lt;pattern id=&quot;mud&quot; width=&quot;10&quot; height=&quot;10&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;rect width=&quot;10&quot; height=&quot;10&quot; fill=&quot;#a9d5ff&quot;/&gt;
+&lt;circle cx=&quot;3&quot; cy=&quot;3&quot; r=&quot;1.5&quot; fill=&quot;#4f96d8&quot;/&gt;
+&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;1&quot; fill=&quot;#4f96d8&quot;/&gt;
+&lt;/pattern&gt;
+&lt;/defs&gt;
+&lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;360&quot; height=&quot;260&quot; fill=&quot;#fafdff&quot;/&gt;
+&lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;360&quot; height=&quot;260&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;g id=&quot;soil&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;walls&quot;&gt;&lt;/g&gt;
+&lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;360&quot; height=&quot;260&quot; stroke=&quot;#284f79&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;
+&lt;g id=&quot;trail&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;bot&quot;&gt;
+&lt;rect x=&quot;-8&quot; y=&quot;-7&quot; width=&quot;16&quot; height=&quot;14&quot; rx=&quot;4&quot; fill=&quot;white&quot; stroke=&quot;#084c9c&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;path d=&quot;M-5-7H4M-5 7H4&quot; stroke=&quot;#123e72&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;rect x=&quot;-5&quot; y=&quot;-4&quot; width=&quot;8&quot; height=&quot;8&quot; rx=&quot;2&quot; fill=&quot;#1879eb&quot;/&gt;
+&lt;path d=&quot;M4-3L8 0L4 3Z&quot; fill=&quot;#00a8b8&quot;/&gt;
+&lt;circle r=&quot;1.5&quot; cx=&quot;-1&quot; fill=&quot;white&quot;/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;legend&quot;&gt;
+&lt;span&gt;&lt;i style=&quot;background:repeating-linear-gradient(135deg,#9bb7d1 0 1px,#d5e3f1 1px 4px)&quot;&gt;&lt;/i&gt;障碍&lt;/span&gt;
+&lt;span&gt;&lt;i style=&quot;background:#cce5ff&quot;&gt;&lt;/i&gt;积泥&lt;/span&gt;
+&lt;span&gt;&lt;i style=&quot;background:#579fe0&quot;&gt;&lt;/i&gt;重泥&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;line&quot;&gt;&lt;/i&gt;轨迹&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;line&quot; style=&quot;background:#00a6a5&quot;&gt;&lt;/i&gt;复扫&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;track&quot;&gt;&lt;div id=&quot;progress&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;play&quot;&gt;▶ 播放&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;↺ 重置&lt;/button&gt;&lt;/div&gt;
+&lt;p id=&quot;explain&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;h3&gt;全程路径对照&lt;/h3&gt;&lt;span class=&quot;tag&quot;&gt;模拟计算 · 非实测&lt;/span&gt;&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;评价指标&lt;/th&gt;&lt;th&gt;优化前&lt;/th&gt;&lt;th&gt;优化后&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody id=&quot;metrics&quot;&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;small&gt;同一地图、同一起点，按网格逐步计算。进入无泥格或已完成格计为空跑；普通积泥需覆盖一次，重泥需覆盖两次。覆盖不代表实际清除效果。&lt;/small&gt;
+&lt;/main&gt;
+&lt;script&gt;
+let lang=false,dict={&quot;自适应清淤路径&quot;: &quot;Adaptive cleanup routing&quot;, &quot;原理示意&quot;: &quot;Concept illustration&quot;, &quot;识别积泥分布，绕开障碍，把重复作业留给重泥区。&quot;: &quot;Find mud, avoid obstacles, repeat only where needed.&quot;, &quot;优化前 · 等距扫线&quot;: &quot;Before · Fixed passes&quot;, &quot;优化后 · 智能寻路&quot;: &quot;After · Adaptive route&quot;, &quot;障碍&quot;: &quot;Obstacle&quot;, &quot;积泥&quot;: &quot;Mud&quot;, &quot;重泥&quot;: &quot;Heavy mud&quot;, &quot;轨迹&quot;: &quot;Route&quot;, &quot;复扫&quot;: &quot;Repeat pass&quot;, &quot;▶ 播放&quot;: &quot;▶ Play&quot;, &quot;↺ 重置&quot;: &quot;↺ Reset&quot;, &quot;全程路径对照&quot;: &quot;Route comparison&quot;, &quot;模拟计算 · 非实测&quot;: &quot;Simulated · Not measured&quot;, &quot;评价指标&quot;: &quot;Measure&quot;, &quot;优化前&quot;: &quot;Before&quot;, &quot;优化后&quot;: &quot;After&quot;, &quot;▶ 继续&quot;: &quot;▶ Resume&quot;, &quot;Ⅱ 暂停&quot;: &quot;Ⅱ Pause&quot;, &quot;↻ 重新播放&quot;: &quot;↻ Replay&quot;, &quot;地图就绪 · 等待播放&quot;: &quot;Ready · Press play&quot;, &quot;作业结束&quot;: &quot;Complete&quot;, &quot;已暂停 · &quot;: &quot;Paused · &quot;, &quot;绕障转场&quot;: &quot;Moving around obstacles&quot;, &quot;空跑转场&quot;: &quot;Empty travel&quot;, &quot;积泥清扫&quot;: &quot;Cleaning mud&quot;, &quot;重泥局部复扫&quot;: &quot;Repeating heavy mud&quot;, &quot;路径长度（格）&quot;: &quot;Path length (cells)&quot;, &quot;空跑（格）&quot;: &quot;Empty travel (cells)&quot;, &quot;漏扫积泥（格）&quot;: &quot;Missed mud (cells)&quot;, &quot;重泥复扫（格）&quot;: &quot;Repeat passes (cells)&quot;, &quot;按可通行最短路径寻找最近的未扫泥格，再回访重泥区。青色为有效复扫，虚线为必要转场。&quot;: &quot;Find the nearest uncleared mud, then revisit heavy mud. Teal shows repeat passes; dashed lines show travel.&quot;, &quot;隔行设置往返目标，遇障绕行，但不根据积泥调整间距。蓝色虚线为空跑，结束后深色残留区可见漏扫。&quot;: &quot;Fixed passes leave empty travel and missed mud. Dashed blue lines show travel; dark patches remain uncleaned.&quot;, &quot;同一地图、同一起点，按网格逐步计算。进入无泥格或已完成格计为空跑；普通积泥需覆盖一次，重泥需覆盖两次。覆盖不代表实际清除效果。&quot;: &quot;One example map and grid-based route calculation. Empty travel crosses clean or completed cells; heavy mud needs two passes. Coverage does not demonstrate actual cleaning performance.&quot;};let initialized=false;function translate(next){if(initialized&amp;&amp;lang!==next){location.reload();return}initialized=true;lang=next;document.documentElement.lang=lang?&quot;zh-CN&quot;:&quot;en&quot;;for(const e of document.querySelectorAll(&quot;h2,p,button,span,h3,small,th&quot;))if(!lang&amp;&amp;dict[e.textContent])e.textContent=dict[e.textContent]}addEventListener(&quot;message&quot;,e=&gt;translate(e.data===&quot;zh-CN&quot;));const $=id=&gt;document.getElementById(id),W=18,H=13,
+block=new Set(),dirty=new Map(),tiles=new Map();
+const X=p=&gt;20+p%W*20,Y=p=&gt;20+Math.floor(p/W)*20;
+function draw(parent,type,a){
+ const e=document.createElementNS(&quot;http://www.w3.org/2000/svg&quot;,type);
+ for(const k in a)e.setAttribute(k,a[k]);
+ $(parent).append(e);return e
+}
+function area(x,y,w,h,fn){
+ for(let j=y;j&lt;y+h;j++)for(let i=x;i&lt;x+w;i++)fn(j*W+i)
+}
+for(const [x,y,w,h] of [[4,2,3,4],[10,0,2,4],[12,7,4,2],[6,9,3,3]]){
+ area(x,y,w,h,p=&gt;block.add(p));
+ draw(&quot;walls&quot;,&quot;rect&quot;,{x:10+x*20,y:10+y*20,width:w*20,height:h*20,rx:3,fill:&quot;url(#hatch)&quot;,stroke:&quot;#52769b&quot;,&quot;stroke-width&quot;:2})
+}
+for(const [x,y,w,h,n] of [[1,2,3,4,1],[2,3,2,2,2],[7,3,3,4,1],[8,4,2,2,2],[12,1,4,4,1],[13,2,3,2,2],[14,5,3,2,1],[10,9,6,3,1],[11,10,3,2,2],[2,8,3,3,1],[3,9,2,2,2]]){
+ area(x,y,w,h,p=&gt;{if(!block.has(p))dirty.set(p,n)})
+}
+for(const [p,n] of dirty)tiles.set(p,draw(&quot;soil&quot;,&quot;rect&quot;,{
+ x:X(p)-9.5,y:Y(p)-9.5,width:19,height:19,rx:3,
+ fill:n===2?&quot;url(#mud)&quot;:&quot;#cce5ff&quot;
+}));
+function nearest(start,test){
+ let q=[start],prev=new Map([[start,null]]);
+ for(let i=0;i&lt;q.length;i++){
+  let p=q[i];
+  if(test(p)){
+   let path=[];
+   while(p!==start){path.push(p);p=prev.get(p)}
+   return path.reverse()
+  }
+  for(let v of [p+1,p+W,p-1,p-W]){
+   if(v&lt;0||v&gt;=W*H||block.has(v)||prev.has(v)||Math.abs(v%W-p%W)&gt;1)continue;
+   prev.set(v,p);q.push(v)
+  }
+ }
+ return []
+}
+function plan(smart){
+ let path=[0],hits=new Map(),empty=0,repeat=0,steps=[];
+ function walk(route){
+  for(let p of route){
+   let count=hits.get(p)||0,need=dirty.get(p)||0;
+   let kind=count&gt;=need?0:count?2:1;
+   if(!kind)empty++;
+   if(kind===2)repeat++;
+   hits.set(p,count+1);
+   path.push(p);steps.push(kind)
+  }
+ }
+ if(!smart){
+  for(let y=0;y&lt;H;y+=2){
+   let end=y*W+(y%4===0?W-1:0);
+   walk(nearest(path.at(-1),p=&gt;p===end))
+  }
+ }else{
+  for(let pass=1;pass&lt;=2;pass++){
+   while(true){
+    let route=nearest(path.at(-1),p=&gt;dirty.has(p)&amp;&amp;dirty.get(p)&gt;=pass&amp;&amp;(hits.get(p)||0)&lt;pass);
+    if(!route.length)break;
+    walk(route)
+   }
+  }
+ }
+ let missed=[...dirty.keys()].filter(p=&gt;!hits.has(p)).length;
+ return {path,steps,stats:[steps.length,empty,missed,repeat]}
+}
+const plans=[plan(false),plan(true)];
+let mode=0,running=false,t=0,last=0;
+const names=[&quot;路径长度（格）&quot;,&quot;空跑（格）&quot;,&quot;漏扫积泥（格）&quot;,&quot;重泥复扫（格）&quot;];const tr=s=&gt;!lang&amp;&amp;dict[s]?dict[s]:s;
+$(&quot;metrics&quot;).innerHTML=names.map((n,i)=&gt;`&lt;tr&gt;&lt;td&gt;${tr(n)}&lt;/td&gt;&lt;td&gt;${plans[0].stats[i]}&lt;/td&gt;&lt;td&gt;${plans[1].stats[i]}&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;);
+function render(){
+ let {path,steps}=plans[mode],N=steps.length,k=Math.floor(t),f=t-k;
+ let a=path[k],b=path[Math.min(k+1,N)],seen=new Map();
+ $(&quot;trail&quot;).replaceChildren();
+ for(let i=0;i&lt;N&amp;&amp;i&lt;t;i++){
+  let u=path[i],v=path[i+1],r=Math.min(1,t-i),kind=steps[i];
+  draw(&quot;trail&quot;,&quot;line&quot;,{x1:X(u),y1:Y(u),x2:X(u)+(X(v)-X(u))*r,y2:Y(u)+(Y(v)-Y(u))*r,
+   stroke:kind===2?&quot;#00a6a5&quot;:&quot;#126ee5&quot;,&quot;stroke-width&quot;:kind===2?4:2.5,
+   &quot;stroke-dasharray&quot;:kind?&quot;none&quot;:&quot;4 4&quot;});
+  if(i&lt;k)seen.set(v,(seen.get(v)||0)+1)
+ }
+ for(let [p,e] of tiles)e.setAttribute(&quot;opacity&quot;,seen.get(p)&gt;=dirty.get(p)?.15:seen.has(p)?.55:1);
+ let angle=Math.atan2(Y(b)-Y(a),X(b)-X(a))*180/Math.PI;
+ $(&quot;bot&quot;).setAttribute(&quot;transform&quot;,`translate(${X(a)+(X(b)-X(a))*f} ${Y(a)+(Y(b)-Y(a))*f}) rotate(${angle})`);
+ let pct=Math.floor(t/N*100)+&quot;%&quot;;
+ $(&quot;percent&quot;).textContent=pct;$(&quot;progress&quot;).style.width=pct;
+ $(&quot;stage&quot;).textContent=t===N?tr(&quot;作业结束&quot;):!t&amp;&amp;!running?tr(&quot;地图就绪 · 等待播放&quot;):(!running?tr(&quot;已暂停 · &quot;):&quot;&quot;)+tr([mode?&quot;绕障转场&quot;:&quot;空跑转场&quot;,&quot;积泥清扫&quot;,&quot;重泥局部复扫&quot;][steps[k]]);
+ $(&quot;play&quot;).textContent=running?tr(&quot;Ⅱ 暂停&quot;):t===N?tr(&quot;↻ 重新播放&quot;):t?tr(&quot;▶ 继续&quot;):tr(&quot;▶ 播放&quot;)
+}
+function reset(m){
+ mode=m;t=0;running=false;
+ $(&quot;before&quot;).setAttribute(&quot;aria-pressed&quot;,!m);
+ $(&quot;after&quot;).setAttribute(&quot;aria-pressed&quot;,!!m);
+ document.querySelectorAll(&quot;tr&quot;).forEach(r=&gt;[1,2].forEach(i=&gt;r.cells[i].classList.toggle(&quot;active&quot;,i===m+1)));
+ $(&quot;explain&quot;).textContent=m?&quot;按可通行最短路径寻找最近的未扫泥格，再回访重泥区。青色为有效复扫，虚线为必要转场。&quot;:&quot;隔行设置往返目标，遇障绕行，但不根据积泥调整间距。蓝色虚线为空跑，结束后深色残留区可见漏扫。&quot;;
+ render()
+}
+$(&quot;before&quot;).onclick=()=&gt;reset(0);
+$(&quot;after&quot;).onclick=()=&gt;reset(1);
+$(&quot;reset&quot;).onclick=()=&gt;reset(mode);
+$(&quot;play&quot;).onclick=()=&gt;{
+ if(t===plans[mode].steps.length)t=0;
+ running=!running;last=performance.now();render()
+};
+function tick(now){
+ if(running){
+  let N=plans[mode].steps.length;
+  t=Math.min(N,t+Math.min(now-last,80)/105);
+  if(t===N)running=false;
+  last=now;render()
+ }
+ requestAnimationFrame(tick)
+}
+translate(lang);reset(0);requestAnimationFrame(tick)
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
  </section>
 </section>
+<section class="frame ip-block section" id="ip" aria-labelledby="ip-title">
+ <div class="label" data-zh="知识产权">Intellectual property</div>
+ <h2 id="ip-title" data-zh="正在申请的专利与软件著作权">Patent and software copyright applications</h2>
+ <p><strong data-zh="专利申请中 · ">Patent pending · </strong><span data-zh="《一种驱限分离式四连杆轮腿清淤底盘及储泥吸污装置》">Four-bar wheel-leg chassis with separate drive and mechanical stops for mud removal, with a sludge storage and suction device</span></p>
+ <p><strong data-zh="软件著作权登记申请中 · ">Software copyright registration pending · </strong><span data-zh="《室内清淤消杀轮腿机器人离线控制与联调软件》">Offline control and integration testing software for an indoor mud removal and disinfection wheel-leg robot</span></p>
+</section>
+
 </main>
 <footer><div class="frame row">
- <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span data-zh="退潮一号">Recede One</span></a>
+ <a class="brand" href="index.html"><img class="mark" src="assets/conrad/brand/mark.webp" alt="" width="783" height="351"><span data-zh="退潮一号">Recede One</span></a>
  <small data-zh="学生创新项目 · 康莱德挑战赛 2026–27">Student project · Conrad Challenge 2026–27</small>
  <a class="link" href="#top"><span data-zh="回到顶部">Back to top</span><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
 </div></footer>
@@ -742,210 +861,126 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <figure><div id="media"></div><figcaption id="caption"></figcaption></figure>
  <a id="retry" hidden data-zh="打开视频文件">Open video file</a>
 </dialog>
+
 <script>
- const $ = selector => document.querySelector(selector);
- const $$ = selector => Array.from(document.querySelectorAll(selector));
-    // Rotate two equal arms about the lower joints. Keep both upper pivots on
-    // the body, and translate the wheel horizontally so its ground contact holds.
-    const modes=$$('#demo .switches button'), notes=$$('#explanation p');
-    let progress=0, frame;
-    function pose(t) {
-      const angle=t*56*Math.PI/180;
-      const dx=77-77*Math.cos(angle)+38*Math.sin(angle);
-      const dy=38-77*Math.sin(angle)-38*Math.cos(angle);
-      $('#bodywork').setAttribute('transform',`translate(0 ${dy})`);
-      $('#running-gear').setAttribute('transform',`translate(${-dx} 0)`);
-      $('#pivots').setAttribute('transform',`translate(${dx} ${dy})`);
-      const arms=`M392 260l${dx-77} ${dy-38}M476 222l${dx-77} ${dy-38}`;
-      $('#rockers path').setAttribute('d',arms);
-      $('#arms path').setAttribute('d',arms);
-    }
-    modes.forEach((button,goal)=>button.onclick=()=>{
-      modes.forEach((b,i)=>{b.setAttribute('aria-pressed',goal===i); notes[i].hidden=goal!==i});
-      $('#wheel-legs .diagram').classList.toggle('raised',goal===1);
-      cancelAnimationFrame(frame);
-      const start=performance.now(), from=progress;
-      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function move(now){
-        const t=reduced?1:Math.min(1,Math.max(0,(now-start)/560));
-        progress=from+(goal-from)*t*t*(3-2*t);
-        pose(progress);
-        if(t<1) frame=requestAnimationFrame(move);
-      }
-      move(start);
-    });
+ const $=selector=>document.querySelector(selector);
+ const $$=selector=>Array.from(document.querySelectorAll(selector));
+ const viewer=$('#viewer'),media=$('#media'),retry=$('#retry');
+ const videoNav=$$('.toolbox .prev,.toolbox .forward');
+ const languages=$$('.languages button');
+ const nav=$('#nav'),menu=$('.menu');
+ const isChinese=()=>document.documentElement.lang==='zh-CN';
 
- const sprayToggle=$('#spray-toggle');
- sprayToggle.onclick=()=>{
-   const enabled=$('#spray').classList.toggle('on');
-   sprayToggle.setAttribute('aria-pressed',enabled);
- };
-
- const nav = $('#nav'), menu = $('.menu'), navLinks = $$('nav a');
- function toggleNav(open) {
+ function toggleNav(open){
+   if(!menu||!nav)return;
    menu.setAttribute('aria-expanded',open);
-   menu.querySelector('use').setAttribute('href',open?'#x':'#hamburger');
+   menu.querySelector('use')?.setAttribute('href',open?'#x':'#hamburger');
    nav.classList.toggle('open',open);
  }
- menu.onclick = () => toggleNav(!nav.classList.contains('open'));
- function activeSection() {
-   if (scrollY+innerHeight>=document.documentElement.scrollHeight-1) return $('#community');
-   return $$('main>section').filter(s=>s.getBoundingClientRect().top<=$('header').offsetHeight+48).at(-1) || $('.hero');
- }
- function highlight() {
-   const section=activeSection();
-   navLinks.forEach(a=>{
-     if (a.hash==='#'+section.id) a.setAttribute('aria-current','location');
-     else a.removeAttribute('aria-current');
-   });
- }
- addEventListener('scroll',highlight,{passive:true});
- addEventListener('resize',highlight);
- highlight();
-
- const stage=$('.stage'), product=$('.stage img'), caption=$('.tag span');
- const render=product.cloneNode(), renderCaption=caption.cloneNode(true);
- const slides=[{image:render,caption:renderCaption},...['.next','.discussion'].map(selector=>({
-   image:$(selector+' img'),caption:$(selector+' figcaption')
- }))];
- const translations=['zh','alt','label','description'].flatMap(field=>{
-   const attr={alt:'alt',label:'aria-label',description:'content'}[field];
-   const targets=$$(`[data-${field}]`).map(el=>el===product?render:el===caption?renderCaption:el);
-   return targets.map(el=>{
-     const english=attr?el.getAttribute(attr):el.textContent;
-     return zh=>{
-       const value=zh?el.dataset[field]:english;
-       if(attr) el.setAttribute(attr,value); else el.textContent=value;
-     };
-   });
- });
- let slide=0;
- const spots=$$('.spot button');
- function showSpot(active) {
-   for(const button of spots) {
-     button.setAttribute('aria-expanded',button===active);
-     button.nextElementSibling.hidden=button!==active;
-   }
- }
- spots.forEach(button=>button.onclick=()=>showSpot(button.nextElementSibling.hidden?button:null));
+ if(menu&&nav)menu.onclick=()=>toggleNav(!nav.classList.contains('open'));
  document.addEventListener('click',event=>{
-   if(!menu.contains(event.target)) toggleNav(false);
-   if(!event.target.closest('.spot')) showSpot(null);
- });
- document.addEventListener('keydown',event=>{
-   if(event.key==='Escape') {
-     if(nav.classList.contains('open')) {toggleNav(false);menu.focus()}
-     showSpot(null);
-   }
- });
- function displaySlide(index) {
-   const change=slide!==index;
-   slide=(index+slides.length)%slides.length;
-   const item=slides[slide];
-   stage.classList.toggle('photo',slide!==0);
-   stage.classList.toggle('side',slide===1);
-   product.src=item.image.src;
-   product.alt=item.image.alt;
-   caption.textContent=slide===0?renderCaption.textContent:(slide===1?(isChinese()?'样机侧视 · 实拍':'Prototype · Side view'):(isChinese()?'方案讨论 · 实拍':'Design discussion'));
-   $('.tag use').setAttribute('href',slide?'#camera':'#cube');
-   $('.index span').textContent=String(slide+1).padStart(2,'0');
-   $('.rail').style.setProperty('--position',slide*100+'%');
-   if(change){product.classList.remove('swap');void product.offsetWidth;product.classList.add('swap')}
- }
- $('.slide-bar .prev').onclick=()=>displaySlide(slide-1);
- $('.slide-bar .forward').onclick=()=>displaySlide(slide+1);
- function isChinese(){return document.documentElement.lang==='zh-CN'}
- const languages=$$('.languages button');
- languages.forEach(button=>button.onclick=()=>{
-   if(button.lang===document.documentElement.lang) return;
-   const anchor=$$('.mud-risk,.team,.still,.film,.mechanism').find(el=>{
-     const r=el.getBoundingClientRect();return r.top<=innerHeight/2 && r.bottom>=innerHeight/2;
-   }) || activeSection();
-   const top=anchor.getBoundingClientRect().top;
-   document.documentElement.lang=button.lang;
-   translations.forEach(set=>set(isChinese()));
-   languages.forEach(item=>item.setAttribute('aria-pressed',button===item));
-   displaySlide(slide);
-   $('#status').replaceChildren();
-   window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
-   highlight();
+   if(nav?.classList.contains('open')&&!nav.contains(event.target)&&!menu?.contains(event.target))toggleNav(false);
  });
 
- // Photos and films share a modal. Only assign an MP4 source on explicit playback.
- const viewer=$('#viewer'), media=$('#media'), retry=$('#retry');
- const films=$$('.film button');
- let film=0;
- function openMedia(node,text) {
-   const photo=node.tagName==='IMG';
-   media.replaceChildren(node);
-   $('#caption').replaceChildren(text);
-   retry.hidden=true;
-   $$('.toolbox .prev,.toolbox .forward').forEach(button=>button.hidden=photo);
-   if(!viewer.open) viewer.showModal();
- }
- function setZoom(large){
-   media.classList.toggle('large',large);
-   media.querySelector('img')?.setAttribute('aria-pressed',large);
-   media.scrollLeft=(media.scrollWidth-media.clientWidth)/2;
-   media.scrollTop=(media.scrollHeight-media.clientHeight)/2;
- }
- function enlarge(image,description){
-   const detail=new Image();
-   detail.src=image.src;
-   detail.alt=image.alt;
-   detail.tabIndex=0;
-   detail.setAttribute('role','button');
-   detail.setAttribute('aria-label',isChinese()?'缩放图片':'Zoom image');
-   detail.onclick=()=>setZoom(!media.classList.contains('large'));
-   detail.onkeydown=event=>{
-     if(event.key==='Enter'||event.key===' '){event.preventDefault();detail.click()}
-   };
-   // Keep the source link and credit lines available in the lightbox.
-   const caption=document.createDocumentFragment();
-   caption.append(...description.cloneNode(true).childNodes);
-   openMedia(detail,caption);
-   setZoom(false);
- }
- $$('.still button').forEach(button=>button.onclick=()=>enlarge(button.querySelector('img'),button.nextElementSibling));
- $('.tag').onclick=product.onclick=()=>enlarge(product,slides[slide].caption);
- function play(index){
-   film=(index+films.length)%films.length;
-   const button=films[film], poster=button.querySelector('img');
-   const video=document.createElement('video');
-   video.setAttribute('aria-label',poster.alt);
-   video.controls=true;
-   video.setAttribute('controlslist','nofullscreen');
-   video.playsInline=true;
-   video.muted=true;
-   video.loop=true;
-   video.poster=poster.src;
-   video.src=button.dataset.video;
-   const type=button.parentElement.querySelector('.media-type span').textContent;
-   openMedia(video,`${type} · ${button.parentElement.querySelector('h3').textContent}`);
-   retry.href=video.src;
-   video.play().catch(()=>{if(video.isConnected)retry.hidden=false});
- }
- films.forEach((button,i)=>button.onclick=()=>play(i));
- $('#watch').onclick=()=>play(0);
- $('#simulation').onclick=()=>play(2);
- $('.toolbox .prev').onclick=()=>play(film-1);
- $('.toolbox .forward').onclick=()=>play(film+1);
- $('#dismiss').onclick=()=>viewer.close();
- viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
- viewer.addEventListener('close',()=>{
-   media.querySelector('video')?.pause();
-   media.replaceChildren();
-   setZoom(false);
- });
- $('#share').onclick=async()=>{
-   const url=location.href.split('#')[0];
-   try{
-     await navigator.clipboard.writeText(url);
-     $('#status').textContent=isChinese()?'项目链接已复制':'Project link copied';
-   }catch{
-     $('#status').textContent=url;
+ // Wheel-leg interaction, only when the product mechanism exists on this page.
+ const modes=$$('#demo .switches button'),notes=$$('#explanation p');
+ if(modes.length){
+   let progress=0,frame;
+   function pose(t){
+     const angle=t*56*Math.PI/180,dx=77-77*Math.cos(angle)+38*Math.sin(angle),dy=38-77*Math.sin(angle)-38*Math.cos(angle);
+     $('#bodywork')?.setAttribute('transform',`translate(0 ${dy})`);
+     $('#running-gear')?.setAttribute('transform',`translate(${-dx} 0)`);
+     $('#pivots')?.setAttribute('transform',`translate(${dx} ${dy})`);
+     const arms=`M392 260l${dx-77} ${dy-38}M476 222l${dx-77} ${dy-38}`;
+     $('#rockers path')?.setAttribute('d',arms);$('#arms path')?.setAttribute('d',arms);
    }
- };
+   modes.forEach((button,goal)=>button.onclick=()=>{
+     modes.forEach((b,i)=>{b.setAttribute('aria-pressed',goal===i);if(notes[i])notes[i].hidden=goal!==i});
+     $('#wheel-legs .diagram')?.classList.toggle('raised',goal===1);
+     cancelAnimationFrame(frame);const start=performance.now(),from=progress,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+     function move(now){const t=reduced?1:Math.min(1,Math.max(0,(now-start)/560));progress=from+(goal-from)*t*t*(3-2*t);pose(progress);if(t<1)frame=requestAnimationFrame(move)}
+     move(start);
+   });
+ }
+ const spray=$('#spray'),sprayToggle=$('#spray-toggle');
+ if(spray&&sprayToggle)sprayToggle.onclick=()=>{const enabled=spray.classList.toggle('on');sprayToggle.setAttribute('aria-pressed',enabled)};
+
+ // Story-only global case and risk-pathway controls.
+ const worldSlideEl=$('.world-slide');
+ let showWorld=()=>{};
+ if(worldSlideEl){
+   const worldSlides=[{en:'2022 · Sindh, Pakistan: a village submerged by floods',zh:'2022 · 巴基斯坦信德省：被洪水淹没的村庄',alt:'A flood-submerged village in Sindh, Pakistan, in 2022.',altzh:'2022 年巴基斯坦信德省被洪水淹没的村庄。',source:'Photo: Ali Hyder Junejo / Wikimedia Commons, CC BY 2.0; not a cleanup photograph.',sourcezh:'图片来源：Ali Hyder Junejo / Wikimedia Commons，CC BY 2.0；本图不是清淤实拍。',src:'assets/conrad/global-pakistan-2022.webp'}];
+   let worldSlide=0;
+   showWorld=i=>{worldSlide=(i+worldSlides.length)%worldSlides.length;const x=worldSlides[worldSlide],im=$('.world-slide img'),strong=$('.world-slide strong'),source=$('.world-slide figcaption span');im.src=x.src;im.alt=isChinese()?x.altzh:x.alt;strong.textContent=isChinese()?x.zh:x.en;source.textContent=isChinese()?x.sourcezh:x.source;$$('.world-dots button').forEach((b,n)=>b.setAttribute('aria-current',n===worldSlide))};
+   $('.world-controls .prev')?.addEventListener('click',()=>showWorld(worldSlide-1));$('.world-controls .world-next')?.addEventListener('click',()=>showWorld(worldSlide+1));
+ }
+ const riskToggle=$('#risk-toggle'),riskDrawing=$('#risk-drawing');
+ if(riskToggle&&riskDrawing)riskToggle.onclick=()=>{const on=riskDrawing.classList.toggle('playing');riskToggle.setAttribute('aria-pressed',on);const label=riskToggle.querySelector('span');if(label)label.textContent=isChinese()?(on?'停止风险路径':'播放风险路径'):(on?'Pause pathway':'Play pathway')};
+
+ // The hero is optional: this block runs only on preview.html.
+ let heroController=null;
+ const heroExtras=[];
+ const stage=$('.stage'),product=stage?.querySelector('img'),heroCaption=$('.tag span'),hero=$('.hero');
+ if(stage&&product&&heroCaption&&hero){
+   const render=product.cloneNode(),renderCaption=heroCaption.cloneNode(true);heroExtras.push(render,renderCaption);
+   const slides=[{image:render,caption:renderCaption},...['.next','.discussion'].map(selector=>({image:$(selector+' img'),caption:$(selector+' figcaption')}))].filter(item=>item.image&&item.caption);
+   const heroDots=$$('.hero-dots button');let slide=0,heroTimer=null,heroHover=false,heroFocus=false,pageHidden=document.hidden;
+   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+   const clearHeroTimer=()=>{clearTimeout(heroTimer);heroTimer=null};
+   const canAuto=()=>!reducedMotion.matches&&!pageHidden&&!heroHover&&!heroFocus&&!viewer?.open;
+   const resetHeroTimer=()=>{clearHeroTimer();if(canAuto())heroTimer=setTimeout(()=>displaySlide(slide+1),3000)};
+   function displaySlide(index){
+     const next=(index+slides.length)%slides.length,change=slide!==next;slide=next;const item=slides[slide];
+     stage.classList.toggle('photo',slide!==0);stage.classList.toggle('side',slide===1);product.src=item.image.src;product.alt=item.image.alt;
+     heroCaption.textContent=slide===0?renderCaption.textContent:(slide===1?(isChinese()?'样机侧视 · 实拍':'Prototype · Side view'):(isChinese()?'方案讨论 · 实拍':'Design discussion'));
+     $('.tag use')?.setAttribute('href',slide?'#camera':'#cube');$('.index span')&&( $('.index span').textContent=String(slide+1).padStart(2,'0'));
+     $('.rail')?.style.setProperty('--position',slide*100+'%');heroDots.forEach((button,i)=>button.setAttribute('aria-current',i===slide));
+     if(change){product.classList.remove('swap');void product.offsetWidth;product.classList.add('swap')}resetHeroTimer();
+   }
+   $('.slide-bar .prev')?.addEventListener('click',()=>displaySlide(slide-1));$('.slide-bar .forward')?.addEventListener('click',()=>displaySlide(slide+1));heroDots.forEach(button=>button.onclick=()=>displaySlide(Number(button.dataset.slide)));
+   hero.addEventListener('mouseenter',()=>{heroHover=true;clearHeroTimer()});hero.addEventListener('mouseleave',()=>{heroHover=false;resetHeroTimer()});
+   hero.addEventListener('focusin',event=>{if(event.target.closest('.slide-bar')){heroFocus=true;clearHeroTimer()}});hero.addEventListener('focusout',()=>setTimeout(()=>{heroFocus=!!$('.slide-bar :focus');if(!heroFocus)resetHeroTimer()},0));
+   document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;if(pageHidden)clearHeroTimer();else resetHeroTimer()});
+   const updateReduced=()=>{if(reducedMotion.matches)clearHeroTimer();else resetHeroTimer()};
+   if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',updateReduced);else reducedMotion.addListener(updateReduced);
+   heroController={refresh:()=>displaySlide(slide),clear:clearHeroTimer};displaySlide(0);
+ }
+
+ // Translate every element present on the current page, including hidden hero clones.
+ const translatable=[];
+ $$('[data-zh],[data-alt],[data-label],[data-description]').forEach(el=>translatable.push(el));
+ heroExtras.forEach(el=>translatable.push(el));
+ const translations=[];
+ for(const field of ['zh','alt','label','description']){
+   const attr={alt:'alt',label:'aria-label',description:'content'}[field];
+   for(const el of translatable){
+     if(!el.hasAttribute('data-'+field))continue;
+     const english=attr?el.getAttribute(attr):el.textContent;
+     translations.push(zh=>{const value=zh?el.dataset[field]:english;if(attr)el.setAttribute(attr,value);else el.textContent=value});
+   }
+ }
+ function applyLanguage(lang){
+   const zh=lang==='zh-CN';const route=document.querySelector('.route-demo');const sendLanguage=()=>route?.contentWindow.postMessage(lang,'*');route?.addEventListener('load',sendLanguage);document.documentElement.lang=lang;translations.forEach(set=>set(zh));languages.forEach(button=>button.setAttribute('aria-pressed',button.lang===lang));
+   if(showWorld)showWorld(0);
+   if(riskToggle&&riskDrawing){const label=riskToggle.querySelector('span');if(label)label.textContent=zh?(riskDrawing.classList.contains('playing')?'停止风险路径':'播放风险路径'):(riskDrawing.classList.contains('playing')?'Pause pathway':'Play pathway')}
+   heroController?.refresh();
+ }
+ languages.forEach(button=>button.onclick=()=>{try{localStorage.setItem('recede-language',button.lang)}catch{}applyLanguage(button.lang)});
+ let savedLanguage=null;try{savedLanguage=localStorage.getItem('recede-language')}catch{}
+ if(savedLanguage==='en'||savedLanguage==='zh-CN')applyLanguage(savedLanguage);else applyLanguage(document.documentElement.lang);
+
+ // One lightbox implementation for the media actually present on this page.
+ const films=$$('.film button');let film=0;videoNav.forEach(button=>button.hidden=true);
+ function openMedia(node,text){if(!viewer||!media)return;const photo=node.tagName==='IMG';media.replaceChildren(node);$('#caption')?.replaceChildren(text);if(retry)retry.hidden=true;videoNav.forEach(button=>button.hidden=photo||films.length<2);if(!viewer.open)viewer.showModal()}
+ function setZoom(large){media?.classList.toggle('large',large);media?.querySelector('img')?.setAttribute('aria-pressed',large);if(media){media.scrollLeft=(media.scrollWidth-media.clientWidth)/2;media.scrollTop=(media.scrollHeight-media.clientHeight)/2}}
+ function enlarge(image,description){if(!image)return;const detail=new Image();detail.src=image.src;detail.alt=image.alt;detail.tabIndex=0;detail.setAttribute('role','button');detail.setAttribute('aria-label',isChinese()?'缩放图片':'Zoom image');detail.onclick=()=>setZoom(!media.classList.contains('large'));detail.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();detail.click()}};const caption=document.createDocumentFragment();if(description)caption.append(...description.cloneNode(true).childNodes);openMedia(detail,caption);setZoom(false)}
+ $$('.still button').forEach(button=>button.onclick=()=>enlarge(button.querySelector('img'),button.nextElementSibling));
+ if(product&&heroCaption){$('.tag')?.addEventListener('click',()=>enlarge(product,heroCaption));product.onclick=()=>enlarge(product,heroCaption)}
+ function play(index){if(!films.length)return;film=(index+films.length)%films.length;const button=films[film],poster=button.querySelector('img');if(!poster)return;const video=document.createElement('video');video.setAttribute('aria-label',poster.alt);video.controls=true;video.setAttribute('controlslist','nofullscreen');video.playsInline=true;video.muted=true;video.loop=true;video.poster=poster.src;video.src=button.dataset.video;const type=button.parentElement.querySelector('.media-type span')?.textContent||'';openMedia(video,`${type} · ${button.parentElement.querySelector('h3')?.textContent||''}`);if(retry){retry.href=video.src;video.play().catch(()=>{if(video.isConnected)retry.hidden=false})}else video.play().catch(()=>{})}
+ films.forEach((button,i)=>button.onclick=()=>play(i));$('#simulation')?.addEventListener('click',()=>play(2));videoNav.forEach((button,i)=>button.onclick=()=>play(film+(i?'1':'-1')));
+ if(viewer){$('#dismiss')?.addEventListener('click',()=>viewer.close());viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});viewer.addEventListener('close',()=>{media?.querySelector('video')?.pause();media?.replaceChildren();setZoom(false);heroController?.refresh()})}
+
+ const share=$('#share');if(share)share.onclick=async()=>{const status=$('#status'),url=location.href.split('#')[0];try{await navigator.clipboard.writeText(url);if(status)status.textContent=isChinese()?'项目链接已复制':'Project link copied'}catch{if(status)status.textContent=url}};
 </script>
 </body>
 </html>
