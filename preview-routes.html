@@ -1,0 +1,459 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RECEDE ONE · 工作原理动画选稿</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#102540;font:16px/1.55 system-ui,sans-serif}header,main,nav div{width:min(1320px,95%);margin:auto}header{padding:36px 10px 18px}header img{width:62px;vertical-align:middle;margin-right:16px}header b{font-size:13px;letter-spacing:.08em}h1{font-size:clamp(27px,4vw,48px);margin:18px 0 6px;letter-spacing:-.04em}p{margin:0;color:#485f78}nav{position:sticky;top:0;background:#f1f5faf5;z-index:2;border-bottom:1px solid #dce5f0}nav div,.bar{display:flex;gap:6px;align-items:center}nav div{padding:10px 0}button,a{font:inherit;font-weight:600;border:0;cursor:pointer;border-radius:11px;background:white;color:#16406c;padding:10px 15px;text-decoration:none}nav a[aria-current],button.on{background:#05f;color:white}section{scroll-margin-top:12px;padding-bottom:52px}h2{font-size:clamp(23px,3vw,32px);margin:30px 8px 5px}section p{margin:0 8px 18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:white;min-width:0;border-radius:20px;overflow:hidden;box-shadow:0 4px 22px #1333540a;border:1px solid #dee7f2}.bar{padding:12px 14px;border-bottom:1px solid #edf2f9}.bar b{margin-right:auto;color:#05f;font-size:20px}.bar button{background:#eef4fc;font-size:14px}.bar button.on{background:#05f}iframe{width:100%;border:none;display:block}footer{position:sticky;bottom:0;padding:12px 16px;background:#102540;color:white;text-align:center;font-size:14px;z-index:2}footer button{font-size:13px;padding:6px 10px;margin-left:12px} @media(max-width:900px){.pair{grid-template-columns:1fr}nav a{flex:1;font-size:14px;text-align:center;padding:9px 0}header{padding-top:20px}footer{font-size:12px;padding:9px 2px}header b{font-size:11px}}#m6 iframe{height:calc(208cqw + 200px)}@media(min-width:901px){header,main,nav div{max-width:1080px}}</style>
+<header><img src="assets/conrad/brand/mark.webp" alt=""><b>RECEDE ONE　/　团队选稿</b><h1>工作原理动画对比</h1><p>每组试一试 A、B 两版，选出更容易看懂的一版。所有场景均为原理示意，数值和动作不代表实测结果。</p></header>
+<nav style="position:static"><div></div></nav><main><section id="m6" data-tab="路径优化"><h2>06　路径优化</h2><p>切换同一房间的「优化前 / 优化后」，观察绕障、空跑、漏扫和积泥复扫。格数仅用于本场景对比，不代表实测。</p><div class="pair"><article><div class="bar"><b>06C</b><button data-pick="06C" aria-pressed="false">选 C</button></div><iframe title="路径优化 06C" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;;style-src &#x27;unsafe-inline&#x27;;script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;自适应清淤路径优化&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#15365a;font:14px/1.6 system-ui,&quot;Microsoft YaHei&quot;,sans-serif}
+main{max-width:600px;margin:auto;padding:18px 14px}
+h2{font-size:23px;line-height:1.3;margin:4px 0 7px;letter-spacing:1px}
+p{margin:0;color:#617b96;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tag{font-size:11px;color:#1269ca;background:#edf6ff;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.tabs{display:flex;background:#edf3f9;padding:4px;border-radius:10px;margin:17px 0 12px;gap:4px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:7px;min-height:40px;flex:1;color:#426384;background:transparent;touch-action:manipulation}
+button[aria-pressed=true],#play{background:#0969d8;color:white;box-shadow:0 2px 5px #1267b526}
+button:focus-visible{outline:3px solid #76c7ff;outline-offset:2px}
+.panel{border:1px solid #d6e4f2;border-radius:13px;overflow:hidden}
+.status{padding:12px 13px 5px;font-size:13px}
+#stage{color:#0764c7;font-weight:650}
+#percent{font-variant-numeric:tabular-nums;color:#58728d}
+svg{width:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 13px;font-size:11px;color:#496784;padding:4px 5px 12px}
+i{display:inline-block;width:12px;height:10px;vertical-align:middle;margin-right:4px;border-radius:2px}
+.line{height:3px;background:#126ee5}
+.controls{display:flex;gap:8px;margin:12px 0}
+#reset{background:#edf4fc;color:#1762ad;flex:.55}
+.track{height:3px;background:#e6eff8}
+#progress{height:100%;background:#1680ee;width:0}
+#explain{background:#f3f8fe;border-left:3px solid #3988df;padding:10px 12px;min-height:62px;color:#345a80}
+h3{font-size:15px;margin:19px 0 8px}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{padding:9px 4px;border-bottom:1px solid #e3edf6}
+th{font-weight:500;color:#627d99;background:#f6f9fc}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+td:last-child{color:#0969d8;font-weight:700}
+.active{background:#eaf4ff}
+small{display:block;font-size:11px;color:#7288a0;margin-top:10px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;自适应清淤路径&lt;/h2&gt;&lt;span class=&quot;tag&quot;&gt;原理示意&lt;/span&gt;&lt;/div&gt;
+&lt;p&gt;识别积泥分布，绕开障碍，把重复作业留给重泥区。&lt;/p&gt;
+&lt;div class=&quot;tabs&quot;&gt;
+&lt;button id=&quot;before&quot; aria-pressed=&quot;true&quot;&gt;优化前 · 等距扫线&lt;/button&gt;
+&lt;button id=&quot;after&quot; aria-pressed=&quot;false&quot;&gt;优化后 · 按需复扫&lt;/button&gt;
+&lt;/div&gt;
+&lt;section class=&quot;panel&quot;&gt;
+&lt;div class=&quot;row status&quot;&gt;&lt;span id=&quot;stage&quot;&gt;地图就绪&lt;/span&gt;&lt;span id=&quot;percent&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;
+&lt;svg viewBox=&quot;0 0 380 280&quot; role=&quot;img&quot; aria-label=&quot;室内俯视图，展示障碍物、积泥和机器人动态清淤轨迹&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;20&quot; height=&quot;20&quot; x=&quot;10&quot; y=&quot;10&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;path d=&quot;M20 0H0V20&quot; fill=&quot;none&quot; stroke=&quot;#dceaf6&quot; stroke-width=&quot;1&quot;/&gt;
+&lt;/pattern&gt;
+&lt;pattern id=&quot;hatch&quot; width=&quot;7&quot; height=&quot;7&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;rect width=&quot;7&quot; height=&quot;7&quot; fill=&quot;#cbdced&quot;/&gt;
+&lt;path d=&quot;M0 7L7 0&quot; stroke=&quot;#99b4d1&quot; stroke-width=&quot;1.3&quot;/&gt;
+&lt;/pattern&gt;
+&lt;pattern id=&quot;mud&quot; width=&quot;10&quot; height=&quot;10&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;rect width=&quot;10&quot; height=&quot;10&quot; fill=&quot;#a9d5ff&quot;/&gt;
+&lt;circle cx=&quot;3&quot; cy=&quot;3&quot; r=&quot;1.5&quot; fill=&quot;#4f96d8&quot;/&gt;
+&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;1&quot; fill=&quot;#4f96d8&quot;/&gt;
+&lt;/pattern&gt;
+&lt;/defs&gt;
+&lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;360&quot; height=&quot;260&quot; fill=&quot;#fafdff&quot;/&gt;
+&lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;360&quot; height=&quot;260&quot; fill=&quot;url(#grid)&quot;/&gt;
+&lt;g id=&quot;soil&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;walls&quot;&gt;&lt;/g&gt;
+&lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;360&quot; height=&quot;260&quot; stroke=&quot;#284f79&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;
+&lt;g id=&quot;trail&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;bot&quot;&gt;
+&lt;rect x=&quot;-8&quot; y=&quot;-7&quot; width=&quot;16&quot; height=&quot;14&quot; rx=&quot;4&quot; fill=&quot;white&quot; stroke=&quot;#084c9c&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;path d=&quot;M-5-7H4M-5 7H4&quot; stroke=&quot;#123e72&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;rect x=&quot;-5&quot; y=&quot;-4&quot; width=&quot;8&quot; height=&quot;8&quot; rx=&quot;2&quot; fill=&quot;#1879eb&quot;/&gt;
+&lt;path d=&quot;M4-3L8 0L4 3Z&quot; fill=&quot;#00a8b8&quot;/&gt;
+&lt;circle r=&quot;1.5&quot; cx=&quot;-1&quot; fill=&quot;white&quot;/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;legend&quot;&gt;
+&lt;span&gt;&lt;i style=&quot;background:repeating-linear-gradient(135deg,#9bb7d1 0 1px,#d5e3f1 1px 4px)&quot;&gt;&lt;/i&gt;障碍&lt;/span&gt;
+&lt;span&gt;&lt;i style=&quot;background:#cce5ff&quot;&gt;&lt;/i&gt;积泥&lt;/span&gt;
+&lt;span&gt;&lt;i style=&quot;background:#579fe0&quot;&gt;&lt;/i&gt;重泥&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;line&quot;&gt;&lt;/i&gt;轨迹&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;line&quot; style=&quot;background:#00a6a5&quot;&gt;&lt;/i&gt;复扫&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;track&quot;&gt;&lt;div id=&quot;progress&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;play&quot;&gt;▶ 播放&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;↺ 重置&lt;/button&gt;&lt;/div&gt;
+&lt;p id=&quot;explain&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;h3&gt;全程路径对照&lt;/h3&gt;&lt;span class=&quot;tag&quot;&gt;模拟计算 · 非实测&lt;/span&gt;&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;评价指标&lt;/th&gt;&lt;th&gt;优化前&lt;/th&gt;&lt;th&gt;优化后&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody id=&quot;metrics&quot;&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;small&gt;同一地图、同一起点，按网格逐步计算。进入无泥格或已完成格计为空跑；普通积泥需覆盖一次，重泥需覆盖两次。覆盖不代表实际清除效果。&lt;/small&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),W=18,H=13,
+block=new Set(),dirty=new Map(),tiles=new Map();
+const X=p=&gt;20+p%W*20,Y=p=&gt;20+Math.floor(p/W)*20;
+function draw(parent,type,a){
+ const e=document.createElementNS(&quot;http://www.w3.org/2000/svg&quot;,type);
+ for(const k in a)e.setAttribute(k,a[k]);
+ $(parent).append(e);return e
+}
+function area(x,y,w,h,fn){
+ for(let j=y;j&lt;y+h;j++)for(let i=x;i&lt;x+w;i++)fn(j*W+i)
+}
+for(const [x,y,w,h] of [[4,2,3,4],[10,0,2,4],[12,7,4,2],[6,9,3,3]]){
+ area(x,y,w,h,p=&gt;block.add(p));
+ draw(&quot;walls&quot;,&quot;rect&quot;,{x:10+x*20,y:10+y*20,width:w*20,height:h*20,rx:3,fill:&quot;url(#hatch)&quot;,stroke:&quot;#52769b&quot;,&quot;stroke-width&quot;:2})
+}
+for(const [x,y,w,h,n] of [[1,2,3,4,1],[2,3,2,2,2],[7,3,3,4,1],[8,4,2,2,2],[12,1,4,4,1],[13,2,3,2,2],[14,5,3,2,1],[10,9,6,3,1],[11,10,3,2,2],[2,8,3,3,1],[3,9,2,2,2]]){
+ area(x,y,w,h,p=&gt;{if(!block.has(p))dirty.set(p,n)})
+}
+for(const [p,n] of dirty)tiles.set(p,draw(&quot;soil&quot;,&quot;rect&quot;,{
+ x:X(p)-9.5,y:Y(p)-9.5,width:19,height:19,rx:3,
+ fill:n===2?&quot;url(#mud)&quot;:&quot;#cce5ff&quot;
+}));
+function nearest(start,test){
+ let q=[start],prev=new Map([[start,null]]);
+ for(let i=0;i&lt;q.length;i++){
+  let p=q[i];
+  if(test(p)){
+   let path=[];
+   while(p!==start){path.push(p);p=prev.get(p)}
+   return path.reverse()
+  }
+  for(let v of [p+1,p+W,p-1,p-W]){
+   if(v&lt;0||v&gt;=W*H||block.has(v)||prev.has(v)||Math.abs(v%W-p%W)&gt;1)continue;
+   prev.set(v,p);q.push(v)
+  }
+ }
+ return []
+}
+function plan(smart){
+ let path=[0],hits=new Map(),empty=0,repeat=0,steps=[];
+ function walk(route){
+  for(let p of route){
+   let count=hits.get(p)||0,need=dirty.get(p)||0;
+   let kind=count&gt;=need?0:count?2:1;
+   if(!kind)empty++;
+   if(kind===2)repeat++;
+   hits.set(p,count+1);
+   path.push(p);steps.push(kind)
+  }
+ }
+ if(!smart){
+  for(let y=0;y&lt;H;y+=2){
+   let end=y*W+(y%4===0?W-1:0);
+   walk(nearest(path.at(-1),p=&gt;p===end))
+  }
+ }else{
+  for(let pass=1;pass&lt;=2;pass++){
+   while(true){
+    let route=nearest(path.at(-1),p=&gt;dirty.has(p)&amp;&amp;dirty.get(p)&gt;=pass&amp;&amp;(hits.get(p)||0)&lt;pass);
+    if(!route.length)break;
+    walk(route)
+   }
+  }
+ }
+ let missed=[...dirty.keys()].filter(p=&gt;!hits.has(p)).length;
+ return {path,steps,stats:[steps.length,empty,missed,repeat]}
+}
+const plans=[plan(false),plan(true)];
+let mode=0,running=false,t=0,last=0;
+const names=[&quot;路径长度（格）&quot;,&quot;空跑（格）&quot;,&quot;漏扫积泥（格）&quot;,&quot;重泥复扫（格）&quot;];
+$(&quot;metrics&quot;).innerHTML=names.map((n,i)=&gt;`&lt;tr&gt;&lt;td&gt;${n}&lt;/td&gt;&lt;td&gt;${plans[0].stats[i]}&lt;/td&gt;&lt;td&gt;${plans[1].stats[i]}&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;);
+function render(){
+ let {path,steps}=plans[mode],N=steps.length,k=Math.floor(t),f=t-k;
+ let a=path[k],b=path[Math.min(k+1,N)],seen=new Map();
+ $(&quot;trail&quot;).replaceChildren();
+ for(let i=0;i&lt;N&amp;&amp;i&lt;t;i++){
+  let u=path[i],v=path[i+1],r=Math.min(1,t-i),kind=steps[i];
+  draw(&quot;trail&quot;,&quot;line&quot;,{x1:X(u),y1:Y(u),x2:X(u)+(X(v)-X(u))*r,y2:Y(u)+(Y(v)-Y(u))*r,
+   stroke:kind===2?&quot;#00a6a5&quot;:&quot;#126ee5&quot;,&quot;stroke-width&quot;:kind===2?4:2.5,
+   &quot;stroke-dasharray&quot;:kind?&quot;none&quot;:&quot;4 4&quot;});
+  if(i&lt;k)seen.set(v,(seen.get(v)||0)+1)
+ }
+ for(let [p,e] of tiles)e.setAttribute(&quot;opacity&quot;,seen.get(p)&gt;=dirty.get(p)?.15:seen.has(p)?.55:1);
+ let angle=Math.atan2(Y(b)-Y(a),X(b)-X(a))*180/Math.PI;
+ $(&quot;bot&quot;).setAttribute(&quot;transform&quot;,`translate(${X(a)+(X(b)-X(a))*f} ${Y(a)+(Y(b)-Y(a))*f}) rotate(${angle})`);
+ let pct=Math.floor(t/N*100)+&quot;%&quot;;
+ $(&quot;percent&quot;).textContent=pct;$(&quot;progress&quot;).style.width=pct;
+ $(&quot;stage&quot;).textContent=t===N?&quot;作业结束&quot;:!t&amp;&amp;!running?&quot;地图就绪 · 等待播放&quot;:(!running?&quot;已暂停 · &quot;:&quot;&quot;)+[mode?&quot;绕障转场&quot;:&quot;空跑转场&quot;,&quot;积泥清扫&quot;,&quot;重泥局部复扫&quot;][steps[k]];
+ $(&quot;play&quot;).textContent=running?&quot;Ⅱ 暂停&quot;:t===N?&quot;↻ 重新播放&quot;:t?&quot;▶ 继续&quot;:&quot;▶ 播放&quot;
+}
+function reset(m){
+ mode=m;t=0;running=false;
+ $(&quot;before&quot;).setAttribute(&quot;aria-pressed&quot;,!m);
+ $(&quot;after&quot;).setAttribute(&quot;aria-pressed&quot;,!!m);
+ document.querySelectorAll(&quot;tr&quot;).forEach(r=&gt;[1,2].forEach(i=&gt;r.cells[i].classList.toggle(&quot;active&quot;,i===m+1)));
+ $(&quot;explain&quot;).textContent=m?&quot;按可通行最短路径寻找最近的未扫泥格，再回访重泥区。青色为有效复扫，虚线为必要转场。&quot;:&quot;隔行设置往返目标，遇障绕行，但不根据积泥调整间距。蓝色虚线为空跑，结束后深色残留区可见漏扫。&quot;;
+ render()
+}
+$(&quot;before&quot;).onclick=()=&gt;reset(0);
+$(&quot;after&quot;).onclick=()=&gt;reset(1);
+$(&quot;reset&quot;).onclick=()=&gt;reset(mode);
+$(&quot;play&quot;).onclick=()=&gt;{
+ if(t===plans[mode].steps.length)t=0;
+ running=!running;last=performance.now();render()
+};
+function tick(now){
+ if(running){
+  let N=plans[mode].steps.length;
+  t=Math.min(N,t+Math.min(now-last,80)/105);
+  if(t===N)running=false;
+  last=now;render()
+ }
+ requestAnimationFrame(tick)
+}
+reset(0);requestAnimationFrame(tick)
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article><article><div class="bar"><b>06D</b><button data-pick="06D" aria-pressed="false">选 D</button></div><iframe title="路径优化 06D" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&#x27;Content-Security-Policy&#x27; content=&quot;default-src &#x27;none&#x27;;style-src &#x27;unsafe-inline&#x27;;script-src &#x27;unsafe-inline&#x27;&quot;&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;感知导向清淤&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#173958;font:14px/1.6 system-ui,&quot;Microsoft YaHei&quot;,sans-serif}
+main{max-width:600px;margin:auto;padding:18px 14px}
+header,.row,.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:23px;letter-spacing:1px;margin:0}
+small,.note{color:#607e99;font-size:12px}
+.badge{color:#1766ac;border:1px solid #bdd9f3;padding:3px 9px;border-radius:20px;font-size:11px}
+p{margin:6px 0 14px}
+button{font:inherit;font-weight:600;border:1px solid #c7def2;background:white;color:#245b88;border-radius:8px;cursor:pointer;min-height:40px;flex:1;touch-action:manipulation}
+button:focus-visible{outline:3px solid #72bafd;outline-offset:2px}
+.tabs{display:flex;background:#edf5fc;border-radius:10px;padding:4px;gap:4px}
+.tabs button{background:transparent;border:0;font-size:13px}
+.tabs button[aria-pressed=true],#play{background:#1267bd;color:white}
+#explain{font-size:13px;color:#466987;margin:10px 0;min-height:42px}
+.map{border:1px solid #dae8f5;border-radius:12px;padding:10px;background:#fbfdff}
+svg{display:block;width:100%;height:auto}
+.legend{font-size:11px;color:#496985;gap:4px;margin-top:9px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:4px}
+i{display:inline-block;width:13px;height:10px;border-radius:2px}
+.wall{background:repeating-linear-gradient(135deg,#567796 0 2px,#d6e3ed 2px 5px)}
+.dirt{background:#c08c4d}
+.line{border-top:3px solid #1677db;height:0}
+.idle{border-top:2px dashed #829ab2;height:0}
+.again{border-top:3px solid #00a79d;height:0}
+.status{margin:13px 0}
+#stage{font-weight:600;color:#105eab}
+#percent{font-variant-numeric:tabular-nums;color:#527696;font-size:12px}
+.track{height:5px;background:#e6eff8;border-radius:5px;margin-top:7px;overflow:hidden}
+#bar{height:100%;background:#1677db;width:0}
+#play{flex:1.5;border-color:#1267bd}
+h3{font-size:15px;margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid #e1ebf4}
+th{background:#f3f8fd;color:#527596;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td:last-child{color:#0866bb;font-weight:700}
+.note{margin:10px 0}
+footer{border-left:3px solid #398ae0;background:#f2f8ff;padding:10px 12px;font-size:12px;color:#416480}
+@media(max-width:360px){main{padding:12px 9px}.map{padding:7px}h2{font-size:21px}.tabs button{font-size:12px}th,td{padding:7px 5px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h2&gt;感知导向清淤&lt;/h2&gt;&lt;span class=&quot;badge&quot;&gt;路径原理示意&lt;/span&gt;&lt;/header&gt;
+&lt;p class=&quot;note&quot;&gt;同一房间、同一起点，对比两种作业策略。&lt;/p&gt;
+&lt;div class=&quot;tabs&quot;&gt;
+&lt;button id=&quot;before&quot; aria-pressed=&quot;true&quot;&gt;优化前 · 逐行折返&lt;/button&gt;
+&lt;button id=&quot;after&quot; aria-pressed=&quot;false&quot;&gt;优化后 · 按需绕障&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id=&quot;explain&quot;&gt;&lt;/div&gt;
+&lt;section class=&quot;map&quot;&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;small&gt;室内俯视图&lt;/small&gt;&lt;small id=&quot;remain&quot;&gt;&lt;/small&gt;&lt;/div&gt;
+&lt;svg viewBox=&quot;0 0 360 270&quot; role=&quot;img&quot; aria-label=&quot;室内障碍、积泥分布与机器人动态清淤轨迹&quot;&gt;
+&lt;defs&gt;
+&lt;pattern id=&quot;grid&quot; width=&quot;20&quot; height=&quot;20&quot; x=&quot;10&quot; y=&quot;15&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+&lt;path d=&quot;M20 0H0V20&quot; fill=&quot;none&quot; stroke=&quot;#d9e8f5&quot; stroke-width=&quot;1&quot;/&gt;
+&lt;/pattern&gt;
+&lt;pattern id=&quot;hatch&quot; width=&quot;6&quot; height=&quot;6&quot; patternUnits=&quot;userSpaceOnUse&quot; patternTransform=&quot;rotate(45)&quot;&gt;
+&lt;rect width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#d6e3ef&quot;/&gt;
+&lt;path d=&quot;M0 0V6&quot; stroke=&quot;#7894af&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;/pattern&gt;
+&lt;/defs&gt;
+&lt;rect x=&quot;10&quot; y=&quot;15&quot; width=&quot;340&quot; height=&quot;240&quot; fill=&quot;white&quot;/&gt;
+&lt;rect x=&quot;10&quot; y=&quot;15&quot; width=&quot;340&quot; height=&quot;240&quot; fill=&quot;url(#grid)&quot; stroke=&quot;#234e78&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;g id=&quot;mud&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;blocks&quot; fill=&quot;url(#hatch)&quot; stroke=&quot;#436687&quot; stroke-width=&quot;1.5&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;trail&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;robot&quot;&gt;
+&lt;rect x=&quot;-8&quot; y=&quot;-7&quot; width=&quot;16&quot; height=&quot;14&quot; rx=&quot;4&quot; fill=&quot;#1267bd&quot; stroke=&quot;white&quot; stroke-width=&quot;1.3&quot;/&gt;
+&lt;path d=&quot;M-5-7H4M-5 7H4&quot; stroke=&quot;#153d62&quot; stroke-width=&quot;2.5&quot;/&gt;
+&lt;path d=&quot;M-3-3L3 0-3 3Z&quot; fill=&quot;white&quot;/&gt;
+&lt;path d=&quot;M8-6V6&quot; stroke=&quot;#00b6c6&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;legend&quot;&gt;
+&lt;span&gt;&lt;i class=&quot;wall&quot;&gt;&lt;/i&gt;障碍&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;dirt&quot;&gt;&lt;/i&gt;积泥&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;line&quot;&gt;&lt;/i&gt;首扫&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;idle&quot;&gt;&lt;/i&gt;空跑&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;again&quot;&gt;&lt;/i&gt;复扫&lt;/span&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;div class=&quot;status&quot;&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;span id=&quot;stage&quot;&gt;&lt;/span&gt;&lt;span id=&quot;percent&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;track&quot;&gt;&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;controls&quot;&gt;
+&lt;button id=&quot;play&quot;&gt;▶ 播放&lt;/button&gt;
+&lt;button id=&quot;pause&quot;&gt;Ⅱ 暂停&lt;/button&gt;
+&lt;button id=&quot;reset&quot;&gt;↺ 重置&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;h3&gt;完整路线对照&lt;/h3&gt;&lt;small&gt;模型示意，非实测&lt;/small&gt;&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;对照指标&lt;/th&gt;&lt;th&gt;优化前&lt;/th&gt;&lt;th&gt;优化后&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody id=&quot;metrics&quot;&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p class=&quot;note&quot;&gt;按网格计算：进入积泥格并作业计一次清扫，未作业的移动计为空跑。深色积泥需两次清扫。指标由两条完整路线生成，不代表真实设备性能。&lt;/p&gt;
+&lt;footer&gt;优化逻辑：将墙体与障碍设为不可通行区域，搜索最近的待清淤网格；完成首扫后，再定位残余积泥，规划局部复扫路径。&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id);
+const W=17,H=12,N=W*H;
+const walls=new Set(),soil=new Map();
+const X=n=&gt;20+n%W*20,Y=n=&gt;25+Math.floor(n/W)*20;
+function rect(x,y,w,h,fn){
+ for(let j=y;j&lt;y+h;j++)for(let i=x;i&lt;x+w;i++)fn(j*W+i);
+}
+for(const [x,y,w,h] of [[5,1,3,4],[11,5,4,2],[3,7,3,3],[9,9,2,3]]){
+ rect(x,y,w,h,n=&gt;walls.add(n));
+ $(&#x27;blocks&#x27;).innerHTML+=`&lt;rect x=&quot;${10+x*20}&quot; y=&quot;${15+y*20}&quot; width=&quot;${w*20}&quot; height=&quot;${h*20}&quot; rx=&quot;2&quot;/&gt;`;
+}
+for(const [x,y,w,h] of [[1,2,3,3],[9,1,5,3],[6,5,4,3],[12,8,4,3],[1,10,3,2]]){
+ rect(x,y,w,h,n=&gt;{
+ if(!walls.has(n)){
+ let a=n%W-x,b=Math.floor(n/W)-y;
+ soil.set(n,a&gt;0&amp;&amp;a&lt;w-1&amp;&amp;b&gt;0?2:1);
+ }
+ });
+}
+for(const [n,d] of soil){
+ $(&#x27;mud&#x27;).innerHTML+=`&lt;g id=&quot;m${n}&quot; transform=&quot;translate(${X(n)} ${Y(n)})&quot;&gt;&lt;path d=&quot;M-9-3Q-7-11 1-8T9 1Q10 9 2 9T-9-3&quot; fill=&quot;${d===2?&#x27;#a66b30&#x27;:&#x27;#dfb77b&#x27;}&quot;/&gt;&lt;circle cx=&quot;-3&quot; cy=&quot;1&quot; r=&quot;1.6&quot; fill=&quot;#94602d&quot;/&gt;&lt;circle cx=&quot;4&quot; cy=&quot;-3&quot; r=&quot;1&quot; fill=&quot;#94602d&quot;/&gt;&lt;/g&gt;`;
+}
+function neighbors(n){
+ return [n+1,n+W,n-1,n-W].filter(k=&gt;k&gt;=0&amp;&amp;k&lt;N&amp;&amp;!walls.has(k)&amp;&amp;Math.abs(k%W-n%W)&lt;=1);
+}
+function search(start,goal){
+ let q=[start],prev=new Map([[start,null]]);
+ for(let i=0;i&lt;q.length;i++){
+ let n=q[i];
+ if(goal(n)){
+ let path=[];
+ while(n!==start){path.push(n);n=prev.get(n)}
+ return path.reverse();
+ }
+ for(let k of neighbors(n))if(!prev.has(k)){prev.set(k,n);q.push(k)}
+ }
+ return [];
+}
+function plan(smart){
+ let at=0,steps=[],hits=new Map();
+ function move(n,work,label){
+ let count=hits.get(n)||0;
+ let kind=work&amp;&amp;count&lt;(soil.get(n)||0)?count+1:0;
+ if(kind)hits.set(n,kind);
+ steps.push({from:at,n,kind,label});
+ at=n;
+ }
+ if(!smart){
+ for(let y=0;y&lt;H;y++){
+ if(y)move(y*W,false,&#x27;换行移动&#x27;);
+ for(let x=1;x&lt;W;x++){
+ let n=y*W+x;
+ if(walls.has(n))break;
+ move(n,true,&#x27;逐行清扫&#x27;);
+ }
+ while(at%W)move(at-1,false,&#x27;原路空返&#x27;);
+ }
+ }else{
+ for(let pass=1;pass&lt;=2;pass++){
+ let wanted=n=&gt;soil.get(n)&gt;=pass&amp;&amp;(hits.get(n)||0)&lt;pass;
+ while([...soil.keys()].some(wanted)){
+ let path=search(at,wanted);
+ if(!path.length){
+ let k=neighbors(at)[0];
+ if(k===undefined)break;
+ path=[k,at];
+ }
+ for(let k of path)move(k,wanted(k),wanted(k)?(pass===1?&#x27;积泥区首扫&#x27;:&#x27;残泥局部复扫&#x27;):&#x27;绕障转移&#x27;);
+ }
+ }
+ }
+ return {steps,hits};
+}
+const plans=[plan(false),plan(true)];
+function stats(p){
+ let hit=p.hits.size;
+ return [Math.round(hit/soil.size*100)+&#x27;%&#x27;,soil.size-hit+&#x27; 格&#x27;,p.steps.filter(s=&gt;!s.kind).length+&#x27; 步&#x27;,[...p.hits.values()].filter(v=&gt;v&gt;1).length+&#x27; 格&#x27;,p.steps.length+&#x27; 步&#x27;];
+}
+const a=stats(plans[0]),b=stats(plans[1]);
+$(&#x27;metrics&#x27;).innerHTML=[&#x27;积泥覆盖率&#x27;,&#x27;漏扫积泥&#x27;,&#x27;空跑距离&#x27;,&#x27;局部复扫&#x27;,&#x27;总移动距离&#x27;].map((v,i)=&gt;`&lt;tr&gt;&lt;td&gt;${v}&lt;/td&gt;&lt;td&gt;${a[i]}&lt;/td&gt;&lt;td&gt;${b[i]}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
+let mode=0,pos=0,running=false,last=0,frame;
+function draw(){
+ let route=plans[mode].steps,k=Math.floor(pos),f=pos-k;
+ let seen=new Map(),paths=[&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;];
+ for(let j=0;j&lt;=k&amp;&amp;j&lt;route.length;j++){
+ let s=route[j],t=j===k?f:1;
+ let x=X(s.from)+(X(s.n)-X(s.from))*t,y=Y(s.from)+(Y(s.n)-Y(s.from))*t;
+ if(t)paths[s.kind]+=`M${X(s.from)} ${Y(s.from)}L${x} ${y}`;
+ if(t===1&amp;&amp;s.kind)seen.set(s.n,s.kind);
+ }
+ $(&#x27;trail&#x27;).innerHTML=paths.map((d,i)=&gt;`&lt;path d=&quot;${d}&quot; stroke=&quot;${[&#x27;#829ab2&#x27;,&#x27;#1677db&#x27;,&#x27;#00a79d&#x27;][i]}&quot; stroke-width=&quot;${[1.8,3,4][i]}&quot; ${i?&#x27;&#x27;:&#x27;stroke-dasharray=&quot;3 4&quot;&#x27;}/&gt;`).join(&#x27;&#x27;);
+ for(let [n,d] of soil)$(&#x27;m&#x27;+n).style.opacity=seen.get(n)&gt;=d?0:seen.has(n)?.45:1;
+ let s=route[Math.min(k,route.length-1)],t=k===route.length?1:f;
+ let dx=X(s.n)-X(s.from),dy=Y(s.n)-Y(s.from);
+ $(&#x27;robot&#x27;).setAttribute(&#x27;transform&#x27;,`translate(${X(s.from)+dx*t} ${Y(s.from)+dy*t}) rotate(${Math.atan2(dy,dx)*180/Math.PI})`);
+ let pct=Math.floor(pos/route.length*100);
+ $(&#x27;bar&#x27;).style.width=pct+&#x27;%&#x27;;
+ $(&#x27;percent&#x27;).textContent=pct+&#x27;%&#x27;;
+ $(&#x27;remain&#x27;).textContent=&#x27;未首扫 &#x27;+(soil.size-seen.size)+&#x27; 格&#x27;;
+ $(&#x27;stage&#x27;).textContent=k===route.length?&#x27;作业结束&#x27;:!pos&amp;&amp;!running?&#x27;待命 · 已识别房间&#x27;:(running?&#x27;&#x27;:&#x27;已暂停 · &#x27;)+s.label;
+ $(&#x27;play&#x27;).textContent=k===route.length?&#x27;▶ 重播&#x27;:pos&amp;&amp;!running?&#x27;▶ 继续&#x27;:&#x27;▶ 播放&#x27;;
+}
+function tick(now){
+ if(!running)return;
+ let end=plans[mode].steps.length;
+ pos=Math.min(end,pos+Math.min(now-last,80)/85);
+ last=now;
+ if(pos&gt;=end)running=false;
+ draw();
+ if(running)frame=requestAnimationFrame(tick);
+}
+function reset(m){
+ cancelAnimationFrame(frame);running=false;pos=0;mode=m;
+ $(&#x27;before&#x27;).setAttribute(&#x27;aria-pressed&#x27;,m===0);
+ $(&#x27;after&#x27;).setAttribute(&#x27;aria-pressed&#x27;,m===1);
+ $(&#x27;explain&#x27;).textContent=m?&#x27;优先前往最近积泥，沿可通行网格绕开障碍；深色区域完成首扫后再复扫。&#x27;:&#x27;从左向右逐行作业，遇障即原路返回。障碍背后形成漏扫，返程产生空跑。&#x27;;
+ draw();
+}
+$(&#x27;play&#x27;).onclick=()=&gt;{
+ if(running)return;
+ if(pos&gt;=plans[mode].steps.length)pos=0;
+ running=true;last=performance.now();frame=requestAnimationFrame(tick);
+};
+$(&#x27;pause&#x27;).onclick=()=&gt;{running=false;cancelAnimationFrame(frame);draw()};
+$(&#x27;reset&#x27;).onclick=()=&gt;reset(mode);
+$(&#x27;before&#x27;).onclick=()=&gt;reset(0);
+$(&#x27;after&#x27;).onclick=()=&gt;reset(1);
+reset(0);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></article></main></main><footer><span>选择后可复制编号，回群里讨论</span><button>复制选择</button></footer>
+<script>const choices={},sections=[...document.querySelectorAll('section')],summary=document.querySelector('footer span');for(const s of sections.slice(0,4)){const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.tab;document.querySelector('nav div').append(a);for(const b of s.querySelectorAll('.bar button'))b.onclick=()=>{choices[s.id]=b.dataset.pick;for(const c of s.querySelectorAll('[data-pick]')){c.classList.toggle('on',b===c);c.setAttribute('aria-pressed',b===c)}summary.textContent=Object.keys(choices).sort().map(k=>choices[k]).join(' · ')}}
+function sync(){let i=Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<160));document.querySelectorAll('nav a').forEach((a,j)=>a.toggleAttribute('aria-current',j===i))}document.querySelector('footer button').onclick=async function(){if(!Object.keys(choices).length)return;try{await navigator.clipboard.writeText(summary.textContent);this.textContent='已复制'}catch{this.textContent='请长按编号复制'}setTimeout(()=>this.textContent='复制选择',1600)};</script></html>
