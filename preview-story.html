@@ -400,7 +400,13 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 }
 @media(max-width:370px){.languages svg{display:none}.actions{gap:12px}.actions .link,.actions .pill,.switches button{font-size:13px}.actions .pill,.switches button{padding-inline:11px}.actions .pill{gap:6px}.switches button{gap:3px}.switches .icon{width:16px}.tag{font-size:10px;padding:9px 10px;gap:4px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0}</style>
+.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0} .world-slide .story-image{position:relative;aspect-ratio:16/9}
+ .world-slide video{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+ .world-slide video.active{opacity:1;z-index:2;transition:opacity .32s ease}
+ .world-slide video.previous{opacity:1;z-index:1}
+ .world-slide figcaption strong{min-height:3em}
+ @media(prefers-reduced-motion:reduce){.world-slide video.active{transition:none}}
+</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -478,7 +484,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    <div class="world-card">
     <div class="world-head"><h3 data-zh="世界各地的洪灾与清淤">Floods &amp; cleanup around the world</h3><div class="world-controls"><button class="prev" type="button" aria-label="Previous flood case" data-label="上一段洪灾清淤画面"><svg class="icon"><use href="#arrow"/></svg></button><button class="world-next" type="button" aria-label="Next flood case" data-label="下一段洪灾清淤画面"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
     <figure class="world-slide">
-     <div class="story-image"><video id="world-video" muted playsinline preload="metadata" poster="assets/conrad/flood-carousel/flood-aerial.webp?v=trim23" aria-label="Flood and cleanup documentary clip" data-label="洪灾与清淤资料动态画面"><source src="assets/conrad/flood-carousel/flood-aerial.mp4?v=trim23" type="video/mp4"></video></div>
+     <div class="story-image"><video id="world-video" class="active" muted playsinline preload="metadata" poster="assets/conrad/flood-carousel/flood-aerial.webp?v=trim23" aria-label="Flood and cleanup documentary clip" data-label="洪灾与清淤资料动态画面"><source src="assets/conrad/flood-carousel/flood-aerial.mp4?v=trim23" type="video/mp4"></video></div>
      <figcaption><strong id="world-caption" data-zh="全球洪涝 · 聚落与农田被淹没">Global floods · Communities and farmland submerged</strong><span id="world-counter">01 / 06</span></figcaption>
     </figure>
     <div class="world-dots" aria-label="Flood clip selector" data-label="洪灾清淤轮播指示器">
@@ -650,7 +656,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 
  // Story-only flood/cleanup carousel and risk-pathway controls.
  const worldSlideEl=$('.world-slide'),worldVideo=$('#world-video'),worldPause=$('.world-pause');
- let showWorld=()=>{};
+ let showWorld=()=>{},refreshWorld=()=>{};
  if(worldSlideEl&&worldVideo){
    const worldSlides=[
     {src:'flood-aerial',zh:'全球洪涝 · 聚落与农田被淹没',en:'Global floods · Communities and farmland submerged'},
@@ -662,31 +668,51 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    ];
    const worldDots=$$('.world-dots button'),worldCaption=$('#world-caption'),worldCounter=$('#world-counter');
    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-   let worldSlide=0,worldPaused=reducedMotion.matches,worldVisible=true,worldFallback=0;
+   let worldSlide=0,worldPaused=reducedMotion.matches,worldVisible=!("IntersectionObserver" in window),worldFallback=0;
+   const films=worldSlides.map(({src},i)=>{
+    const v=i?document.createElement('video'):worldVideo;
+    v.muted=true;v.playsInline=true;v.preload='auto';
+    if(i){v.src=`assets/conrad/flood-carousel/${src}.mp4?v=trim23`;v.poster=`assets/conrad/flood-carousel/${src}.webp?v=trim23`;worldVideo.parentNode.append(v)}
+    v.addEventListener('ended',()=>{if(i===worldSlide&&canPlay())showWorld(i+1)});
+    return v;
+   });
+   const canPlay=()=>!worldPaused&&!document.hidden&&worldVisible;
    function updateWorldPause(){
-    worldPause?.setAttribute('aria-pressed',worldPaused);
-    const label=worldPause?.querySelector('span');
-    if(label)label.textContent=isChinese()?(worldPaused?'播放轮播':'暂停轮播'):(worldPaused?'Play autoplay':'Pause autoplay');
+    worldPause.setAttribute('aria-pressed',worldPaused);
+    const action=isChinese()?(worldPaused?'播放轮播':'暂停轮播'):(worldPaused?'Play slideshow':'Pause slideshow');
+    worldPause.querySelector('span').textContent=action;
+    worldPause.setAttribute('aria-label',action);
    }
    function playWorld(){
     clearTimeout(worldFallback);
-    if(worldPaused||document.hidden||!worldVisible){worldVideo.pause();return}
-    worldVideo.play().catch(()=>{worldFallback=setTimeout(()=>showWorld(worldSlide+1),3000)});
+    const v=films[worldSlide];
+    if(!canPlay()){v.pause();return}
+    v.play().catch(e=>{
+     if(e.name==='AbortError'||v!==films[worldSlide]||!canPlay())return;
+     if(e.name==='NotAllowedError'){worldPaused=true;updateWorldPause();return}
+     worldFallback=setTimeout(()=>{if(canPlay())showWorld(worldSlide+1)},3000);
+    });
    }
-   showWorld=i=>{
-    worldSlide=(i+worldSlides.length)%worldSlides.length;
+   refreshWorld=()=>{
     const x=worldSlides[worldSlide];
-    clearTimeout(worldFallback);worldVideo.pause();
-    worldVideo.poster=`assets/conrad/flood-carousel/${x.src}.webp?v=trim23`;
-    worldVideo.src=`assets/conrad/flood-carousel/${x.src}.mp4?v=trim23`;
-    worldVideo.setAttribute('aria-label',isChinese()?x.zh:x.en);
     worldCaption.textContent=isChinese()?x.zh:x.en;
+    films[worldSlide].setAttribute('aria-label',worldCaption.textContent);
     worldCounter.textContent=`${String(worldSlide+1).padStart(2,'0')} / ${String(worldSlides.length).padStart(2,'0')}`;
     worldDots.forEach((b,n)=>b.setAttribute('aria-current',n===worldSlide));
-    updateWorldPause();worldVideo.load();playWorld();
+    updateWorldPause();
    };
-   worldVideo.addEventListener('ended',()=>showWorld(worldSlide+1));
-   worldVideo.addEventListener('error',()=>{clearTimeout(worldFallback);worldFallback=setTimeout(()=>showWorld(worldSlide+1),3000)});
+   showWorld=i=>{
+    const old=worldSlide;
+    worldSlide=(i+films.length)%films.length;
+    films[old].pause();
+    films.forEach((v,n)=>{
+     v.classList.toggle('previous',n===old&&old!==worldSlide);
+     v.classList.toggle('active',n===worldSlide);
+     v.setAttribute('aria-hidden',n!==worldSlide);
+    });
+    films[worldSlide].currentTime=0;
+    refreshWorld();playWorld();
+   };
    worldDots.forEach((b,n)=>b.addEventListener('click',()=>showWorld(n)));
    $('.world-controls .prev')?.addEventListener('click',()=>showWorld(worldSlide-1));
    $('.world-controls .world-next')?.addEventListener('click',()=>showWorld(worldSlide+1));
@@ -709,7 +735,20 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    riskToggle.querySelector('span').textContent=label[Number(isChinese())];
  }
  for(const event of ['play','pause','ended','timeupdate','loadedmetadata','error'])riskFilm.addEventListener(event,syncRisk);
+ const riskMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ let riskVisible=false,riskHeld=riskMotion.matches;
+ function autoRisk(){
+   if(document.hidden||!riskVisible){riskFilm.pause();return}
+   if(!riskHeld&&!riskFilm.ended&&!riskFilm.error)riskFilm.play().catch(syncRisk);
+ }
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+   riskVisible=entry.intersectionRatio>=.35;autoRisk();
+ },{threshold:[0,.35]}).observe(riskFilm);
+ else riskVisible=true;
+ document.addEventListener('visibilitychange',autoRisk);
+ riskMotion.addEventListener('change',e=>{if(e.matches){riskHeld=true;riskFilm.pause()}});
  riskToggle.onclick=async()=>{
+   riskHeld=!riskFilm.paused;
    if(!riskFilm.paused){riskFilm.pause();return}
    $('#risk-error').hidden=true;
    if(riskFilm.error)riskFilm.load();
@@ -761,7 +800,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  }
  function applyLanguage(lang){
    const zh=lang==='zh-CN';document.documentElement.lang=lang;translations.forEach(set=>set(zh));languages.forEach(button=>button.setAttribute('aria-pressed',button.lang===lang));
-   if(showWorld)showWorld(0);
+   refreshWorld();
    syncRisk();
    heroController?.refresh();
  }

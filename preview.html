@@ -361,7 +361,15 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 }
 @media(max-width:370px){.languages svg{display:none}.actions{gap:12px}.actions .link,.actions .pill,.switches button{font-size:13px}.actions .pill,.switches button{padding-inline:11px}.actions .pill{gap:6px}.switches button{gap:3px}.switches .icon{width:16px}.tag{font-size:10px;padding:9px 10px;gap:4px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0}</style>
+.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0} .demo .system,.ip-block{margin-top:clamp(44px,6vw,96px);padding-top:clamp(36px,5vw,76px);border-top:1px solid #cbd6e3}
+ .system ol{list-style:none;padding:20px clamp(18px,3vw,42px);background:#eff5fc;border-radius:20px;counter-reset:stage}
+ .system li{counter-increment:stage;display:flex;align-items:center;gap:16px;padding:15px 0;font-weight:600;line-height:1.4}
+ .system li+li{border-top:1px solid #d3e1f1}
+ .system li:before{content:counter(stage,decimal-leading-zero);color:var(--blue);font-variant-numeric:tabular-nums}
+ .system details{margin-top:20px;line-height:1.55;color:var(--muted)}.system summary{cursor:pointer;color:var(--blue);font-weight:600}.system details p{margin-top:12px}
+ .ip-block h2{font-size:clamp(28px,3vw,46px);margin:14px 0 26px}.ip-block p{line-height:1.6;margin:12px 0;overflow-wrap:anywhere}
+ @media(min-width:921px){.system:nth-of-type(odd) ol{grid-area:1/1}.system:nth-of-type(odd)>div{grid-area:1/2}}
+</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -499,7 +507,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <section class="frame split mechanism" id="spray" aria-labelledby="spray-question">
   <div>
    <div class="label" data-zh="工作原理 02 / 喷淋消杀">How it works 02 / Disinfection spray</div>
-   <h2 id="spray-question"><span data-zh="清淤后如何">How is the floor disinfected</span><span class="blue" data-zh="同步消杀？">after mud clearance?</span></h2>
+   <h2 id="spray-question"><span data-zh="清淤后如何">How is the floor disinfected</span><span class="blue" data-zh="定向消杀？">after mud clearance?</span></h2>
    <p class="copy"><strong data-zh="后置低压喷淋消杀。">Rear low-pressure disinfectant spray.</strong> <span data-zh="前端刮吸湿泥后，常规小型隔膜水泵将消毒液加压，经管路送到尾部喷头。液滴随车身前进在地面铺成覆盖带。该方案采用水泵喷洒，不使用超声波雾化。">After the front intake clears the mud, a small diaphragm pump pushes disinfectant through a tube to the rear nozzle. As the robot moves, droplets leave a wet strip on the floor. The design uses pump pressure, not ultrasonic atomization.</span></p>
    <button class="pill" id="spray-toggle" aria-controls="spray-drawing" aria-pressed="false">
     <svg class="icon start" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0C19 11 14 6 12 2Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
@@ -576,6 +584,48 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    <figcaption data-zh="喷淋原理示意 · 消杀效果尚未验证">Spray concept only · Disinfection efficacy has not been verified</figcaption>
   </figure>
  </section>
+ <section class="frame split mechanism system" id="sensing" aria-labelledby="sensing-question">
+  <div>
+   <div class="label" data-zh="工作原理 03 / 智能感知（气体）">How it works 03 / Gas sensing</div>
+   <h2 id="sensing-question"><span data-zh="空气中有哪些风险？">What’s in the air?</span></h2>
+   <p class="copy"><span data-zh="三个数字传感器模块把数据传给 ESP32-S3。系统提供 11 项读数或衍生指标，帮助操作员在进入前了解现场情况。危险气体报警不能替代专业安全评估。">Three sensor modules send data to an ESP32-S3. Eleven readings and derived indicators help operators assess conditions before entry. Gas alerts cannot replace a professional safety assessment.</span></p>
+   <details><summary><span data-zh="查看 11 项指标">Explore all 11 indicators</span></summary><p><span data-zh="氧气、硫化氢、一氧化碳、甲烷、氨气、总挥发性有机物、等效二氧化碳、甲醛、温度、湿度和空气质量等级。">Oxygen, hydrogen sulfide, carbon monoxide, methane, ammonia, total volatile organic compounds, equivalent CO₂, formaldehyde, temperature, humidity and air quality grade.</span></p></details>
+  </div>
+  <ol><li><span data-zh="采集气体和温湿度数据">Sample gases, temperature and humidity</span></li><li><span data-zh="计算空气质量等级">Estimate air quality</span></li><li><span data-zh="提示危险气体风险">Alert the operator to gas hazards</span></li></ol>
+ </section>
+ <section class="frame split mechanism system" id="filtration" aria-labelledby="filtration-question">
+  <div>
+   <div class="label" data-zh="工作原理 04 / 气体净化">How it works 04 / Exhaust filtration</div>
+   <h2 id="filtration-question"><span data-zh="吸走湿泥后，排气去哪儿？">Where does the exhaust go?</span></h2>
+   <p class="copy"><span data-zh="负压抽吸带出的气流依次通过五级净化装置。监测气体浓度和滤芯两侧压差，有助于判断净化效果并提醒更换滤盒。">Air from the suction system passes through five treatment stages. Gas readings and pressure differences across the filters help operators check performance and decide when to replace cartridges.</span></p>
+   <details><summary><span data-zh="查看净化设计目标">View filtration targets</span></summary><p><span data-zh="规定测试条件下，硫化氢和氨气去除率各大于 90%，指定 VOC 去除率大于 80%，抽吸风量保持率至少 85%。">Under specified test conditions, the design targets over 90% removal for each of hydrogen sulfide and ammonia, over 80% for selected VOCs and at least 85% airflow retention.</span></p></details>
+  </div>
+  <ol><li><span data-zh="气液除雾">Separate liquid droplets</span></li><li><span data-zh="H13 级颗粒过滤">Filter particles through an H13 filter</span></li><li><span data-zh="化学吸附硫化氢">Chemically adsorb hydrogen sulfide</span></li><li><span data-zh="化学吸附氨气">Chemically adsorb ammonia</span></li><li><span data-zh="物理吸附挥发性有机物">Physically adsorb VOCs</span></li></ol>
+ </section>
+ <section class="frame split mechanism system" id="offline" aria-labelledby="offline-question">
+  <div>
+   <div class="label" data-zh="工作原理 05 / 离线控制">How it works 05 / Offline control</div>
+   <h2 id="offline-question"><span data-zh="断网后怎样遥控？">How does control work without internet?</span></h2>
+   <p class="copy"><span data-zh="机器人自建 Wi-Fi 热点。操作员连接热点后，用手机浏览器发送指令，无需外网。台架试验确认，通信中断时双轮驱动停止，重新连接后须由操作员确认才能恢复。">The robot creates a local Wi-Fi hotspot. Operators connect a phone and drive from its browser without internet access. Bench tests confirmed that both wheel drives stop on signal loss and require manual confirmation after reconnection.</span></p>
+   <details><summary><span data-zh="查看通信设计参数">View communication specifications</span></summary><p><span data-zh="机载总线速率为 1 Mbps。室内遥控设计距离为 15 m，增强版目标为 50 m。">The onboard bus runs at 1 Mbps. The indoor control range is designed for 15 m, with a 50 m target for the enhanced version.</span></p></details>
+  </div>
+  <ol><li><span data-zh="手机连接本地热点">Connect to the robot’s hotspot</span></li><li><span data-zh="浏览器每秒更新 20 次指令">Update commands 20 times per second</span></li><li><span data-zh="失联停车，重连后人工确认">Stop on signal loss and confirm before restarting</span></li></ol>
+ </section>
+ <section class="frame split mechanism system" id="routing" aria-labelledby="routing-question">
+  <div>
+   <div class="label" data-zh="工作原理 06 / 路径优化">How it works 06 / Route optimization</div>
+   <h2 id="routing-question"><span data-zh="怎样减少漏扫和重复行驶？">How can the robot avoid missed spots?</span></h2>
+   <p class="copy"><span data-zh="自主作业方案结合激光雷达、惯性测量单元、轮毂电机反馈和视觉信息建图。系统按房间形状、障碍物和吸头宽度规划路线，再根据泥层分布调整速度、吸力和复扫次数。">The proposed navigation system combines lidar, inertial sensing, wheel feedback and vision. It plans passes around obstacles using room geometry and intake width. Mud distribution guides speed, suction and repeat passes.</span></p>
+   <details><summary><span data-zh="查看验证方案与目标">View validation plan and targets</span></summary><p><span data-zh="计划在标准化场地与人工遥控对照，目标为覆盖至少 95% 的可作业区域，单位面积清淤时间缩短至少 20%。">Planned trials on a standardized course will compare autonomous and manual remote control. Targets are at least 95% coverage of accessible areas and at least 20% less cleanup time per unit area.</span></p></details>
+  </div>
+  <ol><li><span data-zh="同步定位与建图（SLAM）">Locate the robot and map the room (SLAM)</span></li><li><span data-zh="按吸头宽度规划覆盖路线">Space passes by intake width</span></li><li><span data-zh="结合视觉和抽吸负载识别积泥">Estimate mud buildup from vision and suction load</span></li><li><span data-zh="结合余量安排转运与消杀">Schedule unloading and disinfection around tank capacity</span></li></ol>
+ </section>
+</section>
+<section class="frame ip-block section" id="ip" aria-labelledby="ip-title">
+ <div class="label" data-zh="知识产权">Intellectual property</div>
+ <h2 id="ip-title" data-zh="正在申请的专利与软件著作权">Patent and software copyright applications</h2>
+ <p><strong data-zh="专利申请中 · ">Patent pending · </strong><span data-zh="《一种驱限分离式四连杆轮腿清淤底盘及储泥吸污装置》">Four-bar wheel-leg chassis with separate drive and mechanical stops for mud removal, with a sludge storage and suction device</span></p>
+ <p><strong data-zh="软件著作权登记申请中 · ">Software copyright registration pending · </strong><span data-zh="《室内清淤消杀轮腿机器人离线控制与联调软件》">Offline control and integration testing software for an indoor mud removal and disinfection wheel-leg robot</span></p>
 </section>
 
 </main>
