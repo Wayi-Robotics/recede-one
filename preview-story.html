@@ -123,9 +123,6 @@ html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
 .hazard-gif-item img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .hazard-gif-item figcaption{padding:10px 14px;font-size:13px;color:var(--ink);font-weight:600}
 .hazard-gif-item figcaption span{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
-.pathogen-animation-card{margin-top:24px;background:var(--wash);border-radius:14px;padding:clamp(18px,2.5vw,28px);border:1px solid var(--line)}
-.pathogen-animation-card .pathogen-media-row{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
-.pathogen-animation-card video,.pathogen-animation-card img{width:100%;border-radius:10px;display:block}
 .status-tag{display:inline-flex;align-items:center;gap:6px;background:#e6f4ea;color:#137333;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
 .status-tag:before{content:'';width:6px;height:6px;border-radius:50%;background:#137333;display:inline-block}
 .final-orbit-cta{margin-top:36px;background:linear-gradient(135deg,#ebf4fa 0%,#f2f7fc 100%);border-radius:18px;border:1.5px solid #d0e2f2;padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,40px);align-items:center;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer}
@@ -137,7 +134,7 @@ html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
 .final-orbit-cta .cta-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--blue);font-weight:650;font-size:15px}
 .final-orbit-cta .cta-btn svg{width:18px;height:18px;transition:transform .2s}
 .final-orbit-cta:hover .cta-btn svg{transform:translateX(5px)}
-@media(max-width:920px){.story-top-principles .principles-grid,.hazard-gifs,.pathogen-animation-card .pathogen-media-row{grid-template-columns:1fr}.final-orbit-cta{grid-template-columns:1fr;text-align:center}.final-orbit-cta .orbit-viewer{margin:0 auto}}
+@media(max-width:920px){.story-top-principles .principles-grid,.hazard-gifs{grid-template-columns:1fr}.final-orbit-cta{grid-template-columns:1fr;text-align:center}.final-orbit-cta .orbit-viewer{margin:0 auto}}
 
 /* Our Story: one continuous, evidence-led chapter */
 .story-nav{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin-bottom:clamp(48px,6vw,92px);font-size:13px;color:var(--muted)}
@@ -163,7 +160,15 @@ html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
 .sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}.source-list{display:grid;gap:18px}.source-item{border-top:1px solid var(--line);padding-top:18px}.source-item h3{font-size:clamp(20px,1.7vw,28px);margin-bottom:7px}.source-item p{color:var(--muted);font-size:clamp(15px,1.1vw,18px);line-height:1.65}
 .hazard-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px;margin-top:20px}.hazard-strip div{min-width:0;color:var(--muted);font-size:11px;text-align:center}.hazard-strip .icon{display:block;width:30px;height:30px;margin:0 auto 6px;color:var(--blue);stroke-width:1.5}.field-finding{grid-column:1/-1;margin-top:24px;padding:15px 18px;border-left:3px solid var(--blue);background:var(--wash);color:var(--muted);font-size:14px;line-height:1.65}.world-card figcaption small{display:block;margin-top:8px;font-size:11px}.world-card figcaption a{color:#004fce;text-decoration:underline;text-underline-offset:3px}.world-slide figcaption strong,.world-slide figcaption span{display:block}.world-slide figcaption small{display:block}
 
-.risk-pathway{margin-top:clamp(46px,6vw,90px);background:var(--wash);border-radius:18px;padding:clamp(24px,4vw,58px);display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center}.risk-pathway-copy h3{font-size:clamp(26px,2.7vw,44px);margin-bottom:14px}.risk-pathway-copy p{color:var(--muted);font-size:15px;line-height:1.7}.risk-toggle{margin-top:22px}.risk-drawing{width:100%;height:auto}.risk-drawing .route{stroke-dasharray:7 9;stroke-dashoffset:0}.risk-drawing .route,.risk-drawing .node{transition:opacity .3s}.risk-drawing .node{opacity:.38}.risk-drawing.playing .node{opacity:1}.risk-drawing.playing .route{animation:riskflow 1.2s linear infinite}.risk-drawing .organ{opacity:.28;transition:opacity .3s}.risk-drawing.playing .organ{opacity:.8}@keyframes riskflow{to{stroke-dashoffset:-32}}
+.risk-pathway{margin-top:clamp(46px,6vw,90px);background:var(--wash);border-radius:18px;padding:clamp(24px,4vw,58px);display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center}.risk-pathway-copy h3{font-size:clamp(26px,2.7vw,44px);margin-bottom:14px}.risk-pathway-copy p{color:var(--muted);font-size:15px;line-height:1.7}.risk-toggle{margin-top:22px}#risk-drawing{min-width:0}
+#risk-film{border-radius:14px;aspect-ratio:17/7;object-fit:cover}
+.risk-steps{display:flex;list-style:none;padding:0;margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
+.risk-steps li{flex:1;position:relative;line-height:1.35}
+.risk-steps li:before{content:'';display:block;width:12px;height:12px;border-radius:50%;background:#afbed0;margin:0 auto 10px}
+.risk-steps li+li:after{content:'';position:absolute;right:calc(50% + 10px);width:calc(100% - 20px);top:5px;border-top:2px dashed #afbed0}
+.risk-steps li.reached:before{background:var(--blue)}.risk-steps li.reached:after{border-color:var(--blue)}
+.risk-steps [aria-current]{color:var(--blue);font-weight:700}.risk-steps [aria-current]:before{box-shadow:0 0 0 5px #05f2}
+#risk-error{margin-top:12px;color:#963122}
 .prototype-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}.prototype-grid .still img{aspect-ratio:16/10;object-fit:cover}.evidence-note{padding:22px 24px;background:var(--wash);border-left:3px solid var(--blue);color:var(--muted);font-size:15px;line-height:1.7}.evidence-note strong{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}.prototype-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.prototype-photos figcaption{font-size:12px}
 .plan-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:7%;align-items:center}.plan-grid .still img{aspect-ratio:16/10;object-fit:cover}.plan-list{display:grid;gap:16px}.plan-item{display:grid;grid-template-columns:16px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px}.plan-item:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px}.plan-item strong{display:block;font-size:17px}.plan-item p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.55}.runtime-note{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 14px;background:var(--wash);font-size:13px;color:var(--muted)}.runtime-note strong{color:var(--ink);font-size:20px}
 @media(max-width:920px){.story-part-head,.global-grid,.sources-grid,.risk-pathway,.prototype-grid,.plan-grid,.story-principles{grid-template-columns:1fr;gap:28px}.world-card{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.story-part+.story-part{margin-top:82px}.prototype-photos{gap:12px}}
@@ -504,25 +509,18 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   </div>
  </div><div class="source-item"><h3 data-zh="现有方案的边界">Where current options stop</h3><p data-zh="市政设备适合街道和大空间，专业机器人常针对河道或管网；小型设备与人工则要在室内近距离完成收尾。我们的问题是：能否为室内边角和薄层黏泥减少直接接触？">Municipal equipment suits streets and large spaces, while professional robots often target rivers or pipes. Small tools and manual work still finish indoor edges and thin mud at close range. Our question is whether direct contact can be reduced.</p></div></div><div class="source-item"><h3 data-zh="为什么关注感染风险">Why infection risk matters</h3><p data-zh="钩端螺旋体可经破损皮肤或黏膜暴露进入人体。以下 CDC 科普只解释可能机制，不是个体诊断，也不是本项目检测病原体或验证杀菌的结果。">Leptospira can enter through broken skin or exposed mucous membranes. The CDC material below explains a possible mechanism; it is not an individual diagnosis, nor a result from pathogen testing or verified disinfection by this project.</p><a class="link" href="https://www.cdc.gov/leptospirosis/about/index.html" target="_blank" rel="noopener noreferrer" data-label="阅读 CDC 钩端螺旋体病科普"><span data-zh="阅读 CDC 钩端螺旋体病科普">Read CDC leptospirosis guidance</span><svg class="icon" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
   <section class="mud-risk" id="leptospirosis" aria-labelledby="risk-title"><h3 id="risk-title"><span data-zh="藏在淤泥里的">The hidden risk </span><span class="blue" data-zh="感染风险">in the mud</span></h3><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the CDC micrograph of Leptospira" data-label="放大 CDC 钩端螺旋体显微图"><img loading="lazy" decoding="async" width="700" height="463" src="assets/conrad/leptospira-cdc.webp" alt="Scanning electron micrograph showing two slender, spiral-shaped Leptospira interrogans bacteria on a filter" data-alt="扫描电镜图：滤膜上有两条细长、呈螺旋状的问号钩端螺旋体。"></button><figcaption><a href="https://wwwn.cdc.gov/phil/Details.aspx?pid=1220" target="_blank" rel="noopener noreferrer" data-zh="图片来源：美国 CDC 公共卫生图像库">Source: CDC Public Health Image Library (PHIL)</a><span data-zh="摄影：Janice Haney Carr · PHIL 1220">Photo: Janice Haney Carr · PHIL 1220</span><span data-zh="CDC 扫描电镜资料图，非本项目采样结果。">CDC electron micrograph, not a sample from our project.</span></figcaption></figure><ol class="illness" aria-label="How leptospirosis can develop" data-label="钩端螺旋体病可能的病程"><li><strong data-zh="泥水中的病菌">Contaminated mud</strong><p data-zh="钩端螺旋体是能引起钩端螺旋体病的螺旋状细菌。受感染动物的尿液可将病菌带入洪水和淤泥。">Leptospira are spiral-shaped bacteria that can cause leptospirosis. Urine from infected animals can carry them into floodwater and mud.</p></li><li><strong data-zh="病菌从伤口进入">Entry through a cut</strong><p data-zh="清淤时，病菌可经细小的皮肤破口，或眼、鼻、口的黏膜进入人体。">During cleanup, bacteria can enter through even a small cut or through the lining of the eyes, nose or mouth.</p></li><li><strong data-zh="病菌可随血液扩散至全身">Bacteria can spread through the blood</strong><p data-zh="许多感染者没有症状。若发病，通常在接触后 5–14 天出现发热、头痛或肌肉酸痛。">Many infections cause no symptoms. Those who fall ill often develop fever, headache or muscle aches 5–14 days after exposure.</p></li><li><strong data-zh="重症可能损伤器官">Organ damage in severe cases</strong><p data-zh="少数患者会发展为重症，可能出现肾衰竭、肝衰竭或肺出血。">A minority of patients develop severe leptospirosis, which can cause kidney or liver failure or bleeding in the lungs.</p></li></ol><div class="risk-figures"><p><strong>5%–10%</strong><span data-zh="有症状患者中的重症比例">of patients with symptoms develop severe disease.</span></p><p><strong>5%–15%</strong><span data-zh="重症患者的病死率">of patients with severe disease die.</span></p><small><a href="https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html" target="_blank" rel="noopener noreferrer" data-zh="来源：美国 CDC 黄皮书">Source: CDC Yellow Book</a><span data-zh="公共卫生科学资料，非本项目实测数据。">Public health reference data, not measurements from this project.</span></small></div></section>
-  <div class="risk-pathway"><div class="risk-pathway-copy"><div class="label" data-zh="机制科普">Mechanism, not diagnosis</div><h3 data-zh="从暴露到可能的全身风险">From exposure to possible systemic risk</h3><p data-zh="这条路径只概括 CDC 所述的可能机制：经皮肤破损或黏膜暴露，病菌可能进入血液并播散，重症时可能影响肾、肝或肺。它不代表每次暴露都会发病。">This pathway summarizes a CDC-described mechanism: exposure through broken skin or mucous membranes can allow bacteria to enter the blood and spread; severe illness can affect the kidneys, liver or lungs. Exposure does not mean illness is inevitable.</p><button class="pill risk-toggle" id="risk-toggle" type="button" aria-controls="risk-drawing" aria-pressed="false"><span data-zh="播放风险路径">Play pathway</span></button></div><svg id="risk-drawing" class="risk-drawing" viewBox="0 0 500 260" role="img" aria-labelledby="risk-title-svg risk-desc-svg"><title id="risk-title-svg" data-zh="钩端螺旋体可能的感染路径">Possible leptospirosis pathway</title><desc id="risk-desc-svg" data-zh="从破损皮肤或黏膜，到血液和全身播散，再到可能受影响的肾、肝和肺。">From broken skin or mucous membranes to blood and systemic spread, then possible effects on the kidneys, liver and lungs.</desc><path class="route" d="M79 130H185m40 0h102m42 0h70" stroke="#05f" stroke-width="3" fill="none" marker-end="url(#risk-arrow)"/><defs><marker id="risk-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#05f"/></marker></defs><g class="node" transform="translate(30 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M26 47q22-19 44 0M35 27q13 10 26 0" fill="none" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="破损皮肤 / 黏膜">Broken skin / mucosa</text></g><g class="node" transform="translate(175 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M24 38h48M48 14v48" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="进入血液">Blood entry</text></g><g class="node" transform="translate(320 92)"><circle cx="48" cy="38" r="38" fill="#dbeeff" stroke="#05f" stroke-width="2"/><path d="M22 38h52M34 23l28 30M62 23 34 53" stroke="#05f" stroke-width="3"/><text x="48" y="100" text-anchor="middle" data-zh="全身播散">Systemic spread</text></g><g class="organ"><path d="M440 72q18 18 0 34q-18-16 0-34M456 72q18 18 0 34q-18-16 0-34M448 132q-24 10-15 35q18-10 15-35M465 132q24 10 15 35q-18-10-15-35" fill="#dbeeff" stroke="#05f" stroke-width="2"/><text x="450" y="205" text-anchor="middle" data-zh="肾 · 肝 · 肺">Kidneys · liver · lungs</text></g></svg></div>
-   <div class="pathogen-animation-card" aria-label="Pathogen micro-animation" data-label="病原体侵入微观动态展示">
-    <div class="pathogen-media-row">
-     <figure>
-      <video autoplay loop muted playsinline poster="assets/conrad/story-video/pathogen-entry.webp">
-       <source src="assets/conrad/story-video/pathogen-entry.mp4" type="video/mp4">
-       <img src="assets/conrad/story-video/pathogen-entry.gif" alt="Microscopic animation of Leptospira entering skin barrier" data-alt="显微三维动画：钩端螺旋体经细小皮肤创口附着侵入">
-      </video>
-      <figcaption data-zh="病原体经创口侵入机制（三维模拟动态）：洪水退去后，水中钩端螺旋体浓度激增 3-5 倍，经细微创口瞬间突破人体皮肤屏障。">Pathogen entry through micro-wound: bacterial density rises 3-5x post-flood, penetrating microscopic skin tears.</figcaption>
-     </figure>
-     <figure>
-      <video autoplay loop muted playsinline poster="assets/conrad/story-video/pathogen-blood.webp">
-       <source src="assets/conrad/story-video/pathogen-blood.mp4" type="video/mp4">
-       <img src="assets/conrad/story-video/pathogen-blood.gif" alt="Pathogens spreading through bloodstream" data-alt="致病菌在微血管中迅速扩散至全身脏器">
-      </video>
-      <figcaption data-zh="微血管全身播散动态：病菌随血流快速扩散至肾、肝、肺等重要靶器官，重症致死率高达 5%-15%。">Systemic vascular dissemination: rapid bloodstream spread to kidneys, liver, and lungs, with up to 15% severe case fatality.</figcaption>
-     </figure>
-    </div>
+  <div class="risk-pathway"><div class="risk-pathway-copy"><div class="label" data-zh="机制科普">Mechanism, not diagnosis</div><h3 data-zh="从暴露到可能的全身风险">From exposure to possible systemic risk</h3><p data-zh="这条路径只概括 CDC 所述的可能机制：经皮肤破损或黏膜暴露，病菌可能进入血液并播散，重症时可能影响肾、肝或肺。它不代表每次暴露都会发病。">This pathway summarizes a CDC-described mechanism: exposure through broken skin or mucous membranes can allow bacteria to enter the blood and spread; severe illness can affect the kidneys, liver or lungs. Exposure does not mean illness is inevitable.</p><button class="pill risk-toggle" id="risk-toggle" type="button" aria-controls="risk-drawing"><span data-zh="播放风险路径">Play pathway</span></button></div>
+   <div id="risk-drawing">
+    <video id="risk-film" muted playsinline preload="metadata" poster="assets/conrad/story-video/risk-sync.webp" src="assets/conrad/story-video/risk-sync.mp4" aria-label="Illustration of possible infection and spread" data-label="病原体侵入和播散示意动画"></video>
+    <ol class="risk-steps">
+     <li data-zh="破损皮肤或黏膜">Broken skin or mucosa</li>
+     <li data-zh="进入血液">Blood entry</li>
+     <li data-zh="全身播散">Spread</li>
+     <li data-zh="肾、肝、肺">Kidneys, liver, lungs</li>
+    </ol>
+    <p id="risk-error" hidden role="alert" data-zh="动画加载失败，请点击重试。">Animation unavailable. Click to retry.</p>
    </div>
+  </div>
  </section>
  <section id="story-prototype" class="story-part" aria-labelledby="prototype-story-title"><div class="story-part-head"><div><div class="label" data-zh="我们的故事 · 03">Our Story · 03</div><h2 id="prototype-story-title"><span data-zh="做出第一代样机，">Build the Gen-1 Prototype,</span><span class="blue" data-zh="直面实地考验。">Face Real Field Limits.</span></h2></div><p class="copy" data-zh="团队先查阅资料、讨论结构，再做出样机。铝合金轮腿和手持吸头已有部件测试，但部件测试不等于整机室内验证。">We studied the problem, discussed the structure and built an early prototype. The aluminium wheel legs and handheld suction head have component tests, but component tests are not whole-robot indoor validation.</p></div><div class="prototype-grid"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype design discussion" data-label="放大样机方案讨论"><img loading="lazy" width="1280" height="720" src="assets/conrad/assembly-discussion.webp" alt="Team members discuss an exploded assembly view while the prototype sits on the table." data-alt="队员对照爆炸装配图讨论结构方案，样机摆在桌上。"></button><figcaption data-zh="学生团队对照爆炸装配图讨论样机结构。">The student team discusses the prototype against an exploded assembly view.</figcaption></figure><div class="evidence-note"><strong data-zh="证据边界">Evidence boundary</strong><span data-zh="两段视频是部件实拍，另两段是 CAD 仿真。整机在真实住宅内的通过性、清淤效果和消杀效果仍需后续测试。">Two videos show component footage and two show CAD simulations. Whole-robot passage, cleanup performance and disinfection efficacy inside a real home still require testing.</span><div class="prototype-photos"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the student team with the prototype" data-label="放大学生团队与样机照片"><img loading="lazy" width="1440" height="810" src="assets/conrad/team-prototype.webp" alt="The student team stands behind the physical prototype." data-alt="学生团队站在实物样机后方。"></button><figcaption data-zh="团队与实物样机">Team with the physical prototype</figcaption></figure><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype side view" data-label="放大样机侧视照片"><img loading="lazy" width="1440" height="810" src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with its wheel legs and wide intake." data-alt="蓝白色样机侧面，可见轮腿和宽吸头。"></button><figcaption data-zh="样机侧视">Prototype side view</figcaption></figure></div></div></div>
 </section>
@@ -698,8 +696,26 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    reducedMotion.addEventListener?.('change',event=>{worldPaused=event.matches;updateWorldPause();playWorld()});
    updateWorldPause();showWorld(0);
  }
- const riskToggle=$('#risk-toggle'),riskDrawing=$('#risk-drawing');
- if(riskToggle&&riskDrawing)riskToggle.onclick=()=>{const on=riskDrawing.classList.toggle('playing');riskToggle.setAttribute('aria-pressed',on);const label=riskToggle.querySelector('span');if(label)label.textContent=isChinese()?(on?'停止风险路径':'播放风险路径'):(on?'Pause pathway':'Play pathway')};
+ const riskToggle=$('#risk-toggle'), riskFilm=$('#risk-film'), riskSteps=$$('.risk-steps li');
+ // Scene changes in the continuous clip, in seconds.
+ const riskTimes=[0,4.4,7.5,11];
+ function syncRisk(){
+   const active=riskFilm.ended?3:riskTimes.findLastIndex(t=>riskFilm.currentTime>=t);
+   riskSteps.forEach((node,i)=>{
+     node.classList.toggle('reached',i<=active);
+     if(i===active)node.setAttribute('aria-current','step');else node.removeAttribute('aria-current');
+   });
+   const label=riskFilm.error?['Retry','重试']:riskFilm.ended?['Replay pathway','重新播放']:!riskFilm.paused?['Pause pathway','暂停播放']:riskFilm.currentTime?['Resume pathway','继续播放']:['Play pathway','播放风险路径'];
+   riskToggle.querySelector('span').textContent=label[Number(isChinese())];
+ }
+ for(const event of ['play','pause','ended','timeupdate','loadedmetadata','error'])riskFilm.addEventListener(event,syncRisk);
+ riskToggle.onclick=async()=>{
+   if(!riskFilm.paused){riskFilm.pause();return}
+   $('#risk-error').hidden=true;
+   if(riskFilm.error)riskFilm.load();
+   if(riskFilm.ended)riskFilm.currentTime=0;
+   try{await riskFilm.play()}catch(e){if(e.name!=='AbortError')$('#risk-error').hidden=false;syncRisk()}
+ };
 
  // The hero is optional: this block runs only on preview.html.
  let heroController=null;
@@ -746,7 +762,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  function applyLanguage(lang){
    const zh=lang==='zh-CN';document.documentElement.lang=lang;translations.forEach(set=>set(zh));languages.forEach(button=>button.setAttribute('aria-pressed',button.lang===lang));
    if(showWorld)showWorld(0);
-   if(riskToggle&&riskDrawing){const label=riskToggle.querySelector('span');if(label)label.textContent=zh?(riskDrawing.classList.contains('playing')?'停止风险路径':'播放风险路径'):(riskDrawing.classList.contains('playing')?'Pause pathway':'Play pathway')}
+   syncRisk();
    heroController?.refresh();
  }
  languages.forEach(button=>button.onclick=()=>{try{localStorage.setItem('recede-language',button.lang)}catch{}applyLanguage(button.lang)});
