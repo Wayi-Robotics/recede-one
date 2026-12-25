@@ -395,10 +395,19 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    <div class="label" data-zh="样机试验">Prototype tests</div>
    <h2><span data-zh="样机表现，">What did our </span><span class="blue" data-zh="怎么测？">tests show?</span></h2>
   </div>
-  <p class="copy" data-zh="我们分别测试了吸头能带走多少泥、喷头能覆盖多大面积。两项结果回答不同的问题。综合清淤与喷淋作业效率为 60 ㎡/小时，连续作业超过 4 小时。">We tested how much silt the intake removed and how much of a target the spray reached. With pickup and spray combined, the prototype covered 60 m² per hour. Runtime exceeded four hours.</p>
+  <p class="copy" data-zh="我们分别测试了吸头能带走多少泥、喷头能覆盖多大面积。两项结果回答不同的问题。项目技术指标列出的清淤与喷淋综合效率为 60 ㎡/小时，续航超过 4 小时。">We tested how much silt the intake removed and how much of a target the spray reached. Our specifications list a combined pickup and spray rate of 60 m²/h and a runtime of over four hours.</p>
  </div>
  <div class="trial-grid"><article><strong>92%</strong><h3 class="" data-zh="单次去泥率">Silt removed in one pass</h3><div class="trial-pair"><figure class="still"><button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/conrad/trials25/start.webp" alt="Hand-guided pickup · Start" data-alt="沿墙手持试吸 · 开始"></button><figcaption class="" data-zh="沿墙手持试吸 · 开始">Hand-guided pickup · Start</figcaption></figure><figure class="still"><button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/conrad/trials25/pass.webp" alt="Same pass · After pickup" data-alt="同一次试吸 · 吸头经过后"></button><figcaption class="" data-zh="同一次试吸 · 吸头经过后">Same pass · After pickup</figcaption></figure></div><p class="copy" data-zh="沿墙试吸时，松散的湿泥很容易被吸走，墙边却留下一层薄泥。两张照片来自同一次手持试吸，92% 是去泥试验的结果。">Loose silt lifted easily, but a thin film clung to the wall edge. The photos show one hand-guided pass. The percentage comes from our pickup tests.</p><p class="copy" data-zh="下一步：对比直接抽吸和先松泥再抽吸，称量每平方米残泥并记录补清时间。">Next: compare suction alone with loosening the film first. We will weigh residue per square meter and time the touch-ups.</p></article><article><strong>95%</strong><h3 class="" data-zh="目标表面喷淋覆盖率">Target area reached by spray</h3><div class="trial-pair"><figure class="still"><button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/conrad/trials25/pump.webp" alt="Bench · Supply and tubing" data-alt="台架 · 供液瓶与管路"></button><figcaption class="" data-zh="台架 · 供液瓶与管路">Bench · Supply and tubing</figcaption></figure><figure class="still"><button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/conrad/trials25/paper.webp" alt="Paper target · Spray pattern" data-alt="纸靶 · 喷淋湿痕"></button><figcaption class="" data-zh="纸靶 · 喷淋湿痕">Paper target · Spray pattern</figcaption></figure></div><p class="copy" data-zh="台架上用纸靶观察喷淋形状，车上用继电器控制 24 V 水泵。95% 来自单独的覆盖率测试，不代表杀菌率。">Paper revealed the spray pattern on the bench. A relay switched the 24 V pump on the robot. A separate test measured surface coverage, not microbial inactivation.</p><p class="copy" data-zh="下一步：把靶面分格，比较各格的受液量和保持湿润的时间，看是否达到消毒剂要求的接触时间。">Next: measure liquid delivery and wet time in each square of a grid, then compare wet time with the required contact time.</p></article></div><h3 class="trial-heading" data-zh="从部件实拍到整机仿真">From component tests to motion simulations</h3>
  <div class="films">
+  <article class="film">
+   <button data-video="assets/conrad/trials25/03-detail.mp4" aria-haspopup="dialog" aria-label="Play video · Recede One wheel linkage in motion (CAD)" data-label="播放视频 · 退潮一号轮腿连杆特写">
+    <img loading="lazy" src="assets/conrad/trials25/03-detail.webp" alt="Recede One wheel linkage in motion (CAD)" data-alt="退潮一号轮腿连杆特写">
+    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
+   </button>
+   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号 · CAD 运动仿真">Recede One · CAD simulation</span></div>
+   <h3 data-zh="一侧轮腿怎样运动？">How does one wheel leg move?</h3>
+   <p class="copy" data-zh="这段 CAD 动画隐藏了外壳。先看橙色连杆如何带动蓝色轮臂，再对照实拍观察车身升降。">With the housing hidden in this CAD animation, follow the orange links as they move the blue wheel arm. Compare that motion with the chassis lift in the workshop footage.</p>
+  </article>
   <article class="film">
    <button data-video="assets/conrad/wheel-leg-test.mp4" aria-haspopup="dialog" aria-label="Play video · Wheel-leg prototype lifting and lowering the chassis" data-label="播放视频 · 轮腿样机带动底盘升降实拍">
     <img loading="lazy" src="assets/conrad/wheel-leg-test.webp" alt="Wheel-leg prototype lifting and lowering the chassis" data-alt="轮腿样机带动底盘升降实拍">
@@ -417,15 +426,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
           <h3 data-zh="吸头经过后，地面露了出来">A patch of concrete comes into view</h3>
           <p class="copy" data-zh="手持吸头沿地面移动，泥水被吸走，露出下方的水泥地。视频展示吸头的工作过程，不能用来计算去泥率。">As we guided the head over wet silt, a strip of concrete appeared. This clip shows how the intake works, not how we calculated removal.</p>
   </article>
-  <article class="film">
-   <button data-video="assets/conrad/06r-motion.mp4" aria-haspopup="dialog" aria-label="Play video · Recede One CAD simulation of the body rising and lowering" data-label="播放视频 · 退潮一号车身升降仿真">
-    <img loading="lazy" src="assets/conrad/06r-motion.webp" alt="Recede One CAD simulation of the body rising and lowering" data-alt="退潮一号车身升降仿真">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号 · CAD 运动仿真">Recede One · CAD simulation</span></div>
-   <h3 data-zh="连杆如何抬起车身">How the links lift the body</h3>
-   <p class="copy" data-zh="从斜后方看，轮腿连杆转动，车身随之升降。这段画面来自退潮一号的 CAD 运动仿真，并非实机试验。">Watch the body rise and fall as the links rotate. This rear view shows the motion of the Recede One model in CAD. It is a simulation, not footage of a physical test.</p>
-  </article>
+
   <article class="film">
    <button data-video="assets/conrad/step-40mm.mp4" aria-haspopup="dialog" aria-label="Play video · Recede One dynamic simulation of clearing a 40 mm door sill" data-label="播放视频 · 退潮一号连杆抬升越障动力学仿真">
     <img loading="lazy" src="assets/conrad/step-40mm.webp" alt="Recede One dynamic simulation of clearing a 40 mm door sill" data-alt="退潮一号跨越门槛动力学仿真">
