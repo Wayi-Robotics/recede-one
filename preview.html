@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-zh="退潮一号 | 灾后室内清淤机器人">Recede One | Indoor flood cleanup robot</title>
-<meta name="description" content="Our student team is designing Recede One, a remote-controlled robot to help families clear wet mud from their homes after floods." data-description="我们是一支学生团队，正在研制退潮一号遥控机器人，帮助家庭清除洪水退去后留在屋里的湿泥。">
+<meta name="description" content="Recede One plans its own route to clear wet silt indoors after floods. Operators can take over by phone when needed." data-description="退潮一号自主规划路线，清除洪水退去后室内残留的湿泥。需要时，操作员可用手机接管。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230055ff' d='M0 14 12 4h28L28 14zm0 12 12-10h28L28 26zm0 12 12-10h17L17 38z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -413,7 +413,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <div class="frame"><div class="hero-copy">
   <div class="label" data-zh="退潮一号 · 室内清淤机器人">Recede One &nbsp;/&nbsp; Indoor cleanup robot</div>
   <h1 id="headline"><span data-zh="洪水退后，">Flood cleanup,</span><span data-zh="清淤更省力。">made easier.</span></h1>
-  <p data-zh="我们设计了一台遥控室内清淤机器人：前端刮吸残泥，密封储泥后集中转运，再以低压、非雾化喷淋帮助完成表面消毒。">A remote-controlled robot collects wet mud after floods, carries it away in a sealed tank and sprays disinfectant without atomizing it.</p>
+  <p data-zh="退潮一号自主规划室内清淤路线，前端刮吸残泥，后端低压喷洒消毒液。需要时，操作员可用手机接管。">Recede One plans its own route, collects silt up front and sprays disinfectant behind. Operators can take over by phone when needed.</p>
   <div class="actions">
    <a class="pill" href="#demo"><span data-zh="看工作原理">How it works</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
    <a class="link" href="preview-tests.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke-width="1" d="M10 8.4v7.2l5.8-3.6Z"/></svg><span data-zh="看试验实拍">Watch tests</span></a>
@@ -441,7 +441,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 <section class="frame section" id="evidence">
  <div class="label" data-zh="提交版验证摘要">Submitted validation summary</div>
  <h2 data-zh="从现场需求，到可核验结果。">From field needs to testable results.</h2>
- <p class="copy" data-zh="我们走访贵港的学校、物业与医疗机构，聚焦大型设备完成室外粗清之后，仍要人工处理的室内残泥。RECEDE ONE 用遥控减少人员直接接触泥水，并预留跨建筑调度的共享使用方式。">We visited schools, property managers and a medical institution in Guigang. Our focus is the indoor residual mud left for manual removal after large equipment completes outdoor clearing. RECEDE ONE uses remote control to reduce direct contact with muddy water, with shared deployment across buildings as a proposed service model.</p>
+ <p class="copy" data-zh="我们走访贵港的学校、物业与医疗机构，聚焦大型设备完成室外粗清之后，仍要人工处理的室内残泥。RECEDE ONE 通过自主清淤减少人员直接接触泥水，并预留跨建筑调度的共享使用方式。">We visited schools, property managers and a medical institution in Guigang. Our focus is the indoor residual mud left for manual removal after large equipment completes outdoor clearing. RECEDE ONE clears silt autonomously to reduce direct contact with muddy water, with shared deployment across buildings as a proposed service model.</p>
  <div class="submission-results"><div class="result-grid"><div><strong>92%</strong><span data-zh="单次残泥去除率 · 实测">Single-pass mud removal · measured</span></div><div><strong>95%</strong><span data-zh="目标表面消毒液覆盖率 · 独立实测">Disinfectant coverage of target surfaces · separate test</span></div><div><strong>&gt;4 h</strong><span data-zh="连续作业续航 · 实测">Continuous runtime · measured</span></div><div><strong>60 m²/h</strong><span data-zh="综合室内清淤与消杀效率 · 实测">Combined indoor cleanup and disinfection · measured</span></div></div>
   <p data-zh="以上为初选提交材料中的测试结果。覆盖率是消毒液到达目标表面的比例，不是杀菌率；消毒剂适用性、接触时间和废液处置须遵循产品说明。四项专利与两项软件著作权正在申请。">Results reported in our Conrad entry. Coverage measures where disinfectant reaches, not pathogen kill; suitability, contact time and wastewater disposal must follow product instructions. Four patent and two software copyright applications are pending.</p>
  </div>
@@ -621,8 +621,8 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <section class="frame split mechanism system" id="offline" aria-labelledby="offline-question">
   <div>
    <div class="label" data-zh="工作原理 05 / 离线控制">How it works 05 / Offline control</div>
-   <h2 id="offline-question"><span data-zh="断网后怎样遥控？">How does control work without internet?</span></h2>
-   <p class="copy"><span data-zh="机器人自建 Wi-Fi 热点。操作员连接热点后，用手机浏览器发送指令，无需外网。台架试验确认，通信中断时双轮驱动停止，重新连接后须由操作员确认才能恢复。">The robot creates a local Wi-Fi hotspot. Operators connect a phone and drive from its browser without internet access. Bench tests confirmed that both wheel drives stop on signal loss and require manual confirmation after reconnection.</span></p>
+   <h2 id="offline-question"><span data-zh="没有外网，怎样接管？">How can operators take over offline?</span></h2>
+   <p class="copy"><span data-zh="机器人自主作业时，操作员可连接机器人自建的 Wi-Fi 热点，在手机浏览器中申请接管，无需外网。手动模式下的台架试验确认，通信中断时双轮驱动停止，重新连接后须由操作员确认才能恢复。">To take over during autonomous cleanup, operators connect to the robot’s Wi-Fi hotspot and request control in a phone browser. No internet is needed. Bench tests in manual mode confirmed that both wheel drives stop on signal loss and require manual confirmation after reconnection.</span></p>
    <details><summary><span data-zh="查看通信设计参数">View communication specifications</span></summary><p><span data-zh="机载总线速率为 1 Mbps。室内遥控设计距离为 15 m，增强版目标为 50 m。">The onboard bus runs at 1 Mbps. The indoor control range is designed for 15 m, with a 50 m target for the enhanced version.</span></p></details>
   </div>
   <ol><li><span data-zh="手机连接本地热点">Connect to the robot’s hotspot</span></li><li><span data-zh="浏览器每秒更新 20 次指令">Update commands 20 times per second</span></li><li><span data-zh="失联停车，重连后人工确认">Stop on signal loss and confirm before restarting</span></li></ol>
