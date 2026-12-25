@@ -110,14 +110,24 @@ html:lang(zh-CN) :is(h2,h3){letter-spacing:-.04em;line-height:1.23}
 html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
 
 
-.story-top-principles{margin:clamp(28px,4vw,52px) 0 clamp(44px,6vw,72px);padding:clamp(24px,3vw,40px);background:var(--wash);border-radius:18px;border:1px solid var(--line)}
-.story-top-principles .principles-head{margin-bottom:20px}
-.story-top-principles .principles-head .label{color:var(--blue);margin-bottom:8px}
-.story-top-principles .principles-head h2{font-size:clamp(28px,3vw,44px);line-height:1.15}
-.story-top-principles .principles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.5vw,48px)}
-.story-top-principles .principle-card{background:#fff;padding:clamp(18px,2.2vw,28px);border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(19,47,82,0.04)}
-.story-top-principles .principle-card h3{font-size:clamp(18px,1.5vw,24px);margin-bottom:8px;color:var(--ink)}
-.story-top-principles .principle-card p{color:var(--muted);font-size:14.5px;line-height:1.65}
+#story{padding-top:clamp(20px,3vw,48px)}
+#story-mission{margin-bottom:clamp(32px,4vw,64px)}
+.principles-head{display:grid;grid-template-columns:40% 60%;background:#102644;color:white;border-radius:22px;overflow:hidden}
+.mission-copy{padding:clamp(22px,3.3vw,54px);align-self:center}
+.mission-copy .label{color:#9dcaff;letter-spacing:.08em}
+.mission-copy h1{margin:26px 0 0;font-size:clamp(36px,4.1vw,72px);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.mission-copy h1 span:last-child{color:#98d7ff;font-family:Story,Georgia,serif;font-weight:400;letter-spacing:-.025em}
+html:lang(zh-CN) .mission-copy h1{font-size:clamp(30px,3.25vw,54px);line-height:1.32;letter-spacing:0}
+html:lang(zh-CN) .mission-copy h1 span:last-child{font:inherit}
+.mission-photo{align-self:center;position:relative}
+.mission-photo figcaption{position:absolute;bottom:0;right:0;padding:8px 15px;color:white;background:#102644e8;border-radius:12px 0 0;font-size:12px}
+.principles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:clamp(26px,3vw,48px)}
+.principle-card{border-top:2px solid var(--blue);padding-top:16px}
+.principle-card h3{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:clamp(22px,2vw,32px)}
+.principle-card b{background:#eaf2ff;color:#054cd2;font-size:14px;letter-spacing:0;padding:8px;border-radius:50%;line-height:1.2}
+.principle-card p{color:var(--muted);font-size:clamp(15px,1.16vw,19px);line-height:1.65}
+@media(max-width:920px){.principles-head{grid-template-columns:1fr}.mission-copy h1{margin-top:16px}.principles-grid{gap:24px}.mission-photo figcaption{font-size:11px}}
+
 .hazard-gifs{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .hazard-gif-item{background:var(--wash);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .hazard-gif-item img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -422,7 +432,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 .mud-risk .risk-pathway{margin:0;border-top:1px solid #ccdded;padding:24px 0 0;border-radius:0;background:none;grid-template-columns:1fr 1.65fr;gap:24px}
 @media(max-width:920px){.mud-risk .risk-pathway{grid-template-columns:1fr}.mud-risk #risk-drawing{grid-row:1}#cleanup-hazards img{aspect-ratio:16/9}}
 #field-research{margin-top:32px;padding-top:32px}
-.final-orbit-cta .orbit-viewer{width:min(36vw,440px);height:auto;aspect-ratio:16/9;border-radius:14px}@media(max-width:920px){.final-orbit-cta .orbit-viewer{width:100%}}</style>
+.final-orbit-cta .orbit-viewer{width:min(36vw,440px);height:auto;aspect-ratio:16/9;border-radius:14px}@media(max-width:920px){.final-orbit-cta .orbit-viewer{width:100%}}#air-work{scroll-margin-top:100px;gap:32px}#air-work figure{margin:15px 0}#air-work figure>:first-child{aspect-ratio:40/17;width:100%;border-radius:14px;overflow:hidden}#air-work figcaption{margin-top:6px}#air-work .gas{animation:rise 6s ease-in-out infinite;animation-delay:var(--lag);transform-origin:center}#air-work.paused .gas{animation-play-state:paused}@keyframes rise{0%,100%{opacity:0;transform:translateY(52px)}30%,75%{opacity:.9}92%{opacity:0;transform:translateY(-18px)}}#air-toggle{display:block;margin:16px auto;color:#004ccd;font-weight:600;padding:10px 20px;border:1px solid #adc6ef;border-radius:24px}</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -453,25 +463,19 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 <section id="story" class="frame section story" aria-labelledby="story-title">
  <div class="story-top-principles" id="story-mission" aria-label="Mission, vision and values" data-label="团队使命、愿景与价值观">
   <div class="principles-head">
-   <div class="label" data-zh="我们的使命与愿景">Our Mission &amp; Vision</div>
-   <h2 data-zh="把清淤人员从危险、污染与过劳中解放出来">Protecting cleanup teams from hazards, pathogens, and acute overexertion</h2>
+   <div class="mission-copy">
+    <div class="label" data-zh="退潮一号 · 我们的故事">RECEDE ONE · Our Story</div>
+    <h1><span data-zh="洪水退后，">After the flood,</span><span data-zh="让清淤的人少一分危险。">safer cleanup starts here.</span></h1>
+   </div>
+   <figure class="mission-photo"><img src="assets/conrad/team-prototype-2025.webp" width="1440" height="852" fetchpriority="high" alt="Five students with the Recede One prototype in the workshop" data-alt="五位队员与工作室里的退潮一号样机"><figcaption data-zh="研发团队与实物样机">Our team and prototype</figcaption></figure>
   </div>
   <div class="principles-grid">
-   <div class="principle-card">
-    <span class="principle-index">01 · MISSION</span>
-    <h3 data-zh="使命">Mission</h3>
-    <p data-zh="让清淤人员少接触污染泥水，在室内收尾作业时少弯腰、少暴露、防感染，免于极端重度过劳。">Keep cleanup workers isolated from toxic mud and sharp debris, reducing direct physical strain, exposure, and infection risk during indoor recovery.</p>
-   </div>
-   <div class="principle-card">
-    <span class="principle-index">02 · VISION</span>
-    <h3 data-zh="愿景">Vision</h3>
-    <p data-zh="从广西灾区真实走访出发，把一线发现的物理与病原体威胁转化为工程突破，提供可循环部署的敏捷室内清淤机器人。">Start from real disaster zones in Guangxi, turn frontline physical and biological hazards into engineering solutions, and provide rapidly deployable indoor cleanup robots.</p>
-   </div>
-   <div class="principle-card">
-    <span class="principle-index">03 · VALUES</span>
-    <h3 data-zh="价值观">Values</h3>
-    <p data-zh="严守设计渲染、CAD仿真、部件实测与整机实证的边界，不虚构实绩，以严谨工程证据推动产品迭代。">Maintain clear boundaries between renders, physics simulations, component tests, and field validations, letting evidence guide every design choice.</p>
-   </div>
+   <div class="principle-card"><h3><b>01</b><span data-zh="使命">Mission</span></h3>
+    <p data-zh="让机器人承担反复弯腰清泥的重活，减少清淤人员接触污染泥水和尖锐杂物的机会。">Let the robot do the repetitive work at floor level so crews spend less time bending over and handling contaminated mud and sharp debris.</p></div>
+   <div class="principle-card"><h3><b>02</b><span data-zh="愿景">Vision</span></h3>
+    <p data-zh="我们希望社区能共用一台机器人，让它从一间教室转到下一户人家，清理大型设备进不去的角落。">We envision communities sharing a robot that can move from a classroom to a home and reach corners too tight for heavy equipment.</p></div>
+   <div class="principle-card"><h3><b>03</b><span data-zh="价值观">Values</span></h3>
+    <p data-zh="先听一线清淤人员讲难处，再用试验检验设计。我们把模拟结果与实测数据分开呈现，让每一次改进都有据可查。">We listen to cleanup crews, test our designs and show what we measured separately from what we simulated.</p></div>
   </div>
  </div>
 
@@ -541,10 +545,11 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   </div>
 <div class="risk-figures"><p><strong>5%–10%</strong><span data-zh="有症状患者中的重症比例">of patients with symptoms develop severe disease.</span></p><p><strong>5%–15%</strong><span data-zh="重症患者的病死率">of patients with severe disease die.</span></p><small><a class="link" href="https://www.cdc.gov/leptospirosis/about/index.html" target="_blank" rel="noopener noreferrer" data-label="阅读 CDC 钩端螺旋体病科普"><span data-zh="阅读 CDC 钩端螺旋体病科普">Read CDC leptospirosis guidance</span><svg class="icon" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html" target="_blank" rel="noopener noreferrer" data-zh="来源：美国 CDC 黄皮书">Source: CDC Yellow Book</a><span data-zh="公共卫生科学资料，非本项目实测数据。">Public health reference data, not measurements from this project.</span></small></div>
   </section>
-  <div class="sources-grid">
-   <div class="source-item"><h3 data-zh="03　有害气体">03　Hazardous gases</h3><p data-zh="动物尸体等有机物腐烂时可能释放硫化氢。在通风不良的室内，气体积聚可导致中毒。">Decaying organic matter, including animal remains, can release hydrogen sulfide. In poorly ventilated rooms, it can build up to toxic levels.</p></div>
-   <div class="source-item"><h3 data-zh="04　过度劳累">04　Overexertion</h3><p data-zh="为了尽快清完积泥，居民和志愿者可能连续数小时弯腰铲泥、搬运重物。缺少休息时，持续用力可能危及生命。">Residents and volunteers may spend hours shoveling mud and carrying heavy loads to finish quickly. Sustained exertion without rest can become life-threatening.</p></div>
+  <div class="sources-grid" id="air-work">
+   <div class="source-item"><h3 data-zh="03　有害气体">03　Hazardous gases</h3><figure><svg role="img" aria-label="Illustration of gas buildup indoors" data-label="室内气体积聚示意" viewBox="0 0 800 340"><defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#172e50"/><stop offset="1" stop-color="#386286"/></linearGradient></defs><rect width="800" height="340" fill="#0f233f"/><path fill="url(#wall)" d="M50 275V45H750V275Z"/><path fill="#224565" d="M50 45L145 90V244L50 275M750 45L655 90V244L750 275"/><path fill="#57718a" d="M50 275L145 244H655L750 275Z"/><path stroke="#aacbe7" fill="none" stroke-width="8" d="M46 279V41H754V279Z"/><path fill="#a7dafa" stroke="#172e50" stroke-width="6" d="M469 68H618V161H469ZM543 68V161M469 115H618"/><path fill="#193352" d="M170 93H275V244H170Z"/><circle cx="255" cy="176" r="5" fill="#daeaff"/><path fill="#846149" d="M110 267Q190 228 280 241T460 254T680 266Z"/><path fill="#bc8750" d="M149 261Q210 220 277 243L373 259Z"/><text x="340" y="100" fill="#ffda8e" font-size="38" font-weight="bold">H₂S</text><g class="gas" style="--lag:-0.0s" fill="#ffd17a"><circle cx="188" cy="218" r="3"/><circle cx="261" cy="195" r="4"/><circle cx="334" cy="172" r="5"/><circle cx="407" cy="149" r="6"/><circle cx="480" cy="204" r="3"/><circle cx="553" cy="181" r="4"/><circle cx="206" cy="158" r="5"/><circle cx="279" cy="213" r="6"/><circle cx="352" cy="190" r="3"/><circle cx="425" cy="167" r="4"/><circle cx="498" cy="144" r="5"/></g><g class="gas" style="--lag:-1.25s" fill="#ffd17a"><circle cx="225" cy="201" r="3"/><circle cx="298" cy="178" r="4"/><circle cx="371" cy="155" r="5"/><circle cx="444" cy="210" r="6"/><circle cx="517" cy="187" r="3"/><circle cx="590" cy="164" r="4"/><circle cx="243" cy="141" r="5"/><circle cx="316" cy="196" r="6"/><circle cx="389" cy="173" r="3"/><circle cx="462" cy="150" r="4"/><circle cx="535" cy="205" r="5"/></g><g class="gas" style="--lag:-2.5s" fill="#ffd17a"><circle cx="262" cy="184" r="3"/><circle cx="335" cy="161" r="4"/><circle cx="408" cy="216" r="5"/><circle cx="481" cy="193" r="6"/><circle cx="554" cy="170" r="3"/><circle cx="207" cy="147" r="4"/><circle cx="280" cy="202" r="5"/><circle cx="353" cy="179" r="6"/><circle cx="426" cy="156" r="3"/><circle cx="499" cy="211" r="4"/><circle cx="572" cy="188" r="5"/></g><g class="gas" style="--lag:-3.75s" fill="#ffd17a"><circle cx="299" cy="167" r="3"/><circle cx="372" cy="144" r="4"/><circle cx="445" cy="199" r="5"/><circle cx="518" cy="176" r="6"/><circle cx="591" cy="153" r="3"/><circle cx="244" cy="208" r="4"/><circle cx="317" cy="185" r="5"/><circle cx="390" cy="162" r="6"/><circle cx="463" cy="217" r="3"/><circle cx="536" cy="194" r="4"/><circle cx="189" cy="171" r="5"/></g></svg><figcaption data-zh="积聚原理示意 · 色点不代表实测浓度">Illustration only · Dots do not show measured concentrations</figcaption></figure><p data-zh="动物尸体等有机物腐烂时可能释放硫化氢。在通风不良的室内，气体积聚可导致中毒。">Decaying organic matter, including animal remains, can release hydrogen sulfide. In poorly ventilated rooms, it can build up to toxic levels.</p></div>
+   <div class="source-item"><h3 data-zh="04　过度劳累">04　Overexertion</h3><figure><video id="shovel" muted loop playsinline preload="metadata" poster="assets/conrad/flood-carousel/shovel.webp" src="assets/conrad/flood-carousel/shovel.mp4" aria-label="Crews shoveling mud by hand" data-label="多人弯腰铲泥"></video><figcaption data-zh="资料影像 · 人工铲泥（慢放）">Reference footage · Shoveling mud in slow motion</figcaption></figure><p data-zh="为了尽快清完积泥，居民和志愿者可能连续数小时弯腰铲泥、搬运重物。缺少休息时，持续用力可能危及生命。">Residents and volunteers may spend hours shoveling mud and carrying heavy loads to finish quickly. Sustained exertion without rest can become life-threatening.</p></div>
   </div>
+<button type="button" id="air-toggle" aria-controls="air-work"></button>
    </section>
  <section id="story-prototype" class="story-part" aria-labelledby="prototype-story-title"><div class="story-part-head"><div><div class="label" data-zh="我们的故事 · 03">Our Story · 03</div><h2 id="prototype-story-title"><span data-zh="从第一代样机，">From an early prototype,</span><span class="blue" data-zh="到整机集成验证。">To integrated validation.</span></h2></div><p class="copy" data-zh="从早期草图与结构样机，到四连杆底盘、密封储泥箱和低压喷淋集成，团队围绕门槛、湿黏残泥和操作距离逐步迭代。走访贵港时，我们把室内收尾的真实困难带回设计中。">From early sketches and a structural prototype, we integrated a four-bar chassis, sealed mud tank and low-pressure spray. Door sills, sticky residual mud and operator distance shaped the iterations. Our Guigang visits brought the practical difficulty of indoor finishing work back into the design.</p></div><div class="prototype-grid"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype design discussion" data-label="放大样机方案讨论"><img loading="lazy" width="1280" height="720" src="assets/conrad/assembly-discussion.webp" alt="Team members discuss an exploded assembly view while the prototype sits on the table." data-alt="队员对照爆炸装配图讨论结构方案，样机摆在桌上。"></button><figcaption data-zh="学生团队对照爆炸装配图讨论样机结构。">The student team discusses the prototype against an exploded assembly view.</figcaption></figure><div class="evidence-note"><div class="runtime-note"><span data-zh="第一代续航 · 团队记录">First generation runtime · team record</span><strong>40 min</strong></div><div class="prototype-photos"><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the student team with the prototype" data-label="放大学生团队与样机照片"><img loading="lazy" width="1440" height="810" src="assets/conrad/team-prototype.webp" alt="The student team stands behind the physical prototype." data-alt="学生团队站在实物样机后方。"></button><figcaption data-zh="团队与实物样机">Team with the physical prototype</figcaption></figure><figure class="still"><button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype side view" data-label="放大样机侧视照片"><img loading="lazy" width="1440" height="810" src="assets/conrad/prototype-side.webp" alt="Side view of the blue and white prototype with its wheel legs and wide intake." data-alt="蓝白色样机侧面，可见轮腿和宽吸头。"></button><figcaption data-zh="样机侧视">Prototype side view</figcaption></figure></div></div></div>
 <section class="field-research" id="field-research" aria-labelledby="field-title">
@@ -680,7 +685,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
     {src:'indoor-silt',zh:'灾后室内 · 淤泥与漂浮杂物残留',en:'After the flood · Silt and debris remain indoors'},
     {src:'mud-rescue',zh:'灾后救援 · 在泥沼中转运受困人员',en:'Disaster response · Rescue through deep mud'},
     {src:'street-rinse',zh:'清淤冲洗 · 人工高压水枪作业',en:'Manual cleanup · High-pressure street rinsing'},
-    {src:'manual-clearing',zh:'集中清淤 · 多人协同铲除淤泥',en:'Coordinated cleanup · Crews shoveling silt by hand'}
+    {src:'crew-wide',zh:'集中清淤 · 多人协同铲除淤泥',en:'Coordinated cleanup · Crews shoveling silt by hand'}
    ];
    const worldDots=$$('.world-dots button'),worldCaption=$('#world-caption'),worldCounter=$('#world-counter');
    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -814,8 +819,12 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
      translations.push(zh=>{const value=zh?el.dataset[field]:english;if(attr)el.setAttribute(attr,value);else el.textContent=value});
    }
  }
+ const air=$('#air-work'), shovel=$('#shovel'), airBtn=$('#air-toggle');
+ let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches, inView=false;
+ function airSync(){const pause=stopped||!inView||document.hidden;air.classList.toggle('paused',pause);if(pause)shovel.pause();else shovel.play().catch(e=>{if(e.name!=='AbortError'){stopped=true;airSync()}});airBtn.textContent=isChinese()?(stopped?'播放两段动图':'暂停两段动图'):(stopped?'Play both clips':'Pause both clips')}
+ airBtn.onclick=()=>{stopped=!stopped;airSync()};new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;airSync()}).observe(air);document.addEventListener('visibilitychange',airSync);
  function applyLanguage(lang){
-   const zh=lang==='zh-CN';document.documentElement.lang=lang;translations.forEach(set=>set(zh));languages.forEach(button=>button.setAttribute('aria-pressed',button.lang===lang));
+   const zh=lang==='zh-CN';document.documentElement.lang=lang;airSync();translations.forEach(set=>set(zh));languages.forEach(button=>button.setAttribute('aria-pressed',button.lang===lang));
    refreshWorld();
    syncRisk();
    heroController?.refresh();
