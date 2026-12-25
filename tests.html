@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-zh="退潮一号 | 样机试验">Recede One | Prototype tests</title>
-<meta name="description" content="Prototype tests for Recede One: component footage, CAD simulations and planned whole-robot validation." data-description="退潮一号样机试验：部件实拍、CAD 仿真，以及计划中的整机验证。">
+<meta name="description" content="Prototype tests for Recede One: component footage, CAD simulations and prototype measurements and next-stage validation." data-description="退潮一号样机试验：部件实拍、CAD 仿真，整机实测结果及后续验证。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230055ff' d='M0 14 12 4h28L28 14zm0 12 12-10h28L28 26zm0 12 12-10h17L17 38z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -361,7 +361,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 }
 @media(max-width:370px){.languages svg{display:none}.actions{gap:12px}.actions .link,.actions .pill,.switches button{font-size:13px}.actions .pill,.switches button{padding-inline:11px}.actions .pill{gap:6px}.switches button{gap:3px}.switches .icon{width:16px}.tag{font-size:10px;padding:9px 10px;gap:4px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0}</style>
+.brand img.mark{width:clamp(48px,5vw,68px);height:auto;flex:none}.brand-full{display:block;width:min(420px,86%);height:auto;margin:40px auto 0}.trial-grid,.trial-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.trial-grid article{border-top:1px solid var(--line);padding-top:20px}.trial-grid strong{color:var(--blue);font-size:clamp(44px,5vw,72px);letter-spacing:-.05em}.trial-pair{gap:12px;margin:24px 0}.trial-pair img{aspect-ratio:1.55;object-fit:contain}.trial-heading{margin:var(--space) 0 28px}.sill-test{margin-top:36px}.sill-test p+p{margin-top:10px}@media(max-width:740px){.trial-grid{grid-template-columns:1fr}}</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -393,11 +393,21 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <div class="section-head">
   <div>
    <div class="label" data-zh="样机试验">Prototype tests</div>
-   <h2><span data-zh="从仿真到">From CAD to</span><span class="blue" data-zh="工作台。">the workbench.</span></h2>
+   <h2><span data-zh="样机表现，">What did our </span><span class="blue" data-zh="怎么测？">tests show?</span></h2>
   </div>
-  <p class="copy" data-zh="我们分别测试了铝合金轮腿和手持吸头。两段实拍只展示部件的表现，另两段是退潮一号设计的 CAD 仿真。整机入户作业的效果还有待验证。">We tested the aluminium wheel legs and the suction head separately. Two clips show those tests, and two show the Recede One design in CAD. We still need to test the complete robot inside a home.</p>
+  <p class="copy" data-zh="我们分别测试了吸头能带走多少泥、喷头能覆盖多大面积。两项结果回答不同的问题。项目技术指标列出的清淤与喷淋综合效率为 60 ㎡/小时，续航超过 4 小时。">We tested how much silt the intake removed and how much of a target the spray reached. Our specifications list a combined pickup and spray rate of 60 m²/h and a runtime of over four hours.</p>
  </div>
+ <div class="trial-grid"><article><strong>92%</strong><h3 class="" data-zh="单次去泥率">Silt removed in one pass</h3><div class="trial-pair"><figure class="still"><button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/conrad/trials25/start.webp" alt="Hand-guided pickup · Start" data-alt="沿墙手持试吸 · 开始"></button><figcaption class="" data-zh="沿墙手持试吸 · 开始">Hand-guided pickup · Start</figcaption></figure><figure class="still"><button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/conrad/trials25/pass.webp" alt="Same pass · After pickup" data-alt="同一次试吸 · 吸头经过后"></button><figcaption class="" data-zh="同一次试吸 · 吸头经过后">Same pass · After pickup</figcaption></figure></div><p class="copy" data-zh="沿墙试吸时，松散的湿泥很容易被吸走，墙边却留下一层薄泥。两张照片来自同一次手持试吸，92% 是去泥试验的结果。">Loose silt lifted easily, but a thin film clung to the wall edge. The photos show one hand-guided pass. The percentage comes from our pickup tests.</p><p class="copy" data-zh="下一步：对比直接抽吸和先松泥再抽吸，称量每平方米残泥并记录补清时间。">Next: compare suction alone with loosening the film first. We will weigh residue per square meter and time the touch-ups.</p></article><article><strong>95%</strong><h3 class="" data-zh="目标表面喷淋覆盖率">Target area reached by spray</h3><div class="trial-pair"><figure class="still"><button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/conrad/trials25/pump.webp" alt="Bench · Supply and tubing" data-alt="台架 · 供液瓶与管路"></button><figcaption class="" data-zh="台架 · 供液瓶与管路">Bench · Supply and tubing</figcaption></figure><figure class="still"><button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/conrad/trials25/paper.webp" alt="Paper target · Spray pattern" data-alt="纸靶 · 喷淋湿痕"></button><figcaption class="" data-zh="纸靶 · 喷淋湿痕">Paper target · Spray pattern</figcaption></figure></div><p class="copy" data-zh="台架上用纸靶观察喷淋形状，车上用继电器控制 24 V 水泵。95% 来自单独的覆盖率测试，不代表杀菌率。">Paper revealed the spray pattern on the bench. A relay switched the 24 V pump on the robot. A separate test measured surface coverage, not microbial inactivation.</p><p class="copy" data-zh="下一步：把靶面分格，比较各格的受液量和保持湿润的时间，看是否达到消毒剂要求的接触时间。">Next: measure liquid delivery and wet time in each square of a grid, then compare wet time with the required contact time.</p></article></div><h3 class="trial-heading" data-zh="从部件实拍到整机仿真">From component tests to motion simulations</h3>
  <div class="films">
+  <article class="film">
+   <button data-video="assets/conrad/trials25/03-detail.mp4" aria-haspopup="dialog" aria-label="Play video · Recede One wheel linkage in motion (CAD)" data-label="播放视频 · 退潮一号轮腿连杆特写">
+    <img loading="lazy" src="assets/conrad/trials25/03-detail.webp" alt="Recede One wheel linkage in motion (CAD)" data-alt="退潮一号轮腿连杆特写">
+    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
+   </button>
+   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号 · CAD 运动仿真">Recede One · CAD simulation</span></div>
+   <h3 data-zh="一侧轮腿怎样运动？">How does one wheel leg move?</h3>
+   <p class="copy" data-zh="这段 CAD 动画隐藏了外壳。先看橙色连杆如何带动蓝色轮臂，再对照实拍观察车身升降。">With the housing hidden in this CAD animation, follow the orange links as they move the blue wheel arm. Compare that motion with the chassis lift in the workshop footage.</p>
+  </article>
   <article class="film">
    <button data-video="assets/conrad/wheel-leg-test.mp4" aria-haspopup="dialog" aria-label="Play video · Wheel-leg prototype lifting and lowering the chassis" data-label="播放视频 · 轮腿样机带动底盘升降实拍">
     <img loading="lazy" src="assets/conrad/wheel-leg-test.webp" alt="Wheel-leg prototype lifting and lowering the chassis" data-alt="轮腿样机带动底盘升降实拍">
@@ -414,17 +424,9 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    </button>
    <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span data-zh="部件实拍 · 手持吸头试吸湿泥">Component test · Handheld suction</span></div>
           <h3 data-zh="吸头经过后，地面露了出来">A patch of concrete comes into view</h3>
-          <p class="copy" data-zh="我们手持吸头，沿着地面慢慢移动。泥水被吸走后，露出了一小块湿润的水泥地。这次只试了吸头，没有测量整机的清淤率。">We guided the suction head by hand. As it drew up the muddy water, a small patch of damp concrete came into view. We tested only the head, so we can’t say how much mud the complete robot would remove.</p>
+          <p class="copy" data-zh="手持吸头沿地面移动，泥水被吸走，露出下方的水泥地。视频展示吸头的工作过程，不能用来计算去泥率。">As we guided the head over wet silt, a strip of concrete appeared. This clip shows how the intake works, not how we calculated removal.</p>
   </article>
-  <article class="film">
-   <button data-video="assets/conrad/06r-motion.mp4" aria-haspopup="dialog" aria-label="Play video · Recede One CAD simulation of the body rising and lowering" data-label="播放视频 · 退潮一号车身升降仿真">
-    <img loading="lazy" src="assets/conrad/06r-motion.webp" alt="Recede One CAD simulation of the body rising and lowering" data-alt="退潮一号车身升降仿真">
-    <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-   </button>
-   <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号 · CAD 运动仿真">Recede One · CAD simulation</span></div>
-   <h3 data-zh="连杆如何抬起车身">How the links lift the body</h3>
-   <p class="copy" data-zh="从斜后方看，轮腿连杆转动，车身随之升降。这段画面来自退潮一号的 CAD 运动仿真，并非实机试验。">Watch the body rise and fall as the links rotate. This rear view shows the motion of the Recede One model in CAD. It is a simulation, not footage of a physical test.</p>
-  </article>
+
   <article class="film">
    <button data-video="assets/conrad/step-40mm.mp4" aria-haspopup="dialog" aria-label="Play video · Recede One dynamic simulation of clearing a 40 mm door sill" data-label="播放视频 · 退潮一号连杆抬升越障动力学仿真">
     <img loading="lazy" src="assets/conrad/step-40mm.webp" alt="Recede One dynamic simulation of clearing a 40 mm door sill" data-alt="退潮一号跨越门槛动力学仿真">
@@ -432,9 +434,10 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    </button>
    <div class="media-type"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-zh="退潮一号 · CAD 越障仿真">Recede One · CAD simulation</span></div>
    <h3 data-zh="连杆抬升跨越室内门槛">Clearing door sills with linked lift</h3>
-   <p class="copy" data-zh="实机样机验证了四连杆主动抬身跨越门槛的能力。图示展示连杆机构协调抬升吸头、避开地面障碍并平稳通过的动态过程。">Prototype testing confirms the four-bar linkage lifts the chassis clear of standard indoor door sills. The motion model illustrates how the intake raises to clear ground obstacles while maintaining drive stability.</p>
+   <p class="copy" data-zh="实物样机已验证抬升越障。视频中的 40 毫米是仿真门槛高度。我们在模型中将吸头与底盘刚性连接，后轮后移 8 毫米，比较主动抬升和不抬升两种情况。">The physical prototype cleared a sill. The 40 mm step in this video is a simulation condition. We modeled a rigidly mounted intake and moved the rear wheel back 8 mm to compare runs with and without lift.</p>
   </article>
  </div>
+ <div class="evidence-note sill-test"><strong class="" data-zh="同一道 40 毫米门槛，抬升改变了什么？">Same 40 mm step. What changed with lift?</strong><p class="" data-zh="在参考速度 0.75 米/秒、摩擦系数 0.90 的仿真中，不抬升时，驱动轮还没到门槛，吸头就先被挡住了。主动抬升后，前后轮依次越过门槛，吸口回落到离地 1.2 毫米。">At a reference speed of 0.75 m/s and a friction coefficient of 0.90, the simulated intake hit the step before the drive wheels reached it. With lift, the wheels climbed over and the intake returned to a 1.2 mm gap.</p><p class="" data-zh="把摩擦系数降至 0.45，驱动轮就无法爬上门槛。吸头能抬起来，车轮也需要足够的抓地力。">At the same speed with friction reduced to 0.45, the drive wheels stalled. Clearing the edge takes traction as well as lift.</p></div>
  <div class="next split">
         <figure class="still">
           <button type="button" aria-haspopup="dialog" aria-label="Enlarge prototype side view" data-label="放大样机侧视照片">
@@ -442,9 +445,9 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
           </button>
           <figcaption data-zh="整机侧面实拍 · 轮腿、箱体与吸头">Prototype side view · Wheel legs, housing and suction head</figcaption>
         </figure>
-  <div><div class="label" data-zh="下一步试什么">Our next test</div>
-   <h3 data-zh="空载和带载，跨同一道门槛">One sill, two loads</h3>
-   <p class="copy" data-zh="我们计划在模拟室内环境中，让整机分别在空载和带载时跨越同一道 20 毫米高的门槛。我们会记录吸头有没有碰到门槛，以及车身降下后能否接着吸泥。">We plan to test the same 20 mm sill in a mock room with the robot empty and then loaded. We’ll record whether the intake catches on the sill and whether it picks up mud again once the body comes down.</p></div>
+  <div><div class="label" data-zh="台架试验 · 离线接管">Bench test · Offline control</div>
+   <h3 data-zh="手机断联后，车轮会自己重启吗？">Do the wheels restart on reconnection?</h3>
+   <p class="copy" data-zh="我们架起底盘，让两个驱动轮离地，在手动模式下断开手机连接。控制器停止两侧驱动。手机重新连接后，车轮仍保持停止，直到操作员再次申请控制权。">With both drive wheels off the ground, we disconnected the phone in manual mode. The controller disabled both drives. Reconnecting the phone did not restart them. The operator had to request control again.</p></div>
  </div>
 </section>
 
@@ -519,7 +522,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  const riskToggle=$('#risk-toggle'),riskDrawing=$('#risk-drawing');
  if(riskToggle&&riskDrawing)riskToggle.onclick=()=>{const on=riskDrawing.classList.toggle('playing');riskToggle.setAttribute('aria-pressed',on);const label=riskToggle.querySelector('span');if(label)label.textContent=isChinese()?(on?'停止风险路径':'播放风险路径'):(on?'Pause pathway':'Play pathway')};
 
- // The hero is optional: this block runs only on preview.html.
+ // The hero is optional: this block runs only on index.html.
  let heroController=null;
  const heroExtras=[];
  const stage=$('.stage'),product=stage?.querySelector('img'),heroCaption=$('.tag span'),hero=$('.hero');

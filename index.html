@@ -1,10 +1,9 @@
-<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-zh="退潮一号 | 灾后室内清淤机器人">Recede One | Indoor flood cleanup robot</title>
-<meta name="description" content="Our student team is designing Recede One, a remote-controlled robot to help families clear wet mud from their homes after floods." data-description="我们是一支学生团队，正在研制退潮一号遥控机器人，帮助家庭清除洪水退去后留在屋里的湿泥。">
+<meta name="description" content="Recede One plans its own route to clear wet silt indoors after floods. Operators can take over by phone when needed." data-description="退潮一号自主规划路线，清除洪水退去后室内残留的湿泥。需要时，操作员可用手机接管。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230055ff' d='M0 14 12 4h28L28 14zm0 12 12-10h28L28 26zm0 12 12-10h17L17 38z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -110,6 +109,7 @@ h2+.copy{margin-top:26px}
 html:lang(zh-CN) :is(h2,h3){letter-spacing:-.04em;line-height:1.23}
 html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
 
+.submission-results{margin-top:var(--space);padding:clamp(26px,4vw,58px);background:var(--wash);border-radius:18px}.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:24px 0}.result-grid strong{display:block;color:var(--blue);font-size:clamp(30px,3vw,48px);letter-spacing:-.05em}.result-grid span{display:block;font-size:13px;color:var(--muted);line-height:1.5}.submission-results>p{font-size:13px;line-height:1.65;color:var(--muted)}@media(max-width:700px){.result-grid{grid-template-columns:1fr 1fr;gap:24px 16px}}
 /* Our Story: one continuous, evidence-led chapter */
 .story-nav{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin-bottom:clamp(48px,6vw,92px);font-size:13px;color:var(--muted)}
 .story-nav a{position:relative;padding:3px 0}.story-nav a:before{content:attr(data-index);color:var(--blue);font-variant-numeric:tabular-nums;margin-right:7px;font-weight:650}.story-nav a:hover{color:var(--blue)}
@@ -370,7 +370,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  .system details{margin-top:20px;line-height:1.55;color:var(--muted)}.system summary{cursor:pointer;color:var(--blue);font-weight:600}.system details p{margin-top:12px}
  .ip-block h2{font-size:clamp(28px,3vw,46px);margin:14px 0 26px}.ip-block p{line-height:1.6;margin:12px 0;overflow-wrap:anywhere}
  @media(min-width:921px){.system:nth-of-type(odd) ol{grid-area:1/1}.system:nth-of-type(odd)>div{grid-area:1/2}}
-.route-demo{grid-column:1/-1;width:100%;margin-top:36px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}.route-demo{width:100%;height:1420px;border:0;display:block}@media(max-width:600px){.route-demo iframe{height:970px}}</style>
+.route-demo{grid-column:1/-1;width:100%;margin-top:36px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}.route-demo{width:100%;height:1420px;border:0;display:block}@media(max-width:600px){.route-demo iframe{height:970px}}.impact-next{padding-top:0}.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin:30px 0 40px}.impact-grid h3{font-size:21px;margin-bottom:10px}.impact-grid p{font-size:14px;line-height:1.7;color:var(--muted)}.impact-next>.link{margin-left:22px;color:var(--blue)}@media(max-width:760px){.impact-grid{grid-template-columns:1fr 1fr;gap:25px 18px}.impact-next>.link{display:block;margin:20px 0 0}}#evidence>.copy{max-width:55em}</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -413,7 +413,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <div class="frame"><div class="hero-copy">
   <div class="label" data-zh="退潮一号 · 室内清淤机器人">Recede One &nbsp;/&nbsp; Indoor cleanup robot</div>
   <h1 id="headline"><span data-zh="洪水退后，">Flood cleanup,</span><span data-zh="清淤更省力。">made easier.</span></h1>
-  <p data-zh="我们正在研制一台遥控机器人，帮受灾家庭吸走屋里的湿泥，少弯腰，少碰脏水。">We’re building a remote-controlled robot to help families clear wet mud from their homes after a flood.</p>
+  <p data-zh="退潮一号自主规划室内清淤路线，前端刮吸残泥，后端低压喷洒消毒液。需要时，操作员可用手机接管。">Recede One plans its own route, collects silt up front and sprays disinfectant behind. Operators can take over by phone when needed.</p>
   <div class="actions">
    <a class="pill" href="#demo"><span data-zh="看工作原理">How it works</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
    <a class="link" href="tests.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke-width="1" d="M10 8.4v7.2l5.8-3.6Z"/></svg><span data-zh="看试验实拍">Watch tests</span></a>
@@ -438,7 +438,21 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <figure class="discussion"><img src="assets/conrad/assembly-discussion.webp" alt="Team members discuss the prototype against an exploded assembly view" data-alt="队员对照爆炸装配图讨论样机结构"><figcaption data-zh="方案讨论 · 实拍">Design discussion</figcaption></figure>
 </div>
 
+<section class="frame section" id="evidence">
+ <div class="label" data-zh="试验结果与技术指标">Test results and specifications</div>
+ <h2 data-zh="从现场需求，到可核验结果。">From field needs to testable results.</h2>
+ <p class="copy" data-zh="我们走访贵港的学校、物业与医疗机构，聚焦大型设备完成室外粗清之后，仍要人工处理的室内残泥。RECEDE ONE 通过自主清淤减少人员直接接触泥水，并预留跨建筑调度的共享使用方式。">We visited schools, property managers and a medical institution in Guigang. Our focus is the indoor residual mud left for manual removal after large equipment completes outdoor clearing. RECEDE ONE clears silt autonomously to reduce direct contact with muddy water, with shared deployment across buildings as a proposed service model.</p>
+ <div class="submission-results"><div class="result-grid"><div><strong>92%</strong><span data-zh="单次残泥去除率 · 实测">Single-pass mud removal · measured</span></div><div><strong>95%</strong><span data-zh="目标表面消毒液覆盖率 · 独立实测">Disinfectant coverage of target surfaces · separate test</span></div><div><strong>&gt;4 h</strong><span data-zh="续航 · 技术指标">Runtime · specification</span></div><div><strong>60 m²/h</strong><span data-zh="清淤与喷淋综合效率 · 技术指标">Combined pickup and spray rate · specification</span></div></div>
+  <p data-zh="去泥率和喷淋覆盖率分别测得。覆盖率是消毒液到达目标表面的比例，不是杀菌率；消毒剂适用性、接触时间和废液处置须遵循产品说明。四项专利与两项软件著作权正在申请。">We tested pickup and spray coverage separately. Coverage measures where disinfectant reaches, not pathogen kill; suitability, contact time and wastewater disposal must follow product instructions. Four patent and two software copyright applications are pending.</p>
+ </div>
+</section>
+<section class="frame section impact-next" id="impact">
+ <div class="label" data-zh="影响与下一步">Impact &amp; Next Steps</div><h2 data-zh="少接触，多验证，再进入真实试点。">Less exposure. More evidence. Supervised pilots.</h2>
+ <div class="impact-grid"><div><h3 data-zh="对谁有用">Who it serves</h3><p data-zh="应急部门、物业与学校是拟议的采购和调度方，居民与清淤人员是使用者。当前访谈单位不等于已签约客户。">Emergency agencies, property managers and schools are proposed buyers and coordinators; residents and cleanup workers are the intended users. Interviewed organizations are not signed customers.</p></div><div><h3 data-zh="替代什么">Positioning</h3><p data-zh="室内清淤与喷淋一体化，弥补高暴露人工与难以入户的大型室外设备之间的空缺，不替代市政粗清。">Integrated indoor collection and spraying fills the gap between high-exposure manual work and outdoor equipment too large for homes; it does not replace municipal rough clearing.</p></div><div><h3 data-zh="接下来验证">Next validation</h3><p data-zh="开展重复带记录的试验和受监督试点，记录通行、清淤、覆盖、能耗、故障、维护与操作负荷。废液按现场规范处置。">Repeat instrumented tests and supervised pilots will record passage, mud removal, coverage, energy, faults, maintenance and operator workload. Wastewater must be handled to local requirements.</p></div><div><h3 data-zh="品牌与团队">Brand &amp; Team</h3><p data-zh="五位学生把现场调研转化为设计选择。使命、视觉模型、团队影像与完整品牌说明均在网站公开展示。">Five students turn field research into design decisions. Our mission, visual model, team photographs and brand are documented on the public site.</p></div></div>
+ <a class="pill" href="story.html" data-zh="读我们的故事与使命">Our Story &amp; Mission</a> <a class="link" href="team.html" data-zh="看团队与社区部署">Team &amp; Community</a>
+</section>
 <section class="demo section" id="demo" aria-label="How it works" data-label="工作原理">
+
  <section class="frame split mechanism" id="wheel-legs" aria-labelledby="wheel-question">
       <figure class="diagram">
         <svg class="drawing" viewBox="0 0 660 410" role="img" aria-labelledby="drawing-title drawing-desc">
@@ -598,7 +612,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   <div>
    <div class="label" data-zh="工作原理 04 / 气体净化">How it works 04 / Exhaust filtration</div>
    <h2 id="filtration-question"><span data-zh="吸走湿泥后，排气去哪儿？">Where does the exhaust go?</span></h2>
-   <p class="copy"><span data-zh="负压抽吸带出的气流依次通过五级净化装置。监测气体浓度和滤芯两侧压差，有助于判断净化效果并提醒更换滤盒。">Air from the suction system passes through five treatment stages. Gas readings and pressure differences across the filters help operators check performance and decide when to replace cartridges.</span></p>
+   <p class="copy"><span data-zh="抽吸系统的排气经过聚丙烯除雾器、颗粒过滤和三组可更换滤盒，分别针对硫化氢、氨气和挥发性有机物设计。这是设备排气过滤方案，不等同于房间空气净化；去除率、压降、风量和温升仍待测试。">Air from the suction system passes through a polypropylene demister, particulate filtration and three replaceable cartridges for hydrogen sulfide, ammonia and VOCs. This is an equipment-exhaust design, not room air purification; removal rates, pressure drop, airflow and temperature rise remain to be tested.</span></p>
    <details><summary><span data-zh="查看净化设计目标">View filtration targets</span></summary><p><span data-zh="规定测试条件下，硫化氢和氨气去除率各大于 90%，指定 VOC 去除率大于 80%，抽吸风量保持率至少 85%。">Under specified test conditions, the design targets over 90% removal for each of hydrogen sulfide and ammonia, over 80% for selected VOCs and at least 85% airflow retention.</span></p></details>
   </div>
   <ol><li><span data-zh="气液除雾">Separate liquid droplets</span></li><li><span data-zh="H13 级颗粒过滤">Filter particles through an H13 filter</span></li><li><span data-zh="化学吸附硫化氢">Chemically adsorb hydrogen sulfide</span></li><li><span data-zh="化学吸附氨气">Chemically adsorb ammonia</span></li><li><span data-zh="物理吸附挥发性有机物">Physically adsorb VOCs</span></li></ol>
@@ -606,8 +620,8 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
  <section class="frame split mechanism system" id="offline" aria-labelledby="offline-question">
   <div>
    <div class="label" data-zh="工作原理 05 / 离线控制">How it works 05 / Offline control</div>
-   <h2 id="offline-question"><span data-zh="断网后怎样遥控？">How does control work without internet?</span></h2>
-   <p class="copy"><span data-zh="机器人自建 Wi-Fi 热点。操作员连接热点后，用手机浏览器发送指令，无需外网。台架试验确认，通信中断时双轮驱动停止，重新连接后须由操作员确认才能恢复。">The robot creates a local Wi-Fi hotspot. Operators connect a phone and drive from its browser without internet access. Bench tests confirmed that both wheel drives stop on signal loss and require manual confirmation after reconnection.</span></p>
+   <h2 id="offline-question"><span data-zh="没有外网，怎样接管？">How can operators take over offline?</span></h2>
+   <p class="copy"><span data-zh="机器人自主作业时，操作员可连接机器人自建的 Wi-Fi 热点，在手机浏览器中申请接管，无需外网。手动模式下的台架试验确认，通信中断时双轮驱动停止，重新连接后须由操作员确认才能恢复。">To take over during autonomous cleanup, operators connect to the robot’s Wi-Fi hotspot and request control in a phone browser. No internet is needed. Bench tests in manual mode confirmed that both wheel drives stop on signal loss and require manual confirmation after reconnection.</span></p>
    <details><summary><span data-zh="查看通信设计参数">View communication specifications</span></summary><p><span data-zh="机载总线速率为 1 Mbps。室内遥控设计距离为 15 m，增强版目标为 50 m。">The onboard bus runs at 1 Mbps. The indoor control range is designed for 15 m, with a 50 m target for the enhanced version.</span></p></details>
   </div>
   <ol><li><span data-zh="手机连接本地热点">Connect to the robot’s hotspot</span></li><li><span data-zh="浏览器每秒更新 20 次指令">Update commands 20 times per second</span></li><li><span data-zh="失联停车，重连后人工确认">Stop on signal loss and confirm before restarting</span></li></ol>
@@ -841,9 +855,9 @@ translate(lang);reset(0);requestAnimationFrame(tick)
 </section>
 <section class="frame ip-block section" id="ip" aria-labelledby="ip-title">
  <div class="label" data-zh="知识产权">Intellectual property</div>
- <h2 id="ip-title" data-zh="正在申请的专利与软件著作权">Patent and software copyright applications</h2>
- <p><strong data-zh="专利申请中 · ">Patent pending · </strong><span data-zh="《一种驱限分离式四连杆轮腿清淤底盘及储泥吸污装置》">Four-bar wheel-leg chassis with separate drive and mechanical stops for mud removal, with a sludge storage and suction device</span></p>
- <p><strong data-zh="软件著作权登记申请中 · ">Software copyright registration pending · </strong><span data-zh="《室内清淤消杀轮腿机器人离线控制与联调软件》">Offline control and integration testing software for an indoor mud removal and disinfection wheel-leg robot</span></p>
+ <h2 id="ip-title" data-zh="正在申请四项专利和两项软件著作权">Four patent applications and two software copyright registrations pending</h2>
+ <p><strong data-zh="专利申请示例 · ">Patent application example · </strong><span data-zh="《一种驱限分离式四连杆轮腿清淤底盘及储泥吸污装置》">Four-bar wheel-leg chassis with separate drive and mechanical stops for mud removal, with a sludge storage and suction device</span></p>
+ <p><strong data-zh="软件著作权登记申请示例 · ">Software copyright application example · </strong><span data-zh="《基于嵌入式系统的室内清淤消杀轮腿机器人自主巡航、路径优化与物联网环境感知联动控制系统软件》">Embedded autonomous navigation, route optimization and IoT environmental sensing control software for an indoor mud-removal and disinfection wheel-leg robot</span></p>
 </section>
 
 </main>
@@ -917,7 +931,7 @@ translate(lang);reset(0);requestAnimationFrame(tick)
  const riskToggle=$('#risk-toggle'),riskDrawing=$('#risk-drawing');
  if(riskToggle&&riskDrawing)riskToggle.onclick=()=>{const on=riskDrawing.classList.toggle('playing');riskToggle.setAttribute('aria-pressed',on);const label=riskToggle.querySelector('span');if(label)label.textContent=isChinese()?(on?'停止风险路径':'播放风险路径'):(on?'Pause pathway':'Play pathway')};
 
- // The hero is optional: this block runs only on preview.html.
+ // The hero is optional: this block runs only on index.html.
  let heroController=null;
  const heroExtras=[];
  const stage=$('.stage'),product=stage?.querySelector('img'),heroCaption=$('.tag span'),hero=$('.hero');
