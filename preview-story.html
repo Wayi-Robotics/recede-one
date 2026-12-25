@@ -110,14 +110,24 @@ html:lang(zh-CN) :is(h2,h3){letter-spacing:-.04em;line-height:1.23}
 html:lang(zh-CN) .copy{letter-spacing:.015em;line-height:1.85}
 
 
-.story-top-principles{margin:clamp(28px,4vw,52px) 0 clamp(44px,6vw,72px);padding:clamp(24px,3vw,40px);background:var(--wash);border-radius:18px;border:1px solid var(--line)}
-.story-top-principles .principles-head{margin-bottom:20px}
-.story-top-principles .principles-head .label{color:var(--blue);margin-bottom:8px}
-.story-top-principles .principles-head h2{font-size:clamp(28px,3vw,44px);line-height:1.15}
-.story-top-principles .principles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.5vw,48px)}
-.story-top-principles .principle-card{background:#fff;padding:clamp(18px,2.2vw,28px);border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(19,47,82,0.04)}
-.story-top-principles .principle-card h3{font-size:clamp(18px,1.5vw,24px);margin-bottom:8px;color:var(--ink)}
-.story-top-principles .principle-card p{color:var(--muted);font-size:14.5px;line-height:1.65}
+#story{padding-top:clamp(20px,3vw,48px)}
+#story-mission{margin-bottom:clamp(32px,4vw,64px)}
+.principles-head{display:grid;grid-template-columns:40% 60%;background:#102644;color:white;border-radius:22px;overflow:hidden}
+.mission-copy{padding:clamp(22px,3.3vw,54px);align-self:center}
+.mission-copy .label{color:#9dcaff;letter-spacing:.08em}
+.mission-copy h1{margin:26px 0 0;font-size:clamp(36px,4.1vw,72px);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.mission-copy h1 span:last-child{color:#98d7ff;font-family:Story,Georgia,serif;font-weight:400;letter-spacing:-.025em}
+html:lang(zh-CN) .mission-copy h1{font-size:clamp(30px,3.25vw,54px);line-height:1.32;letter-spacing:0}
+html:lang(zh-CN) .mission-copy h1 span:last-child{font:inherit}
+.mission-photo{align-self:center;position:relative}
+.mission-photo figcaption{position:absolute;bottom:0;right:0;padding:8px 15px;color:white;background:#102644e8;border-radius:12px 0 0;font-size:12px}
+.principles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:clamp(26px,3vw,48px)}
+.principle-card{border-top:2px solid var(--blue);padding-top:16px}
+.principle-card h3{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:clamp(22px,2vw,32px)}
+.principle-card b{background:#eaf2ff;color:#054cd2;font-size:14px;letter-spacing:0;padding:8px;border-radius:50%;line-height:1.2}
+.principle-card p{color:var(--muted);font-size:clamp(15px,1.16vw,19px);line-height:1.65}
+@media(max-width:920px){.principles-head{grid-template-columns:1fr}.mission-copy h1{margin-top:16px}.principles-grid{gap:24px}.mission-photo figcaption{font-size:11px}}
+
 .hazard-gifs{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .hazard-gif-item{background:var(--wash);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .hazard-gif-item img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -453,25 +463,19 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
 <section id="story" class="frame section story" aria-labelledby="story-title">
  <div class="story-top-principles" id="story-mission" aria-label="Mission, vision and values" data-label="团队使命、愿景与价值观">
   <div class="principles-head">
-   <div class="label" data-zh="我们的使命与愿景">Our Mission &amp; Vision</div>
-   <h2 data-zh="把清淤人员从危险、污染与过劳中解放出来">Protecting cleanup teams from hazards, pathogens, and acute overexertion</h2>
+   <div class="mission-copy">
+    <div class="label" data-zh="退潮一号 · 我们的故事">RECEDE ONE · Our Story</div>
+    <h1><span data-zh="洪水退后，">After the flood,</span><span data-zh="让清淤的人少一分危险。">safer cleanup starts here.</span></h1>
+   </div>
+   <figure class="mission-photo"><img src="assets/conrad/team-prototype-2025.webp" width="1440" height="852" fetchpriority="high" alt="Five students with the Recede One prototype in the workshop" data-alt="五位队员与工作室里的退潮一号样机"><figcaption data-zh="研发团队与实物样机">Our team and prototype</figcaption></figure>
   </div>
   <div class="principles-grid">
-   <div class="principle-card">
-    <span class="principle-index">01 · MISSION</span>
-    <h3 data-zh="使命">Mission</h3>
-    <p data-zh="让清淤人员少接触污染泥水，在室内收尾作业时少弯腰、少暴露、防感染，免于极端重度过劳。">Keep cleanup workers isolated from toxic mud and sharp debris, reducing direct physical strain, exposure, and infection risk during indoor recovery.</p>
-   </div>
-   <div class="principle-card">
-    <span class="principle-index">02 · VISION</span>
-    <h3 data-zh="愿景">Vision</h3>
-    <p data-zh="从广西灾区真实走访出发，把一线发现的物理与病原体威胁转化为工程突破，提供可循环部署的敏捷室内清淤机器人。">Start from real disaster zones in Guangxi, turn frontline physical and biological hazards into engineering solutions, and provide rapidly deployable indoor cleanup robots.</p>
-   </div>
-   <div class="principle-card">
-    <span class="principle-index">03 · VALUES</span>
-    <h3 data-zh="价值观">Values</h3>
-    <p data-zh="严守设计渲染、CAD仿真、部件实测与整机实证的边界，不虚构实绩，以严谨工程证据推动产品迭代。">Maintain clear boundaries between renders, physics simulations, component tests, and field validations, letting evidence guide every design choice.</p>
-   </div>
+   <div class="principle-card"><h3><b>01</b><span data-zh="使命">Mission</span></h3>
+    <p data-zh="让机器人承担反复弯腰清泥的重活，减少清淤人员接触污染泥水和尖锐杂物的机会。">Let the robot do the repetitive work at floor level so crews spend less time bending over and handling contaminated mud and sharp debris.</p></div>
+   <div class="principle-card"><h3><b>02</b><span data-zh="愿景">Vision</span></h3>
+    <p data-zh="我们希望社区能共用一台机器人，让它从一间教室转到下一户人家，清理大型设备进不去的角落。">We envision communities sharing a robot that can move from a classroom to a home and reach corners too tight for heavy equipment.</p></div>
+   <div class="principle-card"><h3><b>03</b><span data-zh="价值观">Values</span></h3>
+    <p data-zh="先听一线清淤人员讲难处，再用试验检验设计。我们把模拟结果与实测数据分开呈现，让每一次改进都有据可查。">We listen to cleanup crews, test our designs and show what we measured separately from what we simulated.</p></div>
   </div>
  </div>
 
