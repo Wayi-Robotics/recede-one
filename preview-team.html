@@ -418,7 +418,8 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
         </ol>
  </div>
  </div>
- <section class="frame section team" id="team" aria-labelledby="team-title">
+ <section class="frame section" id="deployment"><div class="label" data-zh="试点与实施路径">Pilot &amp; Deployment Path</div><h2 data-zh="从现场调研，到有监督试点。">From field visits to supervised pilots.</h2><div class="plan-list"><div class="plan-item"><div><strong data-zh="潜在首批试点">Potential pilot sites</strong><p data-zh="贵港市疾控中心、幸福小区物业、贵港物流学院与贵港高级中学是调研联系单位及建议试点对象，尚不是已签约客户。">Guigang CDC, Xingfu Community property management, Guigang Logistics College and Guigang Senior High School are research contacts and proposed pilots—not signed customers.</p></div></div><div class="plan-item"><div><strong data-zh="部署与服务">Deployment &amp; service</strong><p data-zh="受监督演示后，以直接交付、物业框架协议或政府采购为设想路径，配套操作培训、清洁维护与回访。现有仅为规划。">Following supervised demonstrations, proposed routes include direct delivery, property framework agreements and government procurement, with training, cleaning, maintenance and follow-up. These remain plans.</p></div></div><div class="plan-item"><div><strong data-zh="记录什么">Evidence to collect</strong><p data-zh="统一记录清淤、覆盖、气体警报、能耗、故障、维护与操作负荷，再决定迭代和后续部署。">Standard records will cover mud removal, coverage, gas alarms, energy use, faults, maintenance and operator workload before further deployment.</p></div></div></div></section>
+<section class="frame section team" id="team" aria-labelledby="team-title">
   <div class="section-head">
    <div>
     <div class="label" data-zh="学生团队">Our team</div>
@@ -437,9 +438,9 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
   </figure>
   <figure class="still discussion">
     <button type="button" aria-haspopup="dialog" aria-label="Enlarge design discussion photo" data-label="放大方案讨论照片">
-      <img width="1280" height="720" decoding="async" loading="lazy" src="assets/conrad/assembly-discussion.webp" alt="One of three team members points to a component in the exploded view on screen. The prototype sits on the table." data-alt="三位成员中，一人指向屏幕上爆炸装配图中的零件，桌上摆着样机。">
+      <img width="1440" height="853" decoding="async" loading="lazy" src="assets/conrad/team-prototype-2025.webp" alt="Five team members with the integrated Recede One prototype in the workshop" data-alt="五位队员与集成后的退潮一号样机在工作室合影">
     </button>
-    <figcaption data-zh="对照爆炸装配图讨论结构方案">Discussing the design with an exploded assembly view</figcaption>
+    <figcaption data-zh="团队与集成样机 · 工作台实拍">The team with the integrated prototype · Workshop photograph</figcaption>
   </figure>
   <figure class="still">
    <button type="button" aria-haspopup="dialog" aria-label="Enlarge the prototype side view" data-label="放大样机侧视照片">
@@ -592,7 +593,7 @@ dialog figcaption{color:#fff;font-size:15px;text-align:center}
    function displaySlide(index){
      const next=(index+slides.length)%slides.length,change=slide!==next;slide=next;const item=slides[slide];
      stage.classList.toggle('photo',slide!==0);stage.classList.toggle('side',slide===1);product.src=item.image.src;product.alt=item.image.alt;
-     heroCaption.textContent=slide===0?renderCaption.textContent:(slide===1?(isChinese()?'样机侧视 · 实拍':'Prototype · Side view'):(isChinese()?'方案讨论 · 实拍':'Design discussion'));
+     heroCaption.textContent=slide===0?renderCaption.textContent:(slide===1?(isChinese()?'样机侧视 · 实拍':'Prototype · Side view'):(isChinese()?'团队与整机 · 实拍':'Design discussion'));
      $('.tag use')?.setAttribute('href',slide?'#camera':'#cube');$('.index span')&&( $('.index span').textContent=String(slide+1).padStart(2,'0'));
      $('.rail')?.style.setProperty('--position',slide*100+'%');heroDots.forEach((button,i)=>button.setAttribute('aria-current',i===slide));
      if(change){product.classList.remove('swap');void product.offsetWidth;product.classList.add('swap')}resetHeroTimer();
